@@ -328,6 +328,7 @@ function SecurityTab({
                           aria-invalid={invalid || undefined}
                           autoComplete="off"
                           spellCheck={false}
+                          // eslint-disable-next-line jsx-a11y-x/no-autofocus -- first field of a dialog takes focus when it opens
                           autoFocus
                           value={temporaryPassword}
                           onChange={(e) => setTemporaryPassword(e.target.value)}

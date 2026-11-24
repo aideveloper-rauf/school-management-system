@@ -157,10 +157,13 @@ export function AppShell() {
       {/* Mobile off-canvas sidebar */}
       {mobileOpen && (
         <div className="fixed inset-0 z-40 md:hidden" role="dialog" aria-modal="true" aria-label={t('common.mainNavigation')}>
-          <div className="absolute inset-0 bg-fg/40" onClick={() => setMobileOpen(false)} />
+          {/* Backdrop: mouse/touch shortcut only; keyboard users close with the Close button. */}
+          <div role="presentation" aria-hidden="true" className="absolute inset-0 bg-fg/40" onClick={() => setMobileOpen(false)} />
           <aside className="absolute inset-y-0 left-0 flex w-72 max-w-[85vw] flex-col bg-surface shadow-[var(--shadow-pop)]">
             <div className="flex items-center justify-between pr-2">
               {brand(false)}
+              {/* Opening a modal moves focus into it (WAI-ARIA dialog pattern). */}
+              {/* eslint-disable-next-line jsx-a11y-x/no-autofocus */}
               <IconButton label={t('common.close')} onClick={() => setMobileOpen(false)} autoFocus>
                 <X className="size-5" />
               </IconButton>

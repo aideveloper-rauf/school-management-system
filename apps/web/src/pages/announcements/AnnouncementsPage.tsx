@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { useSearchParams } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { Eye, Megaphone, Pencil, Plus, Send, Trash2, Undo2 } from 'lucide-react';
@@ -109,12 +109,9 @@ function Feed() {
           const unread = !a.isRead && !read.has(a.id);
           return (
             <li key={a.id}>
-              <article
+              <SeenArticle
+                onSeen={unread ? () => markRead(a) : undefined}
                 className={`rounded-lg border bg-surface p-4 ${unread ? 'border-brand-200' : 'border-line'}`}
-                onMouseEnter={() => markRead(a)}
-                onFocus={() => markRead(a)}
-                onClick={() => markRead(a)}
-                tabIndex={0}
               >
                 <header className="flex flex-wrap items-start justify-between gap-2">
                   <h2 className="text-[0.9375rem] font-semibold">
@@ -135,7 +132,7 @@ function Feed() {
                   {[a.author, a.publishedAt && formatDateTime(a.publishedAt, i18n.language)].filter(Boolean).join(' · ')}
                   {a.expiresOn && ` · ${t('announcements.until', { date: formatDate(a.expiresOn, i18n.language) })}`}
                 </p>
-              </article>
+              </SeenArticle>
             </li>
           );
         })}
@@ -144,6 +141,44 @@ function Feed() {
         <Pagination page={list.data.page} pageSize={list.data.pageSize} total={list.data.total} onPage={setPage} />
       )}
     </div>
+  );
+}
+
+/**
+ * An announcement counts as read once most of it has been on screen for a moment — the same for mouse, keyboard,
+ * touch and screen-reader users (previously only hover or click marked it read).
+ */
+function SeenArticle({ onSeen, className, children }: { onSeen?: () => void; className: string; children: ReactNode }) {
+  const ref = useRef<HTMLElement>(null);
+  // Latest callback without restarting the observer on every parent render.
+  const seen = useRef(onSeen);
+  seen.current = onSeen;
+  const active = Boolean(onSeen);
+  useEffect(() => {
+    const el = ref.current;
+    if (!active || !el) return;
+    if (typeof IntersectionObserver === 'undefined') {
+      seen.current?.();
+      return;
+    }
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        clearTimeout(timer);
+        if (entry?.isIntersecting) timer = setTimeout(() => seen.current?.(), 1000);
+      },
+      { threshold: 0.6 },
+    );
+    io.observe(el);
+    return () => {
+      clearTimeout(timer);
+      io.disconnect();
+    };
+  }, [active]);
+  return (
+    <article ref={ref} className={className}>
+      {children}
+    </article>
   );
 }
 

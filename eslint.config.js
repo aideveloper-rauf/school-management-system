@@ -2,6 +2,7 @@
 import js from '@eslint/js';
 import tseslint from 'typescript-eslint';
 import reactHooks from 'eslint-plugin-react-hooks';
+import jsxA11y from 'eslint-plugin-jsx-a11y-x';
 import globals from 'globals';
 import prettier from 'eslint-config-prettier';
 
@@ -49,6 +50,11 @@ export default tseslint.config(
       'react-hooks/rules-of-hooks': 'error',
       'react-hooks/exhaustive-deps': 'warn',
     },
+  },
+  {
+    // Accessibility (roadmap H-5): static checks on every screen; keyboard and screen-reader users are first-class.
+    ...jsxA11y.configs.recommended,
+    files: ['apps/web/**/*.tsx'],
   },
   prettier,
 );

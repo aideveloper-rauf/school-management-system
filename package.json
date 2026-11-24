@@ -2,7 +2,7 @@
   "name": "school-management-system",
   "private": true,
   "version": "0.1.0",
-  "description": "Sri Lanka School Management System \u2014 per-school installable application (web + API).",
+  "description": "Sri Lanka School Management System — per-school installable application (web + API).",
   "workspaces": [
     "packages/*",
     "apps/*"
@@ -34,6 +34,7 @@
     "esbuild": "^0.28.2",
     "eslint": "^10.15.0",
     "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-jsx-a11y-x": "^0.2.0",
     "eslint-plugin-react-hooks": "^7.1.1",
     "globals": "^17.14.0",
     "prettier": "^3.10.1",

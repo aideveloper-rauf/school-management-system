@@ -126,6 +126,8 @@ export function ConfirmDialog({
           </div>
           <div className="mt-5 flex flex-wrap justify-end gap-2">
             <Button onClick={onClose}>{t('common.cancel')}</Button>
+            {/* Opening a modal moves focus into it (WAI-ARIA dialog pattern). */}
+            {/* eslint-disable-next-line jsx-a11y-x/no-autofocus */}
             <Button variant={tone === 'danger' ? 'danger' : 'primary'} busy={busy} onClick={onConfirm} autoFocus>
               {confirmLabel}
             </Button>
@@ -229,20 +231,19 @@ export function DropdownMenu({
     } else if (e.key === 'Tab') setOpen(false);
   };
 
+  // Esc while focus is still on the button closes the menu too.
+  const onTriggerKey = (e: KeyboardEvent) => {
+    if (e.key === 'Escape' && open) setOpen(false);
+  };
+
   if (enabled.length === 0 && !header) return null;
   return (
-    <div
-      ref={wrap}
-      className="relative inline-block text-left"
-      // Esc while focus is still on the button closes the menu too.
-      onKeyDown={(e) => {
-        if (e.key === 'Escape' && open && e.target === btn.current) setOpen(false);
-      }}
-    >
+    <div ref={wrap} className="relative inline-block text-left">
       {trigger ? (
         <button
           ref={btn}
           type="button"
+          onKeyDown={onTriggerKey}
           aria-haspopup="menu"
           aria-expanded={open}
           aria-controls={open ? menuId : undefined}
@@ -260,6 +261,7 @@ export function DropdownMenu({
           ref={btn}
           label={label}
           size="sm"
+          onKeyDown={onTriggerKey}
           aria-haspopup="menu"
           aria-expanded={open}
           aria-controls={open ? menuId : undefined}
@@ -277,6 +279,7 @@ export function DropdownMenu({
             ref={menu}
             id={menuId}
             role="menu"
+            tabIndex={-1}
             aria-label={label}
             style={{ position: 'fixed', top: pos?.top ?? -9999, left: pos?.left ?? -9999, visibility: pos ? 'visible' : 'hidden' }}
             className="z-50 min-w-48 rounded-lg border border-line bg-surface py-1 shadow-[var(--shadow-pop)]"
