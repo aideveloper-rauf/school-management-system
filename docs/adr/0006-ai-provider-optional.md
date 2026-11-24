@@ -18,6 +18,14 @@ runtime dependency, an external data flow and an API key per installation.
 - When a school approves the data flow, add a Claude provider using the official `@anthropic-ai/sdk` (structured output via
   `client.messages.parse` + zod, model `claude-opus-5-5`) — a reviewed dependency change, not a runtime toggle.
 
+## Update — 24 November 2026: Claude provider added
+
+The product owner approved the dependency. `lib/ai-claude.ts` adds the Claude provider as decided above
+(`@anthropic-ai/sdk`, `client.beta.messages.parse` with a zod schema, model `claude-opus-5-5`, server-side refusal
+fallback). Nothing else changes: AI is still off unless the installation sets `FEATURE_AI=true` **and**
+`ANTHROPIC_API_KEY`, **and** the school opts in. The pilot school still has to approve the data flow (P0-9) before
+an installation turns it on.
+
 ## Consequences
 
 - No external AI calls are possible from a default installation.

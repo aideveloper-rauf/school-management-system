@@ -1,4 +1,5 @@
 import type { AppConfig } from '../config/env.js';
+import { ClaudeProvider } from './ai-claude.js';
 
 /**
  * Optional AI drafting (roadmap Phase 5). OFF by default.
@@ -10,8 +11,8 @@ import type { AppConfig } from '../config/env.js';
  *   looks like personal data (email, phone, long ID numbers) or contains a student's name.
  * - Output is a DRAFT for a teacher to edit; it is saved only as a draft question that still goes through review.
  *
- * Providers implement `AiProvider`. No provider is bundled yet: adding one (e.g. Claude via the official
- * `@anthropic-ai/sdk`) is a deliberate dependency decision — see docs/architecture.md → AI.
+ * Providers implement `AiProvider`. Claude (lib/ai-claude.ts, official `@anthropic-ai/sdk`) is the bundled one; it is
+ * created only with FEATURE_AI=true and ANTHROPIC_API_KEY. See ADR 0006 and docs/architecture.md → AI.
  */
 export interface CurriculumPrompt {
   subject: string;
@@ -77,8 +78,8 @@ export function cleanDrafts(drafts: unknown, max: number): QuestionDraft[] {
   return out;
 }
 
-/** The configured provider, or null (AI off). No provider ships with this release. */
-export function createAiProvider(cfg: Pick<AppConfig, 'FEATURE_AI'>): AiProvider | null {
-  if (!cfg.FEATURE_AI) return null;
-  return null;
+/** The configured provider, or null (AI off). Claude when FEATURE_AI=true and ANTHROPIC_API_KEY is set (ADR 0006). */
+export function createAiProvider(cfg: Pick<AppConfig, 'FEATURE_AI' | 'ANTHROPIC_API_KEY'>): AiProvider | null {
+  if (!cfg.FEATURE_AI || !cfg.ANTHROPIC_API_KEY) return null;
+  return new ClaudeProvider(cfg.ANTHROPIC_API_KEY);
 }

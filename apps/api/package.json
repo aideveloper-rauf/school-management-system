@@ -24,6 +24,7 @@
     "maintenance": "tsx --env-file-if-exists=.env src/cli/maintenance.ts"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.13.0",
     "@fastify/cookie": "^11.1.0",
     "@fastify/helmet": "^13.0.0",
     "@fastify/rate-limit": "^11.0.0",
