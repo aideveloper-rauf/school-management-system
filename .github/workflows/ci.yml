@@ -79,6 +79,9 @@ jobs:
       - name: Production build
         run: npm run build
 
+      - name: Web bundle-size budget
+        run: npm run check:bundle
+
       - name: Release package builds and runs (unsigned)
         run: |
           npm run release -- --unsigned --skip-build
