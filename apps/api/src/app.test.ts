@@ -4,7 +4,7 @@ import type { FastifyInstance } from 'fastify';
 import { buildApp } from './app.js';
 import { loadConfig } from './config/env.js';
 import type { Database } from './db/types.js';
-import { assertRouteDeclaresAuth, requireAuth, requirePermission } from './plugins/auth.js';
+import { assertRouteDeclaresAuth, originAllowed, requireAuth, requirePermission } from './plugins/auth.js';
 
 /**
  * HTTP-level tests that need no MySQL: DummyDriver returns empty result sets,
@@ -68,6 +68,18 @@ describe('API foundation', () => {
     });
     expect(res.statusCode).toBe(403);
     expect(res.json().error.code).toBe('CSRF_FAILED');
+  });
+
+  it('origin check: exact APP_ORIGIN in production; any loopback port only in development', () => {
+    const prod = { NODE_ENV: 'production' as const, APP_ORIGIN: 'https://school.example.lk' };
+    expect(originAllowed('https://school.example.lk', prod)).toBe(true);
+    expect(originAllowed('http://localhost:5174', prod)).toBe(false);
+    const dev = { NODE_ENV: 'development' as const, APP_ORIGIN: 'http://localhost:5173' };
+    expect(originAllowed('http://localhost:5174', dev)).toBe(true); // dev server moved to another port
+    expect(originAllowed('http://127.0.0.1:5173', dev)).toBe(true);
+    expect(originAllowed('https://evil.example', dev)).toBe(false);
+    expect(originAllowed('http://localhost.evil.example', dev)).toBe(false);
+    expect(originAllowed('http://localhost:5174', { ...dev, NODE_ENV: 'test' as const })).toBe(false);
   });
 
   it('accepts an empty JSON body (bodiless DELETE) but still rejects malformed and poisoned JSON', async () => {

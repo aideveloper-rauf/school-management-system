@@ -26,6 +26,25 @@ declare module 'fastify' {
   }
 }
 
+const LOOPBACK = new Set(['localhost', '127.0.0.1', '[::1]']);
+
+/**
+ * Origin check for state-changing requests. Production and tests: exactly APP_ORIGIN. Development only: any
+ * loopback origin (localhost / 127.0.0.1 / [::1], any port) when APP_ORIGIN is itself loopback, so sign-in still
+ * works when the dev server lands on another port (e.g. 5174 because 5173 is taken) or is opened as 127.0.0.1.
+ */
+export function originAllowed(origin: string, cfg: Pick<AppConfig, 'APP_ORIGIN' | 'NODE_ENV'>): boolean {
+  if (origin === cfg.APP_ORIGIN) return true;
+  if (cfg.NODE_ENV !== 'development') return false;
+  try {
+    const o = new URL(origin);
+    const app = new URL(cfg.APP_ORIGIN);
+    return o.protocol === app.protocol && LOOPBACK.has(o.hostname) && LOOPBACK.has(app.hostname);
+  } catch {
+    return false;
+  }
+}
+
 export function sessionCookieOptions(cfg: AppConfig) {
   return {
     path: '/',
@@ -90,7 +109,7 @@ export const authPlugin = fp<{ db: Db; config: AppConfig }>(async (app, { db, co
     // Origin check blocks cross-site form posts (including login CSRF).
     if (unsafe) {
       const origin = req.headers.origin;
-      if (origin && origin !== config.APP_ORIGIN) throw new AppError('CSRF_FAILED', 'errors.csrf');
+      if (origin && !originAllowed(origin, config)) throw new AppError('CSRF_FAILED', 'errors.csrf');
     }
 
     const raw = req.cookies[SESSION_COOKIE];
