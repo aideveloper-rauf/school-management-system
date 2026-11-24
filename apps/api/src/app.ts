@@ -25,22 +25,27 @@ import { analyticsRoutes } from './modules/analytics/routes.js';
 import { aiRoutes } from './modules/ai/routes.js';
 import { createAiProvider, type AiProvider } from './lib/ai.js';
 import { maintenanceGuard } from './lib/maintenance.js';
+import { loggerOptions } from './lib/log.js';
+import type { Writable } from 'node:stream';
 
 export interface BuildAppOptions {
   config: AppConfig;
   db: Db;
   logger?: boolean;
+  /** Tests: capture log lines instead of writing to stdout. */
+  logStream?: Writable;
 }
 
-export async function buildApp({ config, db, logger = true, ai }: BuildAppOptions & { ai?: AiProvider | null }): Promise<FastifyInstance> {
+export async function buildApp({
+  config,
+  db,
+  logger = true,
+  logStream,
+  ai,
+}: BuildAppOptions & { ai?: AiProvider | null }): Promise<FastifyInstance> {
   const app = Fastify({
-    logger: logger
-      ? {
-          level: config.LOG_LEVEL,
-          // Never log cookies, auth headers or CSRF tokens.
-          redact: ['req.headers.cookie', 'req.headers.authorization', 'req.headers["x-csrf-token"]', 'res.headers["set-cookie"]'],
-        }
-      : false,
+    // No cookies, tokens, query strings or quoted values in logs (lib/log.ts).
+    logger: logger ? loggerOptions(config.LOG_LEVEL, logStream) : false,
     // Passenger/Apache proxy from loopback; trust only that hop for req.ip.
     trustProxy: 'loopback',
     bodyLimit: 1_048_576,
