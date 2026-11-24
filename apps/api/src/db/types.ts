@@ -107,6 +107,17 @@ export interface JobTable {
   updated_at: UpdatedAt;
 }
 
+export interface ReleaseRecordTable {
+  id: Generated<number>;
+  version: string;
+  previous_version: string | null;
+  git_commit: string | null;
+  /** JSON array of migration names applied by this install. */
+  migrations_applied: string;
+  started_at: Date;
+  finished_at: CreatedAt;
+}
+
 export interface AppMetaTable {
   meta_key: string;
   meta_value: string;
@@ -679,6 +690,7 @@ export interface Database {
   terms: TermTable;
   jobs: JobTable;
   app_meta: AppMetaTable;
+  release_records: ReleaseRecordTable;
 }
 
 export type User = Selectable<UserTable>;

@@ -74,13 +74,31 @@ be applied. It writes nothing.
 
 ## 5. Switch over (short downtime)
 
-1. In **Setup Node.js App**, stop the app.
-2. Apply database changes with the new release: `node --env-file=.env cli/migrate.js`.
-3. Change the app's *Application root* to `apps/sms/sms-1.2.0/api` (startup file `server.js`), set the same environment
-   variables, start the app. Update the cron jobs to the new folder (`run-jobs.js`, `backup.js`).
-4. Replace the contents of `public_html` with `sms-1.2.0/web/` (keep a copy of the old files).
-5. Check: `https://<school domain>/api/v1/health` shows `{"status":"ok"}`; sign in as an administrator; *System status*
-   shows the new version and "Everything is working".
+1. From the **new** release, start the upgrade. It verifies this folder against the signed manifest, repeats the
+   pre-flight checks, switches **maintenance mode on** (users see "being updated"; administrators can still sign in and
+   see *System status*) and applies the database changes:
+
+   ```
+   node --env-file=.env cli/upgrade.js start --manifest ~/uploads/sms-1.2.0.manifest.json
+   ```
+
+   If a database change fails, maintenance mode stays on and `cli/upgrade.js status` shows what failed. Fix the cause
+   and run `start` again, or restore the backup from step 2 (see section 6).
+2. Change the app's *Application root* to `apps/sms/sms-1.2.0/api` (startup file `server.js`), set the same environment
+   variables, restart the app. Update the cron jobs to the new folder (`run-jobs.js`, `backup.js`).
+3. Replace the contents of `public_html` with `sms-1.2.0/web/` (keep a copy of the old files).
+4. Finish. It checks that `https://<school domain>/api/v1/health` answers `ok`, records the release in the installed-release
+   history and switches maintenance mode off:
+
+   ```
+   node --env-file=.env cli/upgrade.js finish --url https://<school domain>
+   ```
+
+5. Sign in as an administrator; *System status* shows the new version and "Everything is working".
+   `node --env-file=.env cli/upgrade.js status` lists the installed-release history.
+
+The manual route still works (`cli/maintenance.js on`, `cli/migrate.js`, switch folders, `cli/maintenance.js off`), but
+it does not record the release.
 
 ## 6. If something goes wrong
 

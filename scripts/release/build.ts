@@ -72,6 +72,7 @@ const cli = [
   'maintenance',
   'verify-release',
   'upgrade-check',
+  'upgrade',
 ];
 await build({
   entryPoints: {
