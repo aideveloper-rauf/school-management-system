@@ -20,6 +20,7 @@ Detailed tasks, IDs, dependencies and exit gates for each item: [`roadmap.md`](r
 - [x] User management API: invite/create users, assign/revoke roles (audited), disable/enable, temporary passwords (roadmap U-1…U-3)
 - [x] Password change & reset, invitations (time-limited single-use tokens, queued email adapter: file + SMTP) (U-4…U-6)
 - [x] Users & account UI: users page, change password, reset/accept-invite pages, forced password change screen (U-7)
+- [x] Two-step sign-in (authenticator app, TOTP) with recovery codes and administrator reset — optional per account, recommended for administrators and principals (U-8; whether to make it mandatory is a P0-6 decision)
 - [x] Terms CRUD; grades, class sections, subjects, rooms, periods, calendar (API; UI is the item below) — roadmap A-1…A-4
 - [x] Foreign keys actually enforced on MySQL (migration 0003) + guard tests
 - [x] Year rollover helper (roadmap A-5; class sections only — student promotion comes with enrolment)
@@ -49,7 +50,15 @@ Detailed tasks, IDs, dependencies and exit gates for each item: [`roadmap.md`](r
 - [x] Certificates: templates, unique serials, issue/revoke log, minimal public verification (print-to-PDF; no server PDF yet)
 - [x] Notifications (email/SMS adapters via queue) — delivery log, guardian preferences; SMS gateway adapter to confirm with the chosen provider (P0-9)
 
+## Deferred until the pilot school confirms scope (P0-9) — decided 24 November 2026
+
+Not built on purpose; revisit with the pilot school:
+- Activity records — clubs, sports, commendations/incidents (C-13): needs a visibility and retention policy (P0-6).
+- Teacher ↔ guardian messaging (N-2): needs school policy on who may message whom, hours and moderation.
+- Server-side certificate PDFs (K-4): browser print-to-PDF already produces the document. A PDF engine adds a large
+  dependency for cPanel hosting, so build it only if the school needs bulk PDFs or emailed certificates.
+
 ## Phase 5 — Analytics & optional AI (only after core is stable)
 - [x] Dashboards from approved aggregates (small-group suppression)
 - [x] Attendance-risk indicators (computed, never stored) and staff-recorded interventions — Attendance → Follow-up (X-2; thresholds provisional until P0-3/P0-6)
-- [ ] AI provider adapter behind `FEATURE_AI`, school opt-in, de-identified prompts, human review — framework, guards, opt-in and UI done; **no provider bundled yet** (needs the `@anthropic-ai/sdk` dependency approved, ADR 0006)
+- [x] AI provider adapter behind `FEATURE_AI`, school opt-in, de-identified prompts, human review — Claude provider via `@anthropic-ai/sdk` (ADR 0006). Off by default; the pilot school must still approve the data flow (P0-9) before an installation turns it on.

@@ -56,6 +56,8 @@ const USER_COLUMNS = [
   'must_change_password',
   'last_login_at',
   'created_at',
+  // Whether two-step sign-in is on (never the secret).
+  'totp_enabled_at',
 ] as const;
 type UserRow = {
   id: number;
@@ -66,6 +68,7 @@ type UserRow = {
   must_change_password: number;
   last_login_at: Date | null;
   created_at: Date;
+  totp_enabled_at: Date | null;
 };
 const toUser = (r: UserRow, roles: Role[]): UserItem => ({
   id: r.id,
@@ -77,6 +80,7 @@ const toUser = (r: UserRow, roles: Role[]): UserItem => ({
   mustChangePassword: Boolean(r.must_change_password),
   lastLoginAt: r.last_login_at ? new Date(r.last_login_at).toISOString() : null,
   createdAt: new Date(r.created_at).toISOString(),
+  mfaEnabled: r.totp_enabled_at !== null,
 });
 
 /**

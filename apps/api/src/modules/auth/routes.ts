@@ -15,6 +15,7 @@ import { AppError, invalid } from '../../lib/errors.js';
 import { hashPassword, verifyPassword } from '../../lib/password.js';
 import { SESSION_COOKIE, requireAuth, revokeSessions, sessionCookieOptions } from '../../plugins/auth.js';
 import { consumeUserToken, recentResetRequests, requestUserToken, revokeUserTokens } from '../users/tokens.js';
+import { hasSecondStep, verifySecondStep } from './mfa.js';
 import { buildSessionResponse, createSession, isThrottled, normalizeIdentifier, recordAttempt, verifyCredentials } from './service.js';
 
 /** Max reset emails per account per hour; further requests are silently ignored. */
@@ -32,16 +33,35 @@ export const authRoutes: FastifyPluginAsync<{ db: Db; config: AppConfig }> = asy
     }
 
     const userId = await verifyCredentials(db, identifier, body.password);
-    await recordAttempt(db, identifier, req.ip, userId !== null);
     if (userId === null) {
+      await recordAttempt(db, identifier, req.ip, false);
       await recordAudit(db, req, { action: 'auth.login.failed' });
       // Same message for unknown user, wrong password, or disabled account.
       throw new AppError('UNAUTHENTICATED', 'errors.invalidCredentials');
     }
 
+    // Two-step sign-in (U-8): asked for only after the password is right, so it reveals nothing to a guesser.
+    let secondStep: 'totp' | 'recovery' | null = null;
+    if (await hasSecondStep(db, userId)) {
+      if (!body.code) throw new AppError('UNAUTHENTICATED', 'errors.mfaRequired');
+      secondStep = await verifySecondStep(db, userId, body.code);
+      if (!secondStep) {
+        await recordAttempt(db, identifier, req.ip, false); // counts towards the same throttle
+        await recordAudit(db, req, { action: 'auth.login.mfa_failed', actorUserId: userId, entityType: 'user', entityId: userId });
+        throw new AppError('UNAUTHENTICATED', 'errors.mfaWrongCode');
+      }
+    }
+    await recordAttempt(db, identifier, req.ip, true);
+
     // Rotate: a new session on every login (prevents session fixation).
     const { token, csrfToken } = await createSession(db, config, userId, req.headers['user-agent']);
-    await recordAudit(db, req, { action: 'auth.login.succeeded', actorUserId: userId, entityType: 'user', entityId: userId });
+    await recordAudit(db, req, {
+      action: 'auth.login.succeeded',
+      actorUserId: userId,
+      entityType: 'user',
+      entityId: userId,
+      ...(secondStep && { metadata: { secondStep } }),
+    });
     reply.setCookie(SESSION_COOKIE, token, sessionCookieOptions(config));
     return buildSessionResponse(db, userId, csrfToken);
   });

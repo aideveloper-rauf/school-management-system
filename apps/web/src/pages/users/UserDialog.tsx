@@ -268,6 +268,7 @@ function SecurityTab({
                   ? t('users.passwordTemporary')
                   : t('users.passwordOwn'),
           },
+          { label: t('account.mfa.title'), value: user.mfaEnabled ? t('account.mfa.on') : t('account.mfa.off') },
         ]}
       />
       {isSelf && (
@@ -279,6 +280,17 @@ function SecurityTab({
         <div className="mt-6">
           {submit.error && !confirmDisable && <Alert>{submit.error}</Alert>}
           <div className="divide-y divide-line">
+            {user.mfaEnabled && (
+              <ActionRow
+                title={t('users.mfaReset')}
+                description={t('users.mfaResetHelp')}
+                action={
+                  <Button busy={submit.busy} onClick={() => void act('mfa/reset', t('users.mfaResetDone'))}>
+                    {t('users.mfaResetAction')}
+                  </Button>
+                }
+              />
+            )}
             {user.status === 'invited' && (
               <ActionRow
                 title={t('users.resendInvitation')}

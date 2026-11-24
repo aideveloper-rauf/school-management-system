@@ -9,6 +9,7 @@ import { assertRouteDeclaresAuth, authPlugin } from './plugins/auth.js';
 import { registerErrorHandling } from './plugins/errors.js';
 import { healthRoutes } from './modules/health/routes.js';
 import { authRoutes } from './modules/auth/routes.js';
+import { mfaRoutes } from './modules/auth/mfa.js';
 import { schoolRoutes } from './modules/school/routes.js';
 import { academicRoutes } from './modules/academic/routes.js';
 import { auditRoutes } from './modules/audit/routes.js';
@@ -77,6 +78,7 @@ export async function buildApp({
       v1.addHook('preHandler', maintenanceGuard(db, API_PREFIX));
       await v1.register(healthRoutes, { db, config });
       await v1.register(authRoutes, { db, config });
+      await v1.register(mfaRoutes, { db });
       await v1.register(schoolRoutes, { db });
       await v1.register(academicRoutes, { db });
       await v1.register(auditRoutes, { db });

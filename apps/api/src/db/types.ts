@@ -28,8 +28,22 @@ export interface UserTable {
   last_login_at: Date | null;
   /** Set when an administrator assigns a temporary password. */
   must_change_password: Generated<number>;
+  /** Two-step sign-in (migration 0016). Base32 secrets; never logged or audited. */
+  totp_secret: string | null;
+  totp_pending_secret: string | null;
+  totp_enabled_at: Date | null;
+  totp_last_step: number | null;
   created_at: CreatedAt;
   updated_at: UpdatedAt;
+}
+
+export interface UserRecoveryCodeTable {
+  id: Generated<number>;
+  user_id: number;
+  /** SHA-256 of the normalized code. */
+  code_hash: string;
+  used_at: Date | null;
+  created_at: CreatedAt;
 }
 
 export interface UserRoleTable {
@@ -706,6 +720,7 @@ export interface Database {
   app_meta: AppMetaTable;
   release_records: ReleaseRecordTable;
   attendance_interventions: AttendanceInterventionTable;
+  user_recovery_codes: UserRecoveryCodeTable;
 }
 
 export type User = Selectable<UserTable>;

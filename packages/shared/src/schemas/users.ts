@@ -72,6 +72,8 @@ export interface UserItem {
   mustChangePassword: boolean;
   lastLoginAt: string | null;
   createdAt: string;
+  /** Two-step sign-in is on (U-8). */
+  mfaEnabled: boolean;
 }
 
 // Self-service ----------------------------------------------------------------

@@ -18,12 +18,15 @@ import { APP_VERSION } from '../version.js';
  *     tables/<t>.csv     the same rows as CSV for spreadsheets (null = empty cell)
  *     files/...          uploaded files (learning materials, student work)
  *
- * One consistent snapshot. Left out: password hashes, sessions, sign-in links, login attempts and the job queue —
+ * One consistent snapshot. Left out: password hashes, two-step secrets and recovery codes, sessions, sign-in links,
+ * login attempts and the job queue —
  * these are secrets or transient, not school records. The folder is NOT encrypted: it is personal data, so it is
  * created owner-only (0700/0600) and the export is audited. Hand it over and delete it securely afterwards.
  */
-const SKIP_TABLES = new Set(['sessions', 'user_tokens', 'login_attempts', 'jobs']);
-const SKIP_COLUMNS: Record<string, Set<string>> = { users: new Set(['password_hash']) };
+const SKIP_TABLES = new Set(['sessions', 'user_tokens', 'login_attempts', 'jobs', 'user_recovery_codes']);
+const SKIP_COLUMNS: Record<string, Set<string>> = {
+  users: new Set(['password_hash', 'totp_secret', 'totp_pending_secret', 'totp_last_step']),
+};
 
 const stamp = (d: Date) => d.toISOString().replace(/[-:]/g, '').replace('T', '-').slice(0, 15) + 'Z';
 

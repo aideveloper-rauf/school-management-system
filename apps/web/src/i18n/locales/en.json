@@ -17,7 +17,9 @@
     "logout": "Sign out",
     "forgotPassword": "Forgot your password?",
     "intro": "Welcome back. Sign in with the email or username your school gave you.",
-    "helpText": "Trouble signing in? Your school office can reset your account."
+    "helpText": "Trouble signing in? Your school office can reset your account.",
+    "mfaCode": "Authenticator code",
+    "mfaCodeHint": "The 6-digit code from your authenticator app. Lost your phone? Enter one of your recovery codes."
   },
   "nav": {
     "dashboard": "Dashboard",
@@ -110,7 +112,29 @@
     "intro": "Your profile, password and language.",
     "notYou": "Not you? Sign out",
     "languageTitle": "Language",
-    "languageHelp": "Used on this device. Your school administrator can change your default."
+    "languageHelp": "Used on this device. Your school administrator can change your default.",
+    "mfa": {
+      "title": "Two-step sign-in",
+      "intro": "Ask for a code from an authenticator app on your phone as well as your password.",
+      "introRecommended": "Recommended for your role: ask for a code from an authenticator app on your phone as well as your password, so a stolen password is not enough.",
+      "password": "Current password",
+      "on": "On",
+      "off": "Off",
+      "since": "since {{when}}",
+      "codesLeft_one": "{{count}} recovery code left.",
+      "codesLeft_other": "{{count}} recovery codes left.",
+      "setUp": "Set up two-step sign-in",
+      "step1": "Install an authenticator app (for example Google Authenticator or Microsoft Authenticator) on your phone.",
+      "step2": "In the app, add an account and type this key:",
+      "openInApp": "Or open it in an authenticator app on this device",
+      "step3": "Enter the 6-digit code the app shows.",
+      "turnOn": "Turn on",
+      "turnOff": "Turn off two-step sign-in",
+      "turnedOff": "Two-step sign-in turned off.",
+      "saveCodes": "Two-step sign-in is on. Save these recovery codes somewhere safe — each one signs you in once if you lose your phone. They will not be shown again.",
+      "copyCodes": "Copy codes",
+      "savedThem": "I have saved them"
+    }
   },
   "reset": {
     "requestTitle": "Reset your password",
@@ -211,7 +235,11 @@
     "setPassword": "Set password",
     "disableTitle": "Disable {{name}}?",
     "disabledNamed": "{{name}} was disabled.",
-    "enabledNamed": "{{name}} can sign in again."
+    "enabledNamed": "{{name}} can sign in again.",
+    "mfaReset": "Reset two-step sign-in",
+    "mfaResetHelp": "For someone who lost their phone and recovery codes. Turns it off and signs them out everywhere; they can set it up again.",
+    "mfaResetAction": "Reset",
+    "mfaResetDone": "Two-step sign-in reset."
   },
   "academic": {
     "title": "Academic setup",
@@ -487,7 +515,12 @@
     "aiOff": "AI drafting is not switched on for this school.",
     "aiPersonalData": "Remove names, phone numbers, emails or ID numbers. Only describe the topic or learning outcome.",
     "aiUnavailable": "The AI service could not be reached. Try again later; nothing else is affected.",
-    "maintenance": "The school system is being updated. Please try again shortly."
+    "maintenance": "The school system is being updated. Please try again shortly.",
+    "mfaRequired": "Enter the 6-digit code from your authenticator app.",
+    "mfaWrongCode": "That code is not right or has already been used. Try the newest code, or a recovery code.",
+    "mfaAlreadyOn": "Two-step sign-in is already on.",
+    "mfaNoSetup": "Start the setup again: the setup was not found.",
+    "mfaNotOn": "Two-step sign-in is not on for this account."
   },
   "common": {
     "loading": "Loading…",
@@ -1303,7 +1336,10 @@
       "recorded": "Follow-up recorded.",
       "history": "Follow-up history",
       "noHistory": "Nothing recorded yet.",
-      "statuses": { "open": "Open", "closed": "Closed" },
+      "statuses": {
+        "open": "Open",
+        "closed": "Closed"
+      },
       "openedBy": "Recorded by {{name}}, {{when}}",
       "closedBy": "Closed by {{name}}, {{when}}",
       "outcome": "Outcome (optional)",

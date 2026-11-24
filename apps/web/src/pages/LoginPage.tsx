@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { Link, Navigate, useLocation } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '../lib/auth';
@@ -12,6 +12,14 @@ export function LoginPage() {
   const location = useLocation();
   const [identifier, setIdentifier] = useState('');
   const [password, setPassword] = useState('');
+  // Two-step sign-in (U-8): shown after the server says the password was right and a code is needed.
+  const [needCode, setNeedCode] = useState(false);
+  const [code, setCode] = useState('');
+  const codeRef = useRef<HTMLInputElement>(null);
+  // Move focus to the new code field when it appears (screen readers announce it).
+  useEffect(() => {
+    if (needCode) codeRef.current?.focus();
+  }, [needCode]);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
 
@@ -25,10 +33,21 @@ export function LoginPage() {
     setBusy(true);
     setError(null);
     try {
-      await login({ identifier, password });
+      await login({ identifier, password, ...(needCode && code.trim() ? { code: code.trim() } : {}) });
     } catch (err) {
-      setError(err instanceof ApiError ? err.message : 'errors.network');
-      setPassword('');
+      const key = err instanceof ApiError ? err.message : 'errors.network';
+      if (key === 'errors.mfaRequired') {
+        setNeedCode(true);
+        setError(null);
+      } else if (key === 'errors.mfaWrongCode') {
+        setError(key);
+        setCode('');
+      } else {
+        setError(key);
+        setPassword('');
+        setNeedCode(false);
+        setCode('');
+      }
     } finally {
       setBusy(false);
     }
@@ -70,7 +89,32 @@ export function LoginPage() {
             hideLabel={t('common.hidePassword')}
           />
         </div>
-        <Button type="submit" variant="primary" busy={busy} disabled={!identifier || !password} className="w-full">
+        {needCode && (
+          <Field label={t('auth.mfaCode')} hint={t('auth.mfaCodeHint')}>
+            {(id, d) => (
+              <Input
+                id={id}
+                aria-describedby={d}
+                inputMode="numeric"
+                autoComplete="one-time-code"
+                autoCapitalize="none"
+                spellCheck={false}
+                maxLength={20}
+                required
+                value={code}
+                onChange={(e) => setCode(e.target.value)}
+                ref={codeRef}
+              />
+            )}
+          </Field>
+        )}
+        <Button
+          type="submit"
+          variant="primary"
+          busy={busy}
+          disabled={!identifier || !password || (needCode && code.trim().length < 6)}
+          className="w-full"
+        >
           {busy ? t('auth.signingIn') : t('auth.submit')}
         </Button>
       </form>

@@ -3,6 +3,7 @@ import { useAuth } from '../../lib/auth';
 import { Avatar, Badge, Card, FormSection, PageHeader, useToast } from '../../components/ui';
 import { ChangePasswordForm } from '../../components/ChangePasswordForm';
 import { LanguageSwitcher } from '../../components/LanguageSwitcher';
+import { TwoStepSection } from './TwoStepSection';
 
 export default function AccountPage() {
   const { t } = useTranslation();
@@ -40,6 +41,7 @@ export default function AccountPage() {
           <FormSection title={t('account.changePassword')} description={t('account.changePasswordIntro')}>
             <ChangePasswordForm submitLabel={t('account.saveNewPassword')} onDone={() => toast.success(t('account.passwordChanged'))} />
           </FormSection>
+          <TwoStepSection />
           <FormSection title={t('account.languageTitle')} description={t('account.languageHelp')}>
             <LanguageSwitcher />
           </FormSection>
