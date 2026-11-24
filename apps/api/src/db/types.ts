@@ -107,6 +107,20 @@ export interface JobTable {
   updated_at: UpdatedAt;
 }
 
+export interface AttendanceInterventionTable {
+  id: Generated<number>;
+  student_id: number;
+  action: string;
+  /** Pastoral free text: never copied into audit metadata or logs. */
+  note: string | null;
+  status: Generated<'open' | 'closed'>;
+  outcome: string | null;
+  opened_by: number | null;
+  opened_at: CreatedAt;
+  closed_by: number | null;
+  closed_at: Date | null;
+}
+
 export interface ReleaseRecordTable {
   id: Generated<number>;
   version: string;
@@ -691,6 +705,7 @@ export interface Database {
   jobs: JobTable;
   app_meta: AppMetaTable;
   release_records: ReleaseRecordTable;
+  attendance_interventions: AttendanceInterventionTable;
 }
 
 export type User = Selectable<UserTable>;

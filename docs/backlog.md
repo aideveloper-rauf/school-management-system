@@ -51,4 +51,5 @@ Detailed tasks, IDs, dependencies and exit gates for each item: [`roadmap.md`](r
 
 ## Phase 5 — Analytics & optional AI (only after core is stable)
 - [x] Dashboards from approved aggregates (small-group suppression)
+- [x] Attendance-risk indicators (computed, never stored) and staff-recorded interventions — Attendance → Follow-up (X-2; thresholds provisional until P0-3/P0-6)
 - [ ] AI provider adapter behind `FEATURE_AI`, school opt-in, de-identified prompts, human review — framework, guards, opt-in and UI done; **no provider bundled yet** (needs the `@anthropic-ai/sdk` dependency approved, ADR 0006)

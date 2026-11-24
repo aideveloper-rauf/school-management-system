@@ -46,6 +46,12 @@ export const IMPORT_COLUMNS: Record<ImportKind, { required: readonly string[]; o
 export const ATTENDANCE_STATUSES = ['present', 'absent', 'late', 'excused'] as const;
 export type AttendanceStatus = (typeof ATTENDANCE_STATUSES)[number];
 
+/** Attendance-risk follow-up (roadmap X-2): what staff did about a flagged student. */
+export const INTERVENTION_ACTIONS = ['guardian_contacted', 'meeting', 'counsellor_referral', 'home_visit', 'other'] as const;
+export type InterventionAction = (typeof INTERVENTION_ACTIONS)[number];
+/** Attendance-risk defaults: flagged below this rate, or after this many absences in a row. */
+export const ATTENDANCE_RISK = { rate: 80, consecutiveAbsences: 3, minMarkedDays: 5 } as const;
+
 /** ISO weekday numbers: 1 = Monday … 7 = Sunday. Schools choose which days they teach. */
 export const WEEKDAYS = [1, 2, 3, 4, 5, 6, 7] as const;
 export const ANNOUNCEMENT_AUDIENCES = ['school', 'role', 'grade', 'class', 'guardians_of_class'] as const;

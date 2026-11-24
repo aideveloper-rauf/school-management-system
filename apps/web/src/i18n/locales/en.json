@@ -458,6 +458,7 @@
     "attendanceLocked": "This register can no longer be changed directly. Request a correction instead.",
     "correctionPending": "A correction for this student and day is already waiting for a decision.",
     "correctionDecided": "This correction has already been decided.",
+    "interventionClosed": "This follow-up is already closed.",
     "timetableClassBusy": "This class already has a lesson in that period.",
     "timetableTeacherBusy": "That teacher is teaching another class in that period.",
     "timetableRoomBusy": "That room is in use in that period.",
@@ -1209,7 +1210,8 @@
     "tabs": {
       "register": "Register",
       "summary": "Summary",
-      "corrections": "Corrections"
+      "corrections": "Corrections",
+      "followUp": "Follow-up"
     },
     "date": "Date",
     "class": "Class",
@@ -1272,7 +1274,43 @@
     "reject": "Reject",
     "approved": "Correction approved.",
     "rejected": "Correction rejected.",
-    "reasonPrivacy": "Reasons are visible to approvers and the person who asked, and are never copied into the audit log."
+    "reasonPrivacy": "Reasons are visible to approvers and the person who asked, and are never copied into the audit log.",
+    "risk": {
+      "title": "Students who may need follow-up",
+      "help": "Students whose attendance is below {{rate}}%, or who have been absent {{days}} or more school days in a row. This is a prompt to check in, not a judgement — excused days are not counted.",
+      "window": "Period",
+      "lastDays_one": "Last {{count}} day",
+      "lastDays_other": "Last {{count}} days",
+      "none": "No students need follow-up for this period.",
+      "lowRate": "{{rate}}% attendance",
+      "inARow_one": "{{count}} day absent in a row",
+      "inARow_other": "{{count}} days absent in a row",
+      "followUpOpen": "Follow-up open",
+      "followUp": "Follow up",
+      "summary": "absent {{absent}} of {{marked}} marked days",
+      "record": "Record what you did",
+      "action": "Action",
+      "actions": {
+        "guardian_contacted": "Contacted guardian",
+        "meeting": "Meeting with student or guardian",
+        "counsellor_referral": "Referred to counsellor",
+        "home_visit": "Home visit",
+        "other": "Other"
+      },
+      "note": "Note",
+      "noteHint": "Visible to staff who follow up this student. Never copied into the audit log.",
+      "save": "Record follow-up",
+      "recorded": "Follow-up recorded.",
+      "history": "Follow-up history",
+      "noHistory": "Nothing recorded yet.",
+      "statuses": { "open": "Open", "closed": "Closed" },
+      "openedBy": "Recorded by {{name}}, {{when}}",
+      "closedBy": "Closed by {{name}}, {{when}}",
+      "outcome": "Outcome (optional)",
+      "close": "Close follow-up",
+      "closed": "Follow-up closed.",
+      "privacy": "Only the student's teachers and the principal see this list. Notes are never copied into the audit log."
+    }
   },
   "timetable": {
     "title": "Timetable",

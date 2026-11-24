@@ -6,6 +6,7 @@ import {
   GENDERS,
   GUARDIAN_RELATIONSHIPS,
   IMPORT_KINDS,
+  INTERVENTION_ACTIONS,
   STAFF_STATUSES,
   STUDENT_LEAVE_REASONS,
   STUDENT_STATUSES,
@@ -228,6 +229,14 @@ export const requestCorrectionSchema = z.object({
   reason: text(500),
 });
 export const decideCorrectionSchema = z.object({ decision: z.enum(['approved', 'rejected']) });
+
+// Attendance risk and interventions (roadmap X-2)
+export const attendanceRiskQuerySchema = z.object({
+  classSectionId: z.coerce.number().int().positive().optional(),
+  days: z.coerce.number().int().min(7).max(180).default(30),
+});
+export const openInterventionSchema = z.object({ action: z.enum(INTERVENTION_ACTIONS), note: optionalText(1000).optional() });
+export const closeInterventionSchema = z.object({ outcome: optionalText(1000).optional() });
 export const correctionListQuerySchema = paginationQuerySchema.extend({
   status: z.enum(['pending', 'approved', 'rejected']).optional(),
 });

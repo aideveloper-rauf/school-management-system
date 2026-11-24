@@ -13,6 +13,7 @@ import * as m0011 from './0011_certificates.js';
 import * as m0012 from './0012_notifications.js';
 import * as m0013 from './0013_ai_opt_in.js';
 import * as m0014 from './0014_release_records.js';
+import * as m0015 from './0015_attendance_interventions.js';
 
 /**
  * Static registry so migrations work identically from tsx and compiled dist/.
@@ -33,6 +34,7 @@ const migrations: Record<string, Migration> = {
   '0012_notifications': m0012,
   '0013_ai_opt_in': m0013,
   '0014_release_records': m0014,
+  '0015_attendance_interventions': m0015,
 };
 
 export const migrationProvider: MigrationProvider = {

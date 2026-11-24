@@ -2,12 +2,16 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { sql } from 'kysely';
 import type { Db } from '../db/client.js';
 import { createMigrator } from '../db/migrator.js';
+import { migrationProvider } from '../db/migrations/index.js';
 import { maintenanceMessage, setMaintenance } from '../lib/maintenance.js';
 import { finishUpgrade, installedVersion, nodeVersionSupported, preflight, startUpgrade, upgradeState } from '../release/upgrade.js';
 import { freshDb } from './test-db.js';
 
 let db: Db;
-const LATEST = '0014_release_records';
+/** The newest migration: rolled back in beforeAll so the test has a database change to apply. */
+const LATEST = Object.keys(await migrationProvider.getMigrations())
+  .sort()
+  .at(-1)!;
 
 beforeAll(async () => {
   ({ db } = await freshDb());

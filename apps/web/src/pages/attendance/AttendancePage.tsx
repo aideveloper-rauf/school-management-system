@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router';
 import { useTranslation } from 'react-i18next';
-import { BarChart3, CheckCheck, ClipboardCheck, ClipboardList, FilePen, Lock, Printer, Save } from 'lucide-react';
+import { BarChart3, CheckCheck, ClipboardCheck, ClipboardList, FilePen, HeartHandshake, Lock, Printer, Save } from 'lucide-react';
 import { ATTENDANCE_STATUSES, type AttendanceStatus, type Paginated } from '@sms/shared';
 import { api } from '../../lib/api';
 import { useAuth } from '../../lib/auth';
@@ -22,6 +22,7 @@ import {
   Tabs,
   useToast,
 } from '../../components/ui';
+import { FollowUpTab } from './FollowUpTab';
 
 interface Registers {
   date: string;
@@ -75,7 +76,7 @@ interface Correction {
   decidedBy: string | null;
 }
 
-type Tab = 'register' | 'summary' | 'corrections';
+type Tab = 'register' | 'summary' | 'corrections' | 'followUp';
 const TONE: Record<AttendanceStatus, string> = {
   present: 'bg-ok text-white border-ok',
   absent: 'bg-danger text-white border-danger',
@@ -87,7 +88,7 @@ export default function AttendancePage() {
   const { t } = useTranslation();
   const { can } = useAuth();
   const [params, setParams] = useSearchParams();
-  const tab = (['register', 'summary', 'corrections'] as const).includes(params.get('tab') as Tab)
+  const tab = (['register', 'summary', 'corrections', 'followUp'] as const).includes(params.get('tab') as Tab)
     ? (params.get('tab') as Tab)
     : 'register';
   const canTake = can('attendance.record.scoped') || can('attendance.correct');
@@ -111,11 +112,15 @@ export default function AttendancePage() {
             ...(canTake
               ? [{ key: 'corrections' as const, label: t('attendance.tabs.corrections'), icon: <FilePen className="size-4" /> }]
               : []),
+            ...(canTake
+              ? [{ key: 'followUp' as const, label: t('attendance.tabs.followUp'), icon: <HeartHandshake className="size-4" /> }]
+              : []),
           ]}
         />
         {tab === 'register' && canTake && <RegisterTab />}
         {(tab === 'summary' || !canTake) && <SummaryTab />}
         {tab === 'corrections' && canTake && <CorrectionsTab />}
+        {tab === 'followUp' && canTake && <FollowUpTab />}
       </div>
     </>
   );

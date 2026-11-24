@@ -15,6 +15,7 @@ import { auditRoutes } from './modules/audit/routes.js';
 import { userRoutes } from './modules/users/routes.js';
 import { peopleRoutes } from './modules/people/routes.js';
 import { attendanceRoutes } from './modules/attendance/routes.js';
+import { attendanceRiskRoutes } from './modules/attendance/risk.js';
 import { timetableRoutes } from './modules/timetable/routes.js';
 import { announcementRoutes } from './modules/announcements/routes.js';
 import { learningRoutes } from './modules/learning/routes.js';
@@ -82,6 +83,7 @@ export async function buildApp({
       await v1.register(userRoutes, { db });
       await v1.register(peopleRoutes, { db });
       await v1.register(attendanceRoutes, { db });
+      await v1.register(attendanceRiskRoutes, { db });
       await v1.register(timetableRoutes, { db });
       await v1.register(announcementRoutes, { db });
       await v1.register(learningRoutes, { db, config });
