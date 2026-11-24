@@ -521,7 +521,24 @@ export const studentRoutes: FastifyPluginAsync<{ db: Db }> = async (app, { db })
         .orderBy('e.roll_no')
         .orderBy('s.full_name')
         .execute();
+      const section = await db
+        .selectFrom('class_sections as c')
+        .innerJoin('grades as g', 'g.id', 'c.grade_id')
+        .innerJoin('academic_years as y', 'y.id', 'c.academic_year_id')
+        .leftJoin('staff_profiles as t', 't.id', 'c.class_teacher_id')
+        .select(['c.id', 'c.name', 'c.medium', 'g.name as grade_name', 'y.label as year_label', 't.full_name as class_teacher'])
+        .where('c.id', '=', id)
+        .executeTakeFirstOrThrow();
       return {
+        // Heading for the printable class list (C-15).
+        classSection: {
+          id: section.id,
+          name: section.name,
+          medium: section.medium,
+          gradeName: section.grade_name,
+          yearLabel: section.year_label,
+          classTeacher: section.class_teacher,
+        },
         items: rows.map((r) => ({
           id: r.id,
           admissionNo: r.admission_no,

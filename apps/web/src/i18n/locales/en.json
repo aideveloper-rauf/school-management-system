@@ -1020,7 +1020,17 @@
     "username": "Username",
     "usernameHint": "Letters, digits and . _ - only, e.g. 2027.010",
     "temporaryPassword": "Temporary password",
-    "accountCreated": "Sign-in created. Give the student their username and temporary password."
+    "accountCreated": "Sign-in created. Give the student their username and temporary password.",
+    "classList": {
+      "action": "Print class list",
+      "title": "Class list — {{cls}} ({{year}})",
+      "classTeacher": "Class teacher: {{name}}",
+      "count_one": "{{count}} student",
+      "count_other": "{{count}} students",
+      "printedOn": "Printed {{date}}",
+      "roll": "No.",
+      "blank": "Blank column for notes"
+    }
   },
   "staff": {
     "title": "Staff",

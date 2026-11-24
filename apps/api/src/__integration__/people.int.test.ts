@@ -234,7 +234,9 @@ describe('staff, assignments and teacher scope', () => {
 
   it('class teacher gains scope over that class', async () => {
     await ok(admin('PUT', `/class-sections/${sec6A}/class-teacher`, { staffId }));
-    await ok(teacher('GET', `/class-sections/${sec6A}/students`));
+    const classList = await ok(teacher('GET', `/class-sections/${sec6A}/students`));
+    // Heading for the printable class list (C-15).
+    expect(classList.classSection).toMatchObject({ id: sec6A, classTeacher: 'Ruwan Teacher' });
     const sec = await ok(admin('GET', `/class-sections/${sec6A}`));
     expect(sec.classTeacher).toMatchObject({ id: staffId, fullName: 'Ruwan Teacher' });
     await ok(admin('PUT', `/class-sections/${sec6A}/class-teacher`, { staffId: null }));

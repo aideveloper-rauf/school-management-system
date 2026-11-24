@@ -36,6 +36,7 @@ const CertificatesPage = lazy(() => import('./pages/certificates/CertificatesPag
 const VerifyPage = lazy(() => import('./pages/certificates/VerifyPage'));
 const AnalyticsPage = lazy(() => import('./pages/analytics/AnalyticsPage'));
 const PrintCertificatePage = lazy(() => import('./pages/certificates/PrintCertificatePage'));
+const PrintClassListPage = lazy(() => import('./pages/students/PrintClassListPage'));
 
 /** Built screens by nav path; the rest show a "not available yet" placeholder. */
 const PAGES: Record<string, ComponentType> = {
@@ -79,6 +80,7 @@ export function App() {
               <Route path="/verify" element={<VerifyPage />} />
               <Route element={<RequireAuth />}>
                 <Route path="print/certificate/:id" element={<PrintCertificatePage />} />
+                <Route path="print/class-list/:id" element={<PrintClassListPage />} />
                 <Route element={<AppShell />}>
                   <Route index element={<DashboardPage />} />
                   <Route path="account" element={<AccountPage />} />

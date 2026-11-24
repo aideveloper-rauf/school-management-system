@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router';
 import { useTranslation } from 'react-i18next';
-import { ArrowUpRight, GraduationCap, Search, Upload, UserPlus } from 'lucide-react';
+import { ArrowUpRight, GraduationCap, Printer, Search, Upload, UserPlus } from 'lucide-react';
 import { GENDERS, STUDENT_STATUSES, type Paginated } from '@sms/shared';
 import { useAuth } from '../../lib/auth';
 import { query, useResource } from '../../lib/data';
@@ -248,6 +248,11 @@ export default function StudentsPage() {
                 </option>
               ))}
             </Select>
+            {sectionId && (
+              <a href={`#/print/class-list/${sectionId}`} target="_blank" rel="noopener">
+                <Button icon={<Printer className="size-4" />}>{t('students.classList.action')}</Button>
+              </a>
+            )}
             {filtered && (
               <Button
                 variant="ghost"
