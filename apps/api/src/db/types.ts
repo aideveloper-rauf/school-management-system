@@ -12,6 +12,8 @@ export interface SchoolTable {
   timezone: string;
   /** Migration 0013: school opted in to AI drafting (also needs FEATURE_AI + a provider). */
   ai_enabled: Generated<number>;
+  /** Health reporting opt-in (migration 0018, S-6). */
+  health_reporting_enabled: Generated<number>;
   created_at: CreatedAt;
   updated_at: UpdatedAt;
 }

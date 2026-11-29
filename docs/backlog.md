@@ -67,6 +67,6 @@ Not built on purpose; revisit with the pilot school:
 - [x] Time-limited, school-approved support access, every request audited (S-7, ADR 0007) — Administration → Support access
 - [ ] Incident response, vulnerability disclosure, release and end-of-support policies (S-8) — drafted in `docs/policies/`; the product owner must fill in the TO CONFIRM items (contacts, response times, support window) and get legal advice on breach notification
 - [x] Release channels as signed static files (`npm run release:publish`) and in-app update check → download → verify → stage, no auto-apply — System status → Updates (S-3, S-4, ADR 0008). Hosting: any static HTTPS location; set `UPDATE_FEED_URL` per installation
-- [ ] Opt-in version/health reporting to a control plane, no school data (S-6) — needs the control plane
+- [x] Opt-in version/health reporting, no school data (S-6, ADR 0009): installation `HEALTH_REPORT_URL` + school opt-in in School settings; exact report on System status; reference receiver `npm run control-plane` for the product team
 - [ ] Public website, registration and onboarding workflow (S-1, S-2) — needs product, pricing and framework decisions
 - [ ] Managed provisioning via authorized hosting APIs (S-5) — needs the chosen provider and H-2

@@ -25,6 +25,7 @@ npm run backup              # encrypted backup to BACKUP_DIR (needs BACKUP_PASSP
 npm run backup:verify -- <file>   # decrypt and check a backup, writes nothing
 npm run restore -- <file>   # restore into an EMPTY database only
 npm run host-check          # hosting compatibility gate (H-1); see docs/deployment.md
+npm run control-plane       # product team's health-report receiver (S-6, not for school servers); see docs/deployment.md
 npm run release -- --key <private key file>   # signed release package in release/ (see docs/upgrade.md)
 npm run release:keygen -- --out <file outside repo>   # one-time signing key; add public key to trusted-keys.ts
 npm run release:publish -- --key <private key file> --notes "…"   # add the built release to release/channel/ (upload that folder)

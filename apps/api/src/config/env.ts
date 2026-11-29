@@ -47,6 +47,9 @@ const envSchema = z.object({
   // Update check (S-4): folder URL of the product team's signed release channel. Empty = no update check.
   UPDATE_FEED_URL: z.string().default(''),
   UPDATE_CHANNEL: z.enum(['stable', 'beta']).default('stable'),
+  // Health reporting (S-6): the product team's receiver URL and the token it issued. Empty URL = never reports.
+  HEALTH_REPORT_URL: z.string().default(''),
+  HEALTH_REPORT_TOKEN: z.string().default(''),
 });
 
 export type AppConfig = z.infer<typeof envSchema>;
@@ -80,6 +83,16 @@ export function loadConfig(source: NodeJS.ProcessEnv = process.env): AppConfig {
     }
     if (u.protocol !== 'https:' && (cfg.NODE_ENV === 'production' || u.protocol !== 'http:'))
       throw new Error('UPDATE_FEED_URL must be an https:// URL.');
+  }
+  if (cfg.HEALTH_REPORT_URL) {
+    let u: URL;
+    try {
+      u = new URL(cfg.HEALTH_REPORT_URL);
+    } catch {
+      throw new Error('HEALTH_REPORT_URL must be a URL.');
+    }
+    if (u.protocol !== 'https:' && (cfg.NODE_ENV === 'production' || u.protocol !== 'http:'))
+      throw new Error('HEALTH_REPORT_URL must be an https:// URL.');
   }
   return cfg;
 }

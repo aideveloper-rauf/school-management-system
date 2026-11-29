@@ -5,6 +5,7 @@ import { useResource } from '../lib/data';
 import { formatDateTime, formatRelative } from '../lib/format';
 import { Alert, Badge, Button, Card, DescriptionList, Loading, PageHeader, type Tone } from '../components/ui';
 import { UpdatesCard } from './status/UpdatesCard';
+import { HealthReportCard } from './status/HealthReportCard';
 
 interface OpsStatus {
   appVersion: string;
@@ -232,6 +233,7 @@ export default function StatusPage() {
               </div>
             </Card>
             <UpdatesCard />
+            <HealthReportCard />
           </div>
           <Deliveries />
         </div>

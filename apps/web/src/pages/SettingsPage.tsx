@@ -170,6 +170,7 @@ export default function SettingsPage() {
         )}
       </form>
       {canManage && <AiSettings />}
+      {canManage && <HealthReportSettings />}
     </>
   );
 }
@@ -204,6 +205,43 @@ function AiSettings() {
             }}
           >
             {on ? t('settings.aiDisable') : t('settings.aiEnable')}
+          </Button>
+        </div>
+      </Card>
+    </div>
+  );
+}
+
+/** School opt-in for health reporting to the product team (S-6). Shown only when the installation has a receiver set. */
+function HealthReportSettings() {
+  const { t } = useTranslation();
+  const toast = useToast();
+  const status = useResource<{ available: boolean; schoolEnabled: boolean }>('/ops/health-report');
+  const [busy, setBusy] = useState(false);
+  if (!status.data?.available) return null;
+  const on = status.data.schoolEnabled;
+  return (
+    <div className="mt-6">
+      <Card title={t('settings.healthTitle')} description={t('settings.healthHelp')}>
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <p className="text-sm">{on ? t('settings.healthOn') : t('settings.healthOffState')}</p>
+          <Button
+            variant={on ? 'secondary' : 'primary'}
+            busy={busy}
+            onClick={async () => {
+              setBusy(true);
+              try {
+                await api('/school', { method: 'PATCH', body: { healthReportingEnabled: !on } });
+                toast.success(t('common.saved'));
+                status.reload();
+              } catch (e) {
+                toast.error(t((e as Error).message));
+              } finally {
+                setBusy(false);
+              }
+            }}
+          >
+            {on ? t('settings.healthDisable') : t('settings.healthEnable')}
           </Button>
         </div>
       </Card>

@@ -251,6 +251,10 @@ export async function runHostCheck(cfg: AppConfig, db: Db, opts: HostCheckOption
     }
   }
   if (cfg.FEATURE_AI) targets.push(['Outbound AI provider', 'api.anthropic.com', 443]);
+  if (cfg.HEALTH_REPORT_URL) {
+    const u = new URL(cfg.HEALTH_REPORT_URL);
+    targets.push(['Outbound health receiver', u.hostname, Number(u.port) || (u.protocol === 'http:' ? 80 : 443)]);
+  }
   if (cfg.UPDATE_FEED_URL) {
     const u = new URL(cfg.UPDATE_FEED_URL);
     targets.push(['Outbound release channel', u.hostname, Number(u.port) || (u.protocol === 'http:' ? 80 : 443)]);

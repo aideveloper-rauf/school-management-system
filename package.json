@@ -29,6 +29,7 @@
     "check:bundle": "node scripts/check-bundle-size.mjs",
     "release": "tsx scripts/release/build.ts",
     "release:publish": "tsx scripts/release/publish.ts",
+    "control-plane": "tsx apps/api/src/control-plane/server.ts",
     "release:keygen": "tsx scripts/release/keygen.ts"
   },
   "devDependencies": {

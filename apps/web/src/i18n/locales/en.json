@@ -432,7 +432,13 @@
     "aiOn": "On for this school.",
     "aiOffState": "Off for this school.",
     "aiEnable": "Turn on",
-    "aiDisable": "Turn off"
+    "aiDisable": "Turn off",
+    "healthTitle": "Health reporting to the product team",
+    "healthHelp": "Once a day, send the product team this installation’s release, backup age and background-job counts so they can spot problems early. It never includes the school’s name, people or records. See the exact report on System status.",
+    "healthOn": "Health reports are being sent.",
+    "healthOffState": "Health reports are off.",
+    "healthEnable": "Turn on health reports",
+    "healthDisable": "Turn off health reports"
   },
   "crud": {
     "add": "Add {{noun}}",
@@ -531,7 +537,8 @@
     "supportNotActive": "This support access has already ended.",
     "updatesNotConfigured": "The update check is not set up on this installation (UPDATE_FEED_URL).",
     "updateNotLatest": "That is not the newest available release. Check for updates again.",
-    "updateQueued": "This release is already being downloaded."
+    "updateQueued": "This release is already being downloaded.",
+    "healthReportingOff": "Health reporting is not turned on for this school."
   },
   "common": {
     "loading": "Loading…",
@@ -878,7 +885,8 @@
       "support_grant_revoked": "Support access revoked",
       "support_request": "Support request",
       "release_update_checked": "Checked for updates",
-      "release_update_download_requested": "Update download requested"
+      "release_update_download_requested": "Update download requested",
+      "school_health_report_sent": "Health report sent"
     }
   },
   "status": {
@@ -1880,5 +1888,19 @@
     "downloadVerify": "Download and verify {{version}}",
     "queued": "Download queued",
     "help": "Releases are checked once a day and downloaded only when you ask. Every file is checked against the product team’s signature. Nothing is installed automatically."
+  },
+  "healthReport": {
+    "title": "Health reporting",
+    "on": "Reporting",
+    "off": "Off",
+    "notAvailable": "This installation is not set up to report to the product team (HEALTH_REPORT_URL). Nothing is sent.",
+    "offHelp": "The installation can report, but the school has not turned it on (School settings). Nothing is sent.",
+    "onHelp": "Once a day this installation sends the report below to the product team. It contains no school name, people or records.",
+    "installationId": "Installation id",
+    "lastSent": "Last sent",
+    "show": "Show the report",
+    "hide": "Hide the report",
+    "sendNow": "Send now",
+    "sent": "Health report sent"
   }
 }

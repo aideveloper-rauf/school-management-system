@@ -84,3 +84,16 @@ CLIs are `node cli/<name>.js` (instead of `dist/cli/...`).
 
 An in-app update client: upgrades use the signed package and the `upgrade` CLI ([upgrade.md](upgrade.md)); maintenance
 mode is `cli/maintenance.js on|off`.
+
+## Health reporting to the product team (optional, S-6)
+
+Off by default. To turn it on, the product team gives the installation two values: `HEALTH_REPORT_URL` (their
+receiver, `https://…/v1/health-reports`) and `HEALTH_REPORT_TOKEN`. Then the school's administrator turns it on in
+*School settings*. The cron job sends one small report a day: release, backup age, job counts. *System status → Health
+reporting* shows the exact report and the installation id. No school name, people or records are ever sent (ADR 0009).
+
+**For the product team (receiver):** run `npm run control-plane` on your own server, behind an HTTPS reverse proxy,
+with `CONTROL_DATA_DIR`, `CONTROL_INGEST_TOKEN` (24+ characters), `CONTROL_ADMIN_USER` and `CONTROL_ADMIN_PASSWORD`
+(12+ characters). Optional: `CONTROL_HOST`, `CONTROL_PORT` (default 127.0.0.1:4100). The dashboard at `/` lists
+installations and what needs attention. Name an installation by adding `{"<installation id>": "School name"}` to
+`CONTROL_DATA_DIR/labels.json` once the school has told you its id. Back up `CONTROL_DATA_DIR`.

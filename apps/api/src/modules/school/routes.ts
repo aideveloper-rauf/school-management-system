@@ -13,6 +13,7 @@ const updateSchoolSchema = z
     defaultLocale: z.enum(LOCALES),
     timezone: z.string().min(1).max(64),
     aiEnabled: z.boolean(),
+    healthReportingEnabled: z.boolean(),
   })
   .partial()
   .refine((v) => Object.keys(v).length > 0, 'At least one field is required');
@@ -52,6 +53,7 @@ export const schoolRoutes: FastifyPluginAsync<{ db: Db }> = async (app, { db }) 
           ...(input.defaultLocale !== undefined && { default_locale: input.defaultLocale }),
           ...(input.timezone !== undefined && { timezone: input.timezone }),
           ...(input.aiEnabled !== undefined && { ai_enabled: input.aiEnabled ? 1 : 0 }),
+          ...(input.healthReportingEnabled !== undefined && { health_reporting_enabled: input.healthReportingEnabled ? 1 : 0 }),
         })
         .where('id', '=', s.id)
         .execute();
