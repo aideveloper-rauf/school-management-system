@@ -12,6 +12,7 @@ import type { AppConfig } from '../../config/env.js';
 import type { Db } from '../../db/client.js';
 import { recordAudit } from '../../lib/audit.js';
 import { AppError, invalid } from '../../lib/errors.js';
+import { activeSupportGrant, isSupportAccount } from '../../lib/support.js';
 import { hashPassword, verifyPassword } from '../../lib/password.js';
 import { SESSION_COOKIE, requireAuth, revokeSessions, sessionCookieOptions } from '../../plugins/auth.js';
 import { consumeUserToken, recentResetRequests, requestUserToken, revokeUserTokens } from '../users/tokens.js';
@@ -50,6 +51,13 @@ export const authRoutes: FastifyPluginAsync<{ db: Db; config: AppConfig }> = asy
         await recordAudit(db, req, { action: 'auth.login.mfa_failed', actorUserId: userId, entityType: 'user', entityId: userId });
         throw new AppError('UNAUTHENTICATED', 'errors.mfaWrongCode');
       }
+    }
+    // Support accounts (S-7) sign in only under an active, school-approved grant. Checked after the password and
+    // second step, so it tells a guesser nothing.
+    const roles = (await db.selectFrom('user_roles').select('role').where('user_id', '=', userId).execute()).map((r) => r.role);
+    if (isSupportAccount(roles) && !(await activeSupportGrant(db, userId))) {
+      await recordAudit(db, req, { action: 'auth.login.support_denied', actorUserId: userId, entityType: 'user', entityId: userId });
+      throw new AppError('FORBIDDEN', 'errors.supportAccessNotGranted');
     }
     await recordAttempt(db, identifier, req.ip, true);
 

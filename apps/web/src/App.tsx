@@ -34,6 +34,7 @@ const ExamsPage = lazy(() => import('./pages/exams/ExamsPage'));
 const ResultsPage = lazy(() => import('./pages/results/ResultsPage'));
 const CertificatesPage = lazy(() => import('./pages/certificates/CertificatesPage'));
 const VerifyPage = lazy(() => import('./pages/certificates/VerifyPage'));
+const SupportPage = lazy(() => import('./pages/SupportPage'));
 const AnalyticsPage = lazy(() => import('./pages/analytics/AnalyticsPage'));
 const PrintCertificatePage = lazy(() => import('./pages/certificates/PrintCertificatePage'));
 const PrintClassListPage = lazy(() => import('./pages/students/PrintClassListPage'));
@@ -58,6 +59,7 @@ const PAGES: Record<string, ComponentType> = {
   '/results': ResultsPage,
   '/certificates': CertificatesPage,
   '/analytics': AnalyticsPage,
+  '/support': SupportPage,
 };
 
 export function App() {

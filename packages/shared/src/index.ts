@@ -8,3 +8,4 @@ export * from './schemas/academic.js';
 export * from './schemas/users.js';
 export * from './schemas/people.js';
 export * from './schemas/operations.js';
+export * from './schemas/support.js';

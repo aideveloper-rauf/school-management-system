@@ -35,6 +35,7 @@ const CATEGORY_TONE: Record<AuditCategory, Tone> = {
   academic: 'ok',
   settings: 'warn',
   backups: 'neutral',
+  support: 'danger',
 };
 
 function categoryOf(action: string): AuditCategory | null {

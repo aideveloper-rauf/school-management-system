@@ -4,6 +4,8 @@ import { CSRF_HEADER, isLocale, isRole, permissionsFor, type Permission, type Se
 import type { AppConfig } from '../config/env.js';
 import type { Db } from '../db/client.js';
 import { AppError, forbidden, unauthenticated } from '../lib/errors.js';
+import { recordAudit } from '../lib/audit.js';
+import { activeSupportGrant, isSupportAccount } from '../lib/support.js';
 import { sha256Hex } from '../lib/tokens.js';
 
 export const SESSION_COOKIE = 'sms_session';
@@ -18,6 +20,8 @@ export interface AuthContext {
   csrfToken: string;
   /** Temporary password in use: only routes with config.allowDuringPasswordChange are reachable. */
   mustChangePassword: boolean;
+  /** Support accounts only (S-7): the active grant this session acts under. Every request is audited. */
+  supportGrant: { id: number; expiresAt: Date } | null;
 }
 
 declare module 'fastify' {
@@ -78,6 +82,16 @@ export async function loadAuthContext(db: Db, cfg: AppConfig, rawToken: string):
     .map((r) => r.role)
     .filter(isRole);
 
+  // A support account without an active, school-approved grant has no session (expired or revoked → signed out).
+  let supportGrant: AuthContext['supportGrant'] = null;
+  if (isSupportAccount(roles)) {
+    supportGrant = await activeSupportGrant(db, row.user_id);
+    if (!supportGrant) {
+      await db.deleteFrom('sessions').where('id_hash', '=', sessionHash).execute();
+      return null;
+    }
+  }
+
   if (Date.now() - new Date(row.last_seen_at).getTime() > TOUCH_INTERVAL_MS) {
     const now = new Date();
     await db
@@ -93,6 +107,7 @@ export async function loadAuthContext(db: Db, cfg: AppConfig, rawToken: string):
     sessionHash,
     csrfToken: row.csrf_token,
     mustChangePassword: Boolean(row.must_change_password),
+    supportGrant,
   };
 }
 
@@ -128,6 +143,23 @@ export const authPlugin = fp<{ db: Db; config: AppConfig }>(async (app, { db, co
       if (typeof header !== 'string' || header !== req.auth.csrfToken) {
         throw new AppError('CSRF_FAILED', 'errors.csrf');
       }
+    }
+  });
+
+  // Support sessions are fully audited (S-7): one event per request — method, route pattern and status only, never
+  // query strings, bodies or record contents.
+  app.addHook('onResponse', async (req: FastifyRequest, reply: FastifyReply) => {
+    const grant = req.auth?.supportGrant;
+    if (!grant || req.method === 'OPTIONS' || req.method === 'HEAD') return;
+    try {
+      await recordAudit(db, req, {
+        action: 'support.request',
+        entityType: 'support_grant',
+        entityId: grant.id,
+        metadata: { method: req.method, route: req.routeOptions.url ?? 'unknown', status: reply.statusCode },
+      });
+    } catch (err) {
+      req.log.error({ err }, 'support request audit failed');
     }
   });
 });

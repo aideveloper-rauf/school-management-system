@@ -15,6 +15,7 @@ import * as m0013 from './0013_ai_opt_in.js';
 import * as m0014 from './0014_release_records.js';
 import * as m0015 from './0015_attendance_interventions.js';
 import * as m0016 from './0016_two_step_sign_in.js';
+import * as m0017 from './0017_support_access.js';
 
 /**
  * Static registry so migrations work identically from tsx and compiled dist/.
@@ -37,6 +38,7 @@ const migrations: Record<string, Migration> = {
   '0014_release_records': m0014,
   '0015_attendance_interventions': m0015,
   '0016_two_step_sign_in': m0016,
+  '0017_support_access': m0017,
 };
 
 export const migrationProvider: MigrationProvider = {

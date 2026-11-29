@@ -6,8 +6,25 @@
  * guardian–student link) before returning or changing data.
  * UI visibility derived from these values is a convenience, not security.
  */
-export const ROLES = ['school_admin', 'principal', 'academic_coordinator', 'teacher', 'registrar', 'student', 'guardian'] as const;
+export const ROLES = [
+  'school_admin',
+  'principal',
+  'academic_coordinator',
+  'teacher',
+  'registrar',
+  'student',
+  'guardian',
+  'support',
+] as const;
 export type Role = (typeof ROLES)[number];
+
+/**
+ * Vendor support account (roadmap S-7, ADR 0007). It is the account's only role, and it can sign in only while a
+ * school-approved support grant is active. It sees configuration and system state, never student records.
+ */
+export const SUPPORT_ROLE = 'support' satisfies Role;
+/** Longest support grant a school can approve, in hours. */
+export const SUPPORT_GRANT_MAX_HOURS = 72;
 
 export const PERMISSIONS = [
   // Operations / settings
@@ -19,6 +36,7 @@ export const PERMISSIONS = [
   'audit.read',
   'ops.status.read',
   'ops.backup.manage',
+  'support.manage',
   // Academic structure
   'academic.structure.read',
   'academic.structure.manage',
@@ -82,6 +100,7 @@ export const ROLE_PERMISSIONS: Record<Role, readonly Permission[]> = {
     'staff.manage',
     'timetable.manage',
     'announcements.publish',
+    'support.manage',
     // Admin can manage accounts but does not get marks/results powers by default.
   ],
   principal: [
@@ -102,6 +121,7 @@ export const ROLE_PERMISSIONS: Record<Role, readonly Permission[]> = {
     'certificates.revoke',
     'analytics.read',
     'announcements.publish',
+    'support.manage',
   ],
   academic_coordinator: [
     ...READ_BASICS,
@@ -140,6 +160,8 @@ export const ROLE_PERMISSIONS: Record<Role, readonly Permission[]> = {
   ],
   student: [...READ_BASICS, 'learning.read.own', 'results.read.own'],
   guardian: [...READ_BASICS, 'learning.read.own', 'results.read.own'],
+  // Configuration and system state only: enough to diagnose setup, sign-in and job problems.
+  support: ['self.profile.read', 'school.settings.read', 'users.read', 'audit.read', 'ops.status.read', 'academic.structure.read'],
 };
 
 export function isRole(value: unknown): value is Role {

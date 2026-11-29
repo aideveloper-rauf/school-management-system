@@ -13,6 +13,7 @@ import {
   FileUp,
   GraduationCap,
   LayoutDashboard,
+  LifeBuoy,
   Megaphone,
   ScrollText,
   Settings,
@@ -100,6 +101,7 @@ export const NAV_GROUPS: NavGroup[] = [
       { path: '/analytics', labelKey: 'nav.analytics', icon: BarChart3, anyOf: ['analytics.read'] },
       { path: '/audit', labelKey: 'nav.audit', icon: ScrollText, anyOf: ['audit.read'] },
       { path: '/status', labelKey: 'nav.status', icon: Activity, anyOf: ['ops.status.read'] },
+      { path: '/support', labelKey: 'nav.support', icon: LifeBuoy, anyOf: ['support.manage'] },
     ],
   },
 ];

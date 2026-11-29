@@ -23,6 +23,15 @@ describe('role permissions', () => {
     expect(hasPermission(['principal'], 'results.publish')).toBe(true);
   });
 
+  it('keeps support accounts away from student records and changes', () => {
+    const p = permissionsFor(['support']);
+    for (const perm of p) expect(perm).toMatch(/\.read$|^self\./);
+    expect(p.has('students.read.all')).toBe(false);
+    expect(p.has('support.manage')).toBe(false);
+    expect(hasPermission(['school_admin'], 'support.manage')).toBe(true);
+    expect(hasPermission(['principal'], 'support.manage')).toBe(true);
+  });
+
   it('merges permissions across multiple roles', () => {
     const p = permissionsFor(['teacher', 'registrar']);
     expect(p.has('marks.enter.scoped')).toBe(true);

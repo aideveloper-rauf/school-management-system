@@ -40,7 +40,8 @@
     "learning": "Learning",
     "questions": "Question bank",
     "certificates": "Certificates",
-    "analytics": "Analytics"
+    "analytics": "Analytics",
+    "support": "Support access"
   },
   "dashboard": {
     "welcome": "Welcome, {{name}}",
@@ -92,7 +93,8 @@
     "teacher": "Teacher",
     "registrar": "Registrar",
     "student": "Student",
-    "guardian": "Parent / guardian"
+    "guardian": "Parent / guardian",
+    "support": "Support (vendor)"
   },
   "account": {
     "title": "Your account",
@@ -520,7 +522,13 @@
     "mfaWrongCode": "That code is not right or has already been used. Try the newest code, or a recovery code.",
     "mfaAlreadyOn": "Two-step sign-in is already on.",
     "mfaNoSetup": "Start the setup again: the setup was not found.",
-    "mfaNotOn": "Two-step sign-in is not on for this account."
+    "mfaNotOn": "Two-step sign-in is not on for this account.",
+    "supportAccessNotGranted": "This support account has no approved access right now. Ask the school administrator to approve support access.",
+    "supportRoleExclusive": "A support account cannot have other roles.",
+    "supportAccountRequired": "Choose an account with the Support role.",
+    "supportAccountDisabled": "This support account is disabled.",
+    "supportAlreadyActive": "This account already has active support access. Revoke it first to change the time.",
+    "supportNotActive": "This support access has already ended."
   },
   "common": {
     "loading": "Loading…",
@@ -572,7 +580,8 @@
     "teacher": "Takes attendance and enters marks for assigned classes.",
     "registrar": "Maintains student records and parent links.",
     "student": "Sees their own timetable, work and released results.",
-    "guardian": "Sees their own children's attendance and released results."
+    "guardian": "Sees their own children's attendance and released results.",
+    "support": "Product support. Can sign in only while the school has approved access; sees settings and system status, not student records."
   },
   "table": {
     "range": "{{from}}–{{to}} of {{total}}",
@@ -625,7 +634,8 @@
       "learning": "Learning",
       "exams": "Exams",
       "certificates": "Certificates",
-      "ai": "AI"
+      "ai": "AI",
+      "support": "Support access"
     },
     "entities": {
       "user": "User",
@@ -651,7 +661,8 @@
       "grading_scale": "Grading scale",
       "exam_series": "Exam",
       "exam_component": "Exam paper",
-      "certificate_template": "Certificate template"
+      "certificate_template": "Certificate template",
+      "support_grant": "Support access"
     },
     "metaKeys": {
       "fields": "Changed fields",
@@ -858,7 +869,11 @@
       "certificate_template_updated": "Certificate template changed",
       "certificate_issued": "Certificate issued",
       "certificate_revoked": "Certificate revoked",
-      "ai_question_drafts": "AI question drafts requested"
+      "ai_question_drafts": "AI question drafts requested",
+      "auth_login_support_denied": "Support sign-in refused (no approved access)",
+      "support_grant_created": "Support access approved",
+      "support_grant_revoked": "Support access revoked",
+      "support_request": "Support request"
     }
   },
   "status": {
@@ -1791,5 +1806,44 @@
     "kept": "Saved",
     "savedDraft": "Saved as a draft question. Edit it and send it for review.",
     "sourceLabel": "AI draft, edited by teacher"
+  },
+  "support": {
+    "title": "Support access",
+    "description": "Let the product support team into this installation for a limited time. They see settings, accounts and system status, never student records, and everything they do is recorded in the audit log.",
+    "grantTitle": "Approve support access",
+    "grantHelp": "Choose the support account, how long access lasts and why. Access ends automatically at the end time.",
+    "noAccounts": "There is no support account yet. Create one on Users & roles with the Support role (and no other role), then approve it here.",
+    "account": "Support account",
+    "chooseAccount": "Choose an account…",
+    "duration": "Access lasts",
+    "hours_one": "{{count}} hour",
+    "hours_other": "{{count}} hours",
+    "reason": "Reason",
+    "reasonHint": "For example the support ticket number and the problem. Do not include student details.",
+    "noTwoStep": "This account has not turned on two-step sign-in. Ask the support team to turn it on during the first session.",
+    "grant": "Approve access",
+    "granted": "Support access approved",
+    "historyTitle": "Access history",
+    "historyHelp": "The latest 100 approvals. Open the Audit log and filter by \"Support access\" to see each request.",
+    "none": "Support access has never been approved.",
+    "statuses": {
+      "active": "Active",
+      "expired": "Ended",
+      "revoked": "Revoked"
+    },
+    "twoStepOn": "Two-step sign-in is on",
+    "twoStepOff": "Two-step sign-in is off",
+    "grantedBy": "Approved by {{name}}, {{when}}",
+    "endsIn": "ends {{when}}",
+    "endedAt": "ended {{when}}",
+    "revokedBy": "revoked by {{name}}, {{when}}",
+    "requests_one": "{{count}} request",
+    "requests_other": "{{count}} requests",
+    "revoke": "Revoke access",
+    "revokeTitle": "Revoke support access?",
+    "revokeBody": "{{name}} is signed out at once and cannot sign in again until access is approved again.",
+    "revoked": "Support access revoked",
+    "bannerTitle": "Support session",
+    "banner": "You are signed in under support access approved by the school. Everything you do is recorded. Access ends {{when}}."
   }
 }

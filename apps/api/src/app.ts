@@ -25,6 +25,7 @@ import { examRoutes } from './modules/exams/routes.js';
 import { certificateRoutes } from './modules/certificates/routes.js';
 import { analyticsRoutes } from './modules/analytics/routes.js';
 import { aiRoutes } from './modules/ai/routes.js';
+import { supportRoutes } from './modules/support/routes.js';
 import { createAiProvider, type AiProvider } from './lib/ai.js';
 import { maintenanceGuard } from './lib/maintenance.js';
 import { loggerOptions } from './lib/log.js';
@@ -94,6 +95,7 @@ export async function buildApp({
       await v1.register(certificateRoutes, { db });
       await v1.register(analyticsRoutes, { db });
       await v1.register(aiRoutes, { db, ai: ai === undefined ? createAiProvider(config) : ai });
+      await v1.register(supportRoutes, { db });
     },
     { prefix: API_PREFIX },
   );

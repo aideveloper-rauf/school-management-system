@@ -135,6 +135,18 @@ export interface AttendanceInterventionTable {
   closed_at: Date | null;
 }
 
+/** Support access grants (migration 0017, roadmap S-7). `reason` is free text: never copied into audit or logs. */
+export interface SupportGrantTable {
+  id: Generated<number>;
+  user_id: number;
+  reason: string;
+  granted_by: number | null;
+  granted_at: CreatedAt;
+  expires_at: Date;
+  revoked_by: number | null;
+  revoked_at: Date | null;
+}
+
 export interface ReleaseRecordTable {
   id: Generated<number>;
   version: string;
@@ -721,6 +733,7 @@ export interface Database {
   release_records: ReleaseRecordTable;
   attendance_interventions: AttendanceInterventionTable;
   user_recovery_codes: UserRecoveryCodeTable;
+  support_grants: SupportGrantTable;
 }
 
 export type User = Selectable<UserTable>;

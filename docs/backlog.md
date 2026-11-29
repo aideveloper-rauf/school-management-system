@@ -62,3 +62,11 @@ Not built on purpose; revisit with the pilot school:
 - [x] Dashboards from approved aggregates (small-group suppression)
 - [x] Attendance-risk indicators (computed, never stored) and staff-recorded interventions — Attendance → Follow-up (X-2; thresholds provisional until P0-3/P0-6)
 - [x] AI provider adapter behind `FEATURE_AI`, school opt-in, de-identified prompts, human review — Claude provider via `@anthropic-ai/sdk` (ADR 0006). Off by default; the pilot school must still approve the data flow (P0-9) before an installation turns it on.
+
+## Phase 6 — Scale and support
+- [x] Time-limited, school-approved support access, every request audited (S-7, ADR 0007) — Administration → Support access
+- [ ] Incident response, vulnerability disclosure, release and end-of-support policies (S-8) — drafted in `docs/policies/`; the product owner must fill in the TO CONFIRM items (contacts, response times, support window) and get legal advice on breach notification
+- [ ] Release service with channels; in-app update check → download → verify → stage, no auto-apply (S-3, S-4) — needs the vendor's release host
+- [ ] Opt-in version/health reporting to a control plane, no school data (S-6) — needs the control plane
+- [ ] Public website, registration and onboarding workflow (S-1, S-2) — needs product, pricing and framework decisions
+- [ ] Managed provisioning via authorized hosting APIs (S-5) — needs the chosen provider and H-2

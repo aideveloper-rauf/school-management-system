@@ -6,7 +6,8 @@ import { useAuth } from '../lib/auth';
 import { useResource } from '../lib/data';
 import { NAV_GROUPS } from '../routes/nav';
 import { LanguageSwitcher } from './LanguageSwitcher';
-import { Avatar, DropdownMenu, IconButton } from './ui';
+import { formatDateTime } from '../lib/format';
+import { Alert, Avatar, DropdownMenu, IconButton } from './ui';
 
 const COLLAPSE_KEY = 'sms.sidebarCollapsed';
 const readCollapsed = () => {
@@ -92,7 +93,7 @@ function SidebarNav({ collapsed, onNavigate }: { collapsed: boolean; onNavigate?
 }
 
 export function AppShell() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { session, logout } = useAuth();
   const navigate = useNavigate();
   const school = useResource<{ name: string; shortName: string | null }>('/school');
@@ -206,6 +207,13 @@ export function AppShell() {
           </div>
         </header>
         <main id="main" className="mx-auto w-full max-w-7xl px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
+          {session?.supportAccessUntil && (
+            <div className="mb-4 print:hidden">
+              <Alert tone="info" title={t('support.bannerTitle')}>
+                {t('support.banner', { when: formatDateTime(session.supportAccessUntil, i18n.language) })}
+              </Alert>
+            </div>
+          )}
           <Outlet />
         </main>
       </div>

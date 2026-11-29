@@ -43,4 +43,6 @@ export interface SessionResponse {
   csrfToken: string;
   /** True after an administrator set a temporary password; the UI must ask for a new one. */
   mustChangePassword: boolean;
+  /** Support accounts only (S-7): when the school-approved access ends (ISO time); null for everyone else. */
+  supportAccessUntil: string | null;
 }

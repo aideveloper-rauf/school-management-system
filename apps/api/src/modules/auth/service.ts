@@ -3,6 +3,7 @@ import { permissionsFor, isRole, isLocale, type SessionResponse } from '@sms/sha
 import type { AppConfig } from '../../config/env.js';
 import type { Db } from '../../db/client.js';
 import { DUMMY_HASH_PROMISE, hashPassword, needsRehash, verifyPassword } from '../../lib/password.js';
+import { activeSupportGrant, isSupportAccount } from '../../lib/support.js';
 import { newCsrfToken, newToken, sha256Hex } from '../../lib/tokens.js';
 
 /** Throttle windows. Tune with the pilot school; keep failures-per-account low. */
@@ -93,10 +94,12 @@ export async function buildSessionResponse(db: Db, userId: number, csrfToken: st
   const roles = (await db.selectFrom('user_roles').select('role').where('user_id', '=', userId).execute())
     .map((r) => r.role)
     .filter(isRole);
+  const grant = isSupportAccount(roles) ? await activeSupportGrant(db, userId) : null;
   return {
     user: { id: user.id, displayName: user.display_name, roles, locale: isLocale(user.locale) ? user.locale : 'en' },
     permissions: [...permissionsFor(roles)].sort(),
     csrfToken,
     mustChangePassword: Boolean(user.must_change_password),
+    supportAccessUntil: grant ? grant.expiresAt.toISOString() : null,
   };
 }

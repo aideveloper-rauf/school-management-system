@@ -17,7 +17,8 @@ export const identifierSchema = z
 const rolesSchema = z
   .array(z.enum(ROLES))
   .max(ROLES.length)
-  .refine((r) => new Set(r).size === r.length, 'Duplicate role');
+  .refine((r) => new Set(r).size === r.length, 'Duplicate role')
+  .refine((r) => !r.includes('support') || r.length === 1, 'errors.supportRoleExclusive');
 
 /**
  * Create a user either by email invitation (they choose a password via the emailed link) or
