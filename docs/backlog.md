@@ -1,5 +1,9 @@
 # Build backlog
 
+> **29 November 2026:** Blueprint v2 (premium platform: Super Admin, one-click Cloud, all portals, native apps) is drafted in
+> `docs/school-management-blueprint.md` and awaits approval (§17 decisions). After approval this backlog and
+> `docs/roadmap.md` are rewritten by v2 phases. Items below are the v1 plan, kept as history.
+
 Ordered per `instruction.md` → *Product delivery order*. Tick items only when they meet the Definition of Done.
 Detailed tasks, IDs, dependencies and exit gates for each item: [`roadmap.md`](roadmap.md).
 
