@@ -11,6 +11,8 @@ interface OpsStatus {
   appVersion: string;
   schemaVersion: string | null;
   setupComplete: boolean;
+  privacyNoticePublished: boolean;
+  dpoContactPublished: boolean;
   queue: Partial<Record<'pending' | 'running' | 'done' | 'failed', number>>;
   lastBackup: { at: string; file: string | null; bytes: number } | null;
   lastRestore: { at: string; from: string | null } | null;
@@ -56,6 +58,8 @@ function issuesOf(s: OpsStatus, t: (k: string, o?: Record<string, unknown>) => s
       title: t('status.issues.deliveryFailed', { count: s.deliveryFailures24h }),
       fix: t('status.issues.deliveryFailedFix'),
     });
+  if (s.setupComplete && (!s.privacyNoticePublished || !s.dpoContactPublished))
+    out.push({ tone: 'warn', title: t('status.issues.privacy'), fix: t('status.issues.privacyFix') });
   if (!s.setupComplete) out.push({ tone: 'warn', title: t('status.issues.setup'), fix: t('status.issues.setupFix') });
   return out;
 }

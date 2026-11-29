@@ -5,9 +5,9 @@ Detailed tasks, IDs, dependencies and exit gates for each item: [`roadmap.md`](r
 
 ## Phase 0 — Discovery (needs the pilot school; not code)
 - [ ] Confirm school type/size, languages, grading scales, report-sheet samples, term calendar
-- [ ] Confirm cPanel provider & plan; run the compatibility gate (Node LTS, Passenger, MySQL version, cron, limits)
+- [ ] Confirm cPanel provider & plan; run the compatibility gate (Node LTS, Passenger, MySQL version, cron, limits) — candidates and the Sri Lanka data-residency rule: `docs/hosting.md`
 - [ ] Permission matrix sign-off (does `packages/shared/src/roles.ts` match reality?)
-- [ ] Data retention, guardian verification and consent policy
+- [ ] Data retention, guardian verification and consent policy — legal framework researched: `docs/policies/data-protection.md` (PDPA in force 1 Jan 2027; child = under 16; host in Sri Lanka). The school still sets retention periods and its consent basis
 
 ## Phase 1 — Foundation
 - [x] Monorepo, shared contracts, API skeleton, error format, config validation
@@ -71,3 +71,9 @@ Not built on purpose; revisit with the pilot school:
 - [x] Public website, static HTML/CSS (S-1, ADR 0010): `apps/site`, `npm run site:build`. Before going live: set the product name and email addresses in `apps/site/site.config.json`; prices are "ask for a quote" until set
 - [x] Registration and onboarding status workflow (S-2, ADR 0011): control plane → School onboarding; ordered steps with who/when/how, automatic DNS TXT domain check, private status link for the school. The team still decides its contact-verification policy
 - [ ] Managed provisioning via authorized hosting APIs (S-5) — needs the chosen provider and H-2
+
+## Data protection (Personal Data Protection Act No. 9 of 2022) — ADR 0012
+- [x] Privacy notice (Schedule V template) and Data Protection Officer contact, public page, System status warning
+- [x] Per-person data export for access requests (s.13), audited, separation of duties kept
+- [x] Obligations map, processor agreement template, breach notification (draft rules: 72 h) in docs/policies
+- [ ] Retention periods and automatic deletion; consent records per purpose — need the school's policy (P0-6)

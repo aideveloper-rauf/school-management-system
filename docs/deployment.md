@@ -5,6 +5,9 @@
 
 ## Requirements to confirm with the host
 
+Which host and where: see [hosting.md](hosting.md). Servers in Sri Lanka are the default (data protection law, s.26).
+
+
 - cPanel **Application Manager / "Setup Node.js App"** (Passenger) with Node.js 22 or 24 LTS.
 - MySQL 8.0+ or MariaDB 10.6+, utf8mb4, InnoDB.
 - HTTPS certificate on the school's (sub)domain.

@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router';
 import { useTranslation } from 'react-i18next';
-import { ChevronDown, LogOut, Menu, PanelLeftClose, PanelLeftOpen, UserRound, X } from 'lucide-react';
+import { ChevronDown, LogOut, Menu, PanelLeftClose, PanelLeftOpen, ShieldCheck, UserRound, X } from 'lucide-react';
 import { useAuth } from '../lib/auth';
 import { useResource } from '../lib/data';
 import { NAV_GROUPS } from '../routes/nav';
@@ -200,6 +200,7 @@ export function AppShell() {
                 }
                 items={[
                   { label: t('account.title'), icon: <UserRound className="size-4" />, onSelect: () => navigate('/account') },
+                  { label: t('privacy.link'), icon: <ShieldCheck className="size-4" />, onSelect: () => navigate('/privacy') },
                   { label: t('auth.logout'), icon: <LogOut className="size-4" />, onSelect: () => void logout() },
                 ]}
               />

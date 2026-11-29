@@ -4,6 +4,7 @@ import { LOCALES } from '@sms/shared';
 import { api } from '../lib/api';
 import { useAuth } from '../lib/auth';
 import { useResource, useSubmit } from '../lib/data';
+import { PrivacySettings } from './settings/PrivacySettings';
 import { Alert, Button, Card, Field, FormSection, Input, Loading, PageHeader, Select, useToast } from '../components/ui';
 
 interface School {
@@ -169,6 +170,7 @@ export default function SettingsPage() {
           </div>
         )}
       </form>
+      {canManage && <PrivacySettings />}
       {canManage && <AiSettings />}
       {canManage && <HealthReportSettings />}
     </>

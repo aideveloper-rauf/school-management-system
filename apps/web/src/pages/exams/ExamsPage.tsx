@@ -617,7 +617,7 @@ function SetupTab({
   const subjects = useResource<{ items: Array<{ id: number; name: string; isActive: boolean }> }>('/subjects');
   const submit = useSubmit();
   const [scaleName, setScaleName] = useState('');
-  const [bandsText, setBandsText] = useState('75 A\n65 B\n50 C\n35 S\n0 W');
+  const [bandsText, setBandsText] = useState('75 A Distinction\n65 B Very good pass\n50 C Credit pass\n35 S Ordinary pass\n0 W Weak');
   const [seriesName, setSeriesName] = useState('');
   const [scaleVersionId, setScaleVersionId] = useState('');
   const [comp, setComp] = useState({ gradeId: '', subjectId: '', name: '', maxMarks: '100', weight: '100' });

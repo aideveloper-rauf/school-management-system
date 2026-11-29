@@ -438,7 +438,17 @@
     "healthOn": "Health reports are being sent.",
     "healthOffState": "Health reports are off.",
     "healthEnable": "Turn on health reports",
-    "healthDisable": "Turn off health reports"
+    "healthDisable": "Turn off health reports",
+    "privacyTitle": "Privacy notice and Data Protection Officer",
+    "privacyHelp": "Sri Lanka’s Personal Data Protection Act requires the school to tell families and staff what it collects and why, and to publish its Data Protection Officer’s contact. Both appear on a public page linked from the sign-in screen.",
+    "dpoName": "Data Protection Officer",
+    "dpoEmail": "Their email",
+    "dpoPhone": "Their phone",
+    "privacyNotice": "Privacy notice",
+    "privacyNoticeHint": "Plain text. Start from the template, then complete every part marked [School to complete] before publishing.",
+    "privacyUseTemplate": "Start from the template",
+    "privacyPublish": "Publish",
+    "privacyView": "View the public page"
   },
   "crud": {
     "add": "Add {{noun}}",
@@ -645,7 +655,8 @@
       "exams": "Exams",
       "certificates": "Certificates",
       "ai": "AI",
-      "support": "Support access"
+      "support": "Support access",
+      "privacy": "Privacy"
     },
     "entities": {
       "user": "User",
@@ -886,7 +897,9 @@
       "support_request": "Support request",
       "release_update_checked": "Checked for updates",
       "release_update_download_requested": "Update download requested",
-      "school_health_report_sent": "Health report sent"
+      "school_health_report_sent": "Health report sent",
+      "school_privacy_updated": "Privacy notice or Data Protection Officer updated",
+      "privacy_personal_data_exported": "Personal data downloaded"
     }
   },
   "status": {
@@ -943,7 +956,9 @@
       "setupFix": "Run the first-time setup to create the school and its administrator.",
       "deliveryFailed_one": "{{count}} email/SMS failed in the last day",
       "deliveryFailed_other": "{{count}} emails/SMS failed in the last day",
-      "deliveryFailedFix": "Check the delivery list below. Wrong addresses need correcting on the guardian record; gateway errors need the email or SMS settings checked."
+      "deliveryFailedFix": "Check the delivery list below. Wrong addresses need correcting on the guardian record; gateway errors need the email or SMS settings checked.",
+      "privacy": "No privacy notice or Data Protection Officer contact is published",
+      "privacyFix": "Sri Lanka’s Personal Data Protection Act requires both. Add them in School settings → Privacy notice and Data Protection Officer."
     },
     "sms": "SMS",
     "smsTransports": {
@@ -1700,7 +1715,7 @@
     "scalesHelp": "Changing a scale makes a new version; exams keep the version they were set up with.",
     "scaleName": "Scale name",
     "bands": "Bands",
-    "bandsHint": "One per line: lowest percentage, grade, optional label. Include a band at 0.",
+    "bandsHint": "One per line: lowest percentage, grade, optional label. Include a band at 0. The starting bands are the G.C.E. O/L grades (A 75, B 65, C 50, S 35, W below 35); change them if your school uses others.",
     "addScale": "Add scale",
     "scaleSaved": "Grading scale saved.",
     "newSeries": "New exam",
@@ -1902,5 +1917,18 @@
     "hide": "Hide the report",
     "sendNow": "Send now",
     "sent": "Health report sent"
+  },
+  "privacy": {
+    "link": "Privacy notice",
+    "title": "Privacy notice: {{school}}",
+    "updated": "Last updated {{date}}",
+    "none": "The school has not published its privacy notice yet. Contact the school office for details of how it uses personal data.",
+    "dpoTitle": "Data Protection Officer",
+    "noDpo": "The school has not published its Data Protection Officer’s contact yet. Contact the school office.",
+    "rightsHint": "You can ask the school in writing to see, correct or erase personal data about you or your child. The school must reply in writing within 21 working days.",
+    "backToSignIn": "Back to sign-in",
+    "template": "This notice explains how {{school}} uses personal data in its school management system, as required by the Personal Data Protection Act, No. 9 of 2022.\n\nWho we are\n{{school}} is the controller of this data. [School to complete: address and phone number.] Our Data Protection Officer's contact is shown below.\n\nWhat we hold\n- Students: name, name with initials, admission number, date of birth, gender, class and enrolment history, attendance, homework and work handed in, marks, published results and certificates.\n- Parents and guardians: name, phone, email, preferred language and their link to the student.\n- Staff: name, staff number, designation, work email and phone.\n- Everyone who signs in: user name, sign-in times and an audit record of changes they make, including the IP address used.\nA child is anyone under 16. Data about a child is a special category under the Act.\n\nWhy we use it, and on what basis\nTo run the school: admissions and records, timetables, attendance, teaching and homework, examinations and results, certificates, and telling families about absences and announcements. [School to complete: the legal basis for each purpose, for example a duty under education law or circulars, the performance of a public task, or the consent of a parent or guardian.]\n\nConsent\nWhere we rely on consent, a parent or legal guardian gives it for a child under 16. You can withdraw consent at any time by writing to the Data Protection Officer. Withdrawing does not affect what was done before.\n\nWho sees it\nOnly school staff who need it for their work see a student's records: for example, teachers see the classes they teach. Parents and guardians see only their own children. Our software supplier can reach the system only when we approve it, for a limited time, and every action is recorded. They cannot see student records. [School to complete: any other recipients, for example examination authorities or the education office.]\n\nWhere it is kept\n[School to complete: the hosting provider and the country where the server is.] Email and SMS messages pass through [School to complete: email and SMS providers]. We do not send student data outside Sri Lanka except as stated here.\n\nHow long we keep it\n[School to complete: how long records are kept after a student leaves or a staff member leaves, for example \"results and certificates permanently; other records for N years\".] Backups are deleted after [School to complete] days.\n\nAutomated decisions\nThe system does not make decisions about anyone automatically. It flags students whose attendance is slipping so that a teacher can follow up; a person decides what happens next.\n\nYour rights\nYou can ask in writing to see the personal data we hold about you or your child, to correct or complete it, to have it erased in the cases the Act allows, or to withdraw consent. We reply in writing within 21 working days. If you are not satisfied, you can complain to the Data Protection Authority of Sri Lanka.\n\nDo you have to give us this data?\n[School to complete: which data is required for admission or by law, and what happens if it is not provided.]",
+    "export": "Download personal data",
+    "exportHelp": "Everything the system holds about this person, for a written access request. Reply within 21 working days. The download is recorded in the audit log."
   }
 }

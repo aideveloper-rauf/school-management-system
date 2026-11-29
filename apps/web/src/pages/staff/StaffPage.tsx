@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState, type FormEvent } from 'react';
+import { PersonalDataLink } from '../../components/PersonalDataLink';
 import { Link } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { BookOpen, Briefcase, Pencil, Plus, Search, Trash2, Upload, UserPlus, UserRound } from 'lucide-react';
@@ -275,7 +276,12 @@ function StaffDrawer({ staffId, onClose, onChanged }: { staffId: number; onClose
       title={s?.fullName ?? t('common.loading')}
       description={s ? [s.staffNo, s.designation].filter(Boolean).join(' · ') : undefined}
       onClose={onClose}
-      footer={<Button onClick={onClose}>{t('common.close')}</Button>}
+      footer={
+        <div className="flex w-full items-center justify-between gap-2">
+          <PersonalDataLink subject="staff" id={staffId} />
+          <Button onClick={onClose}>{t('common.close')}</Button>
+        </div>
+      }
     >
       {res.error ? (
         <Alert>{t(res.error.message)}</Alert>

@@ -64,7 +64,7 @@ export const healthRoutes: FastifyPluginAsync<{ db: Db; config: AppConfig }> = a
         .select(['status', db.fn.countAll<number>().as('count')])
         .groupBy('status')
         .execute(),
-      db.selectFrom('schools').select('id').executeTakeFirst(),
+      db.selectFrom('schools').select(['id', 'privacy_notice', 'dpo_email', 'dpo_phone']).executeTakeFirst(),
       db
         .selectFrom('app_meta')
         .select(['meta_key', 'meta_value'])
@@ -85,6 +85,9 @@ export const healthRoutes: FastifyPluginAsync<{ db: Db; config: AppConfig }> = a
       appVersion: APP_VERSION,
       schemaVersion,
       setupComplete: Boolean(school),
+      // PDPA s.11 and s.20(4): a published notice and a reachable Data Protection Officer.
+      privacyNoticePublished: Boolean(school?.privacy_notice),
+      dpoContactPublished: Boolean(school?.dpo_email || school?.dpo_phone),
       queue: Object.fromEntries(queue.map((q) => [q.status, Number(q.count)])),
       // File name and time only: the backup's location on disk is not exposed.
       lastBackup: m.last_backup_at

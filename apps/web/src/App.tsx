@@ -33,6 +33,7 @@ const QuestionsPage = lazy(() => import('./pages/questions/QuestionsPage'));
 const ExamsPage = lazy(() => import('./pages/exams/ExamsPage'));
 const ResultsPage = lazy(() => import('./pages/results/ResultsPage'));
 const CertificatesPage = lazy(() => import('./pages/certificates/CertificatesPage'));
+const PrivacyPage = lazy(() => import('./pages/PrivacyPage'));
 const VerifyPage = lazy(() => import('./pages/certificates/VerifyPage'));
 const SupportPage = lazy(() => import('./pages/SupportPage'));
 const AnalyticsPage = lazy(() => import('./pages/analytics/AnalyticsPage'));
@@ -80,6 +81,7 @@ export function App() {
               <Route path="/reset-password" element={<ResetPasswordPage />} />
               <Route path="/accept-invite" element={<AcceptInvitePage />} />
               <Route path="/verify" element={<VerifyPage />} />
+              <Route path="/privacy" element={<PrivacyPage />} />
               <Route element={<RequireAuth />}>
                 <Route path="print/certificate/:id" element={<PrintCertificatePage />} />
                 <Route path="print/class-list/:id" element={<PrintClassListPage />} />

@@ -14,6 +14,12 @@ export interface SchoolTable {
   ai_enabled: Generated<number>;
   /** Health reporting opt-in (migration 0018, S-6). */
   health_reporting_enabled: Generated<number>;
+  /** Privacy notice and Data Protection Officer (migration 0019, PDPA s.11 and s.20). Public information. */
+  dpo_name: string | null;
+  dpo_email: string | null;
+  dpo_phone: string | null;
+  privacy_notice: string | null;
+  privacy_notice_updated_at: Date | null;
   created_at: CreatedAt;
   updated_at: UpdatedAt;
 }

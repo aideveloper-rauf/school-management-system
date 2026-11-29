@@ -6,8 +6,8 @@
 
 | Severity | Examples | First response |
 |---|---|---|
-| **S1 — critical** | Suspected or confirmed exposure of student, guardian or staff data; signing-key compromise; someone else controls an installation | Same day, any day **(TO CONFIRM)** |
-| **S2 — major** | A school cannot sign in, take attendance or publish results; backups failing; data damaged but not exposed | Next working day **(TO CONFIRM)** |
+| **S1 — critical** | Suspected or confirmed exposure of student, guardian or staff data; signing-key compromise; someone else controls an installation | Same day, any day |
+| **S2 — major** | A school cannot sign in, take attendance or publish results; backups failing; data damaged but not exposed | Next working day |
 | **S3 — minor** | One feature broken with a workaround; cosmetic or translation errors | Next release |
 
 When in doubt, treat it as the higher severity.
@@ -37,10 +37,14 @@ When in doubt, treat it as the higher severity.
 5. **Recover.** Fix the cause, apply a patched release if needed (see the [release policy](release.md)), and restore
    data from backup into a new database if records were damaged ([backup-restore.md](../backup-restore.md)). Turn off
    maintenance mode.
-6. **Notify.** If personal data may have been exposed, the school, as the controller of its data, decides with legal
-   advice whether to notify affected families and the regulator. Sri Lanka's Personal Data Protection Act No. 9 of 2022
-   sets out the obligations **(TO CONFIRM with a legal advisor: deadlines and the form of notice)**. The product team
-   provides the facts: what happened, which data, when and how it was contained.
+6. **Notify.** If personal data may have been exposed, the school, as the controller, must notify the Data Protection
+   Authority of Sri Lanka (Personal Data Protection Act No. 9 of 2022, section 23), from 1 January 2027 when that part
+   of the Act takes effect. The Act leaves the form and deadline to rules. The Authority's draft Breach Notification
+   Rules ask for notice within **72 hours** of becoming aware, with reasons for any delay, and notice to affected people
+   when the risk to them is high. Plan to that 72 hours, and check the final rules
+   ([data-protection.md](data-protection.md)). Most students are under 16, so their data is a special category. Treat
+   any exposure of student data as high risk. The product team, as processor, tells the school without delay and
+   provides the facts: what happened, which data, when, and how it was contained.
 7. **Review.** Within two weeks of an S1 or S2, write a short, blame-free review: timeline, cause, what worked, and the
    changes that prevent it from happening again. Add follow-up tasks to the backlog.
 
@@ -54,5 +58,5 @@ channel.
 
 ## Records
 
-Keep incident records (report, timeline, review) for at least **(TO CONFIRM)** years. Do not copy personal data into
+Keep incident records (report, timeline, review) for at least five years. Do not copy personal data into
 them.

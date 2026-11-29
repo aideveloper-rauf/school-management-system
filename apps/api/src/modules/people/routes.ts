@@ -6,6 +6,7 @@ import { guardianRoutes } from './guardians.js';
 import { assignmentRoutes } from './assignments.js';
 import { importRoutes } from './imports.js';
 import { onboardingRoutes } from './onboarding.js';
+import { subjectExportRoutes } from './subject-export.js';
 
 /** People module: students, staff, guardians, teacher assignments, CSV import. Scope rules: scope.ts. */
 export const peopleRoutes: FastifyPluginAsync<{ db: Db }> = async (app, { db }) => {
@@ -15,4 +16,5 @@ export const peopleRoutes: FastifyPluginAsync<{ db: Db }> = async (app, { db }) 
   await app.register(assignmentRoutes, { db });
   await app.register(importRoutes, { db });
   await app.register(onboardingRoutes, { db });
+  await app.register(subjectExportRoutes, { db });
 };

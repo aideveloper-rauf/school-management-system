@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { PersonalDataLink } from '../../components/PersonalDataLink';
 import { Link, useSearchParams } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { BadgeCheck, Contact, Inbox, Search, Upload, UserPlus, X } from 'lucide-react';
@@ -296,7 +297,12 @@ function GuardianDrawer({ id, onClose, onChanged }: { id: number; onClose: () =>
       open
       title={g?.fullName ?? t('common.loading')}
       onClose={onClose}
-      footer={<Button onClick={onClose}>{t('common.close')}</Button>}
+      footer={
+        <div className="flex w-full items-center justify-between gap-2">
+          <PersonalDataLink subject="guardians" id={id} />
+          <Button onClick={onClose}>{t('common.close')}</Button>
+        </div>
+      }
     >
       {res.error ? (
         <Alert>{t(res.error.message)}</Alert>

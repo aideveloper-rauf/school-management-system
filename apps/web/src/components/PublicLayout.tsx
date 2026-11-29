@@ -78,6 +78,11 @@ export function PublicLayout({ title, intro, children }: { title: string; intro?
             <h1 className="text-2xl leading-tight font-semibold tracking-[-0.01em]">{title}</h1>
             {intro && <p className="mt-2 text-sm text-fg-muted">{intro}</p>}
             <div className="mt-7">{children}</div>
+            <p className="mt-8 text-xs text-fg-muted">
+              <a className="underline hover:text-fg" href="#/privacy">
+                {t('privacy.link')}
+              </a>
+            </p>
           </div>
         </main>
       </div>

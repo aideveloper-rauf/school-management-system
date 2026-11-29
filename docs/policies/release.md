@@ -9,7 +9,7 @@ Releases use `MAJOR.MINOR.PATCH`:
 - **PATCH**: bug and security fixes. No new features. Database changes only when a fix needs them.
 - **MINOR**: new features and backward-compatible database changes (expand-and-contract, see `instruction.md`).
 - **MAJOR**: removes something schools rely on, or needs a new Node.js or database version. It is announced at least
-  **(TO CONFIRM: 3 months)** ahead.
+  **3 months** ahead.
 
 ## What every release must have
 

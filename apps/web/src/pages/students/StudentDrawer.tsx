@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState, type FormEvent } from 'react';
+import { PersonalDataLink } from '../../components/PersonalDataLink';
 import { useTranslation } from 'react-i18next';
 import { BadgeCheck, Check, History, Link2, Pencil, School, Star, Trash2, UserRound, Users, X } from 'lucide-react';
 import {
@@ -81,7 +82,12 @@ export function StudentDrawer({ studentId, onClose, onChanged }: { studentId: nu
         ) : undefined
       }
       onClose={onClose}
-      footer={<Button onClick={onClose}>{t('common.close')}</Button>}
+      footer={
+        <div className="flex w-full items-center justify-between gap-2">
+          <PersonalDataLink subject="students" id={studentId} />
+          <Button onClick={onClose}>{t('common.close')}</Button>
+        </div>
+      }
     >
       {res.error ? (
         <Alert>{t(res.error.message)}</Alert>
