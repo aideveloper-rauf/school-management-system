@@ -20,6 +20,9 @@ export interface SchoolTable {
   dpo_phone: string | null;
   privacy_notice: string | null;
   privacy_notice_updated_at: Date | null;
+  /** Retention periods in years after leaving (migration 0021); null = not set, nothing is listed. */
+  retention_student_years: number | null;
+  retention_staff_years: number | null;
   created_at: CreatedAt;
   updated_at: UpdatedAt;
 }
@@ -294,6 +297,8 @@ export interface StaffProfileTable {
   user_id: number | null;
   created_at: CreatedAt;
   updated_at: UpdatedAt;
+  /** Set when the record was anonymised under the retention policy (migration 0021). */
+  anonymised_at: Date | null;
 }
 
 export type StudentStatus = 'active' | 'left' | 'transferred' | 'graduated';
@@ -310,6 +315,8 @@ export interface StudentProfileTable {
   user_id: number | null;
   created_at: CreatedAt;
   updated_at: UpdatedAt;
+  /** Set when the record was anonymised under the retention policy (migration 0021). */
+  anonymised_at: Date | null;
 }
 
 export interface StudentStatusEventTable {
@@ -349,6 +356,8 @@ export interface GuardianProfileTable {
   user_id: number | null;
   created_at: CreatedAt;
   updated_at: UpdatedAt;
+  /** Set when the record was anonymised under the retention policy (migration 0021). */
+  anonymised_at: Date | null;
 }
 
 export type GuardianRelationship = 'mother' | 'father' | 'guardian' | 'other';

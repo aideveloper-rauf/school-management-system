@@ -148,9 +148,11 @@ export const authPlugin = fp<{ db: Db; config: AppConfig }>(async (app, { db, co
 
   // Support sessions are fully audited (S-7): one event per request — method, route pattern and status only, never
   // query strings, bodies or record contents.
-  app.addHook('onResponse', async (req: FastifyRequest, reply: FastifyReply) => {
+  // onSend (not onResponse): the audit row is written before the response leaves, so a support request is never
+  // answered without its record.
+  app.addHook('onSend', async (req: FastifyRequest, reply: FastifyReply, payload: unknown) => {
     const grant = req.auth?.supportGrant;
-    if (!grant || req.method === 'OPTIONS' || req.method === 'HEAD') return;
+    if (!grant || req.method === 'OPTIONS' || req.method === 'HEAD') return payload;
     try {
       await recordAudit(db, req, {
         action: 'support.request',
@@ -161,6 +163,7 @@ export const authPlugin = fp<{ db: Db; config: AppConfig }>(async (app, { db, co
     } catch (err) {
       req.log.error({ err }, 'support request audit failed');
     }
+    return payload;
   });
 });
 

@@ -28,6 +28,7 @@ import { aiRoutes } from './modules/ai/routes.js';
 import { supportRoutes } from './modules/support/routes.js';
 import { updateRoutes } from './modules/health/updates.js';
 import { reportingRoutes } from './modules/health/reporting.js';
+import { retentionRoutes } from './modules/people/retention.js';
 import { createAiProvider, type AiProvider } from './lib/ai.js';
 import { maintenanceGuard } from './lib/maintenance.js';
 import { loggerOptions } from './lib/log.js';
@@ -100,6 +101,7 @@ export async function buildApp({
       await v1.register(supportRoutes, { db });
       await v1.register(updateRoutes, { db, config });
       await v1.register(reportingRoutes, { db, config });
+      await v1.register(retentionRoutes, { db, config });
     },
     { prefix: API_PREFIX },
   );

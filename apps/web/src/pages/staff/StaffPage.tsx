@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState, type FormEvent } from 'react';
+import { RetentionReviewButton } from '../../components/RetentionReview';
 import { PersonalDataLink } from '../../components/PersonalDataLink';
 import { Link } from 'react-router';
 import { useTranslation } from 'react-i18next';
@@ -118,6 +119,7 @@ export default function StaffPage() {
         actions={
           canManage && (
             <>
+              <RetentionReviewButton kind="staff" />
               <Link to="/imports?kind=staff">
                 <Button icon={<Upload className="size-4" />}>{t('imports.importCsv')}</Button>
               </Link>

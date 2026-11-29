@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { ConsentListsDrawer } from './ConsentListsDrawer';
+import { RetentionReviewButton } from '../../components/RetentionReview';
 import { Link, useSearchParams } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { ArrowUpRight, GraduationCap, Printer, Search, ShieldCheck, Upload, UserPlus } from 'lucide-react';
@@ -167,6 +168,7 @@ export default function StudentsPage() {
               </Button>
               {canManage && (
                 <>
+                  <RetentionReviewButton kind="students" />
                   <Link to="/imports?kind=students">
                     <Button icon={<Upload className="size-4" />}>{t('imports.importCsv')}</Button>
                   </Link>

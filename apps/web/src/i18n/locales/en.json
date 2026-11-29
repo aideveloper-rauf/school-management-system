@@ -551,7 +551,8 @@
     "healthReportingOff": "Health reporting is not turned on for this school.",
     "consentPurposeInactive": "This purpose is retired. Consent can still be withdrawn, but not given.",
     "consentGuardianNotLinked": "Choose a parent or guardian linked to this student.",
-    "consentChildNeedsGuardian": "This student is under 16 (or has no date of birth recorded), so a parent or guardian must decide."
+    "consentChildNeedsGuardian": "This student is under 16 (or has no date of birth recorded), so a parent or guardian must decide.",
+    "retentionNeedsBackup": "Take a backup first (System status). Anonymising cannot be undone, so it needs a backup from the last 24 hours."
   },
   "common": {
     "loading": "Loading…",
@@ -906,7 +907,9 @@
       "privacy_personal_data_exported": "Personal data downloaded",
       "consent_recorded": "Consent recorded",
       "consent_purpose_created": "Consent purpose added",
-      "consent_purpose_updated": "Consent purpose changed"
+      "consent_purpose_updated": "Consent purpose changed",
+      "privacy_anonymised": "Record anonymised (retention)",
+      "school_retention_updated": "Retention periods changed"
     }
   },
   "status": {
@@ -1992,5 +1995,39 @@
     "listsHelp": "Who has given or withdrawn consent for a purpose, for example before publishing photos.",
     "listEmpty": "No students with this decision.",
     "listNote": "Students with no decision recorded are not listed. Treat them as not given."
+  },
+  "retention": {
+    "settingsTitle": "How long records are kept",
+    "settingsHelp": "Sri Lanka’s Personal Data Protection Act says personal data is kept only as long as needed. Set how many years after someone leaves the school keeps their record. Records past that appear in a review list for a person to anonymise; nothing is removed automatically. Leave empty to keep everything. Say the same periods in your privacy notice.",
+    "studentYears": "Students: years after leaving",
+    "staffYears": "Staff: years after leaving",
+    "yearsHint": "Guardians follow the student period once none of their children remain on record.",
+    "action": "Retention review",
+    "title": {
+      "students": "Retention review: students",
+      "staff": "Retention review: staff",
+      "guardians": "Retention review: parents and guardians"
+    },
+    "intro": "Records past the school’s retention period. Choose which to anonymise.",
+    "noPeriod": "No retention period is set, so nothing is listed. The school administrator sets it in School settings.",
+    "rule": {
+      "students_one": "Students who left more than {{count}} year ago.",
+      "students_other": "Students who left more than {{count}} years ago.",
+      "staff_one": "Staff who left more than {{count}} year ago.",
+      "staff_other": "Staff who left more than {{count}} years ago.",
+      "guardians_one": "Parents and guardians with no child still on record, on file for more than {{count}} year.",
+      "guardians_other": "Parents and guardians with no child still on record, on file for more than {{count}} years."
+    },
+    "needBackup": "Take a backup first. Anonymising cannot be undone, so it needs a backup from the last 24 hours.",
+    "none": "No records are past the retention period.",
+    "since": "left {{date}}",
+    "whatHappens": "Anonymising replaces the name and identifiers, clears date of birth, gender and contact details, removes guardian links, consent records, pastoral notes, typed answers and uploaded work, and disables any sign-in account. It cannot be undone.",
+    "whatStays": "Attendance, marks and scores stay (without the name) so school figures remain correct. Released results and issued certificates are the school’s permanent record and are not changed.",
+    "confirmLabel": "Type ANONYMISE to confirm",
+    "confirmHint": "Capital letters, exactly as shown.",
+    "run_one": "Anonymise {{count}} record",
+    "run_other": "Anonymise {{count}} records",
+    "done_one": "{{count}} record anonymised",
+    "done_other": "{{count}} records anonymised"
   }
 }

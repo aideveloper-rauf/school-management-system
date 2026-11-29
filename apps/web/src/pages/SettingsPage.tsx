@@ -6,6 +6,7 @@ import { useAuth } from '../lib/auth';
 import { useResource, useSubmit } from '../lib/data';
 import { PrivacySettings } from './settings/PrivacySettings';
 import { ConsentPurposesSettings } from './settings/ConsentPurposesSettings';
+import { RetentionSettings } from './settings/RetentionSettings';
 import { Alert, Button, Card, Field, FormSection, Input, Loading, PageHeader, Select, useToast } from '../components/ui';
 
 interface School {
@@ -70,7 +71,7 @@ export default function SettingsPage() {
   return (
     <>
       {header}
-      <form onSubmit={onSubmit} noValidate className="pb-20">
+      <form onSubmit={onSubmit} noValidate className={canManage && dirty ? 'pb-20' : undefined}>
         {submit.error && (
           <div className="mb-4">
             <Alert>{submit.error}</Alert>
@@ -173,6 +174,7 @@ export default function SettingsPage() {
       </form>
       {canManage && <PrivacySettings />}
       {canManage && <ConsentPurposesSettings />}
+      {canManage && <RetentionSettings />}
       {canManage && <AiSettings />}
       {canManage && <HealthReportSettings />}
     </>

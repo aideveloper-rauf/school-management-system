@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { RetentionReviewButton } from '../../components/RetentionReview';
 import { PersonalDataLink } from '../../components/PersonalDataLink';
 import { Link, useSearchParams } from 'react-router';
 import { useTranslation } from 'react-i18next';
@@ -50,9 +51,12 @@ export default function GuardiansPage() {
         title={t('guardians.title')}
         description={t('guardians.intro')}
         actions={
-          <Link to="/imports?kind=guardians">
-            <Button icon={<Upload className="size-4" />}>{t('imports.importCsv')}</Button>
-          </Link>
+          <>
+            <RetentionReviewButton kind="guardians" />
+            <Link to="/imports?kind=guardians">
+              <Button icon={<Upload className="size-4" />}>{t('imports.importCsv')}</Button>
+            </Link>
+          </>
         }
       />
       <div className="space-y-6">

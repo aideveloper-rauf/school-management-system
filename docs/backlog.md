@@ -77,4 +77,4 @@ Not built on purpose; revisit with the pilot school:
 - [x] Per-person data export for access requests (s.13), audited, separation of duties kept
 - [x] Obligations map, processor agreement template, breach notification (draft rules: 72 h) in docs/policies
 - [x] Consent records per purpose (ADR 0013): school-defined purposes, append-only history, family portal withdrawal, under-16 rule
-- [ ] Retention periods and deletion — need the school's retention policy (P0-6)
+- [x] Retention periods and reviewed anonymisation (ADR 0014): periods in School settings, review lists, backup + typed confirmation; released results and certificates kept. The school still chooses its periods (P0-6)
