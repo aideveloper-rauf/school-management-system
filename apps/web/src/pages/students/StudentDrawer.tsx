@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState, type FormEvent } from 'react';
 import { PersonalDataLink } from '../../components/PersonalDataLink';
 import { useTranslation } from 'react-i18next';
-import { BadgeCheck, Check, History, Link2, Pencil, School, Star, Trash2, UserRound, Users, X } from 'lucide-react';
+import { BadgeCheck, Check, History, Link2, Pencil, School, ShieldCheck, Star, Trash2, UserRound, Users, X } from 'lucide-react';
 import {
   GENDERS,
   GUARDIAN_RELATIONSHIPS,
@@ -18,8 +18,9 @@ import { formatDate, formatDateTime, todayIso } from '../../lib/format';
 import { FormDrawer, type FieldDef } from '../../components/CrudSection';
 import { Alert, Avatar, Badge, Button, DescriptionList, Drawer, Field, Input, Loading, Select, Tabs, useToast } from '../../components/ui';
 import { STATUS_TONE, type GuardianItem, type StudentDetail } from './types';
+import { ConsentsPanel } from './ConsentsPanel';
 
-type Tab = 'details' | 'classes' | 'guardians' | 'history';
+type Tab = 'details' | 'classes' | 'guardians' | 'consents' | 'history';
 
 export function StudentDrawer({ studentId, onClose, onChanged }: { studentId: number; onClose: () => void; onChanged: () => void }) {
   const { t, i18n } = useTranslation();
@@ -39,6 +40,9 @@ export function StudentDrawer({ studentId, onClose, onChanged }: { studentId: nu
     { key: 'details' as const, label: t('students.tabs.details'), icon: <UserRound className="size-4" /> },
     { key: 'classes' as const, label: t('students.tabs.classes'), icon: <School className="size-4" /> },
     ...(s?.guardians ? [{ key: 'guardians' as const, label: t('students.tabs.guardians'), icon: <Users className="size-4" /> }] : []),
+    ...(can('students.manage') || can('students.read.all')
+      ? [{ key: 'consents' as const, label: t('students.tabs.consents'), icon: <ShieldCheck className="size-4" /> }]
+      : []),
     ...(s && s.statusHistory.length > 0
       ? [{ key: 'history' as const, label: t('students.tabs.history'), icon: <History className="size-4" /> }]
       : []),
@@ -132,6 +136,7 @@ export function StudentDrawer({ studentId, onClose, onChanged }: { studentId: nu
           {tab === 'guardians' && s.guardians && (
             <GuardiansPanel student={s} canManage={can('guardians.link.manage')} onChanged={changed} />
           )}
+          {tab === 'consents' && <ConsentsPanel student={s} canManage={canManage} />}
           {tab === 'history' && <HistoryPanel student={s} />}
         </div>
       )}

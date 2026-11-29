@@ -548,7 +548,10 @@
     "updatesNotConfigured": "The update check is not set up on this installation (UPDATE_FEED_URL).",
     "updateNotLatest": "That is not the newest available release. Check for updates again.",
     "updateQueued": "This release is already being downloaded.",
-    "healthReportingOff": "Health reporting is not turned on for this school."
+    "healthReportingOff": "Health reporting is not turned on for this school.",
+    "consentPurposeInactive": "This purpose is retired. Consent can still be withdrawn, but not given.",
+    "consentGuardianNotLinked": "Choose a parent or guardian linked to this student.",
+    "consentChildNeedsGuardian": "This student is under 16 (or has no date of birth recorded), so a parent or guardian must decide."
   },
   "common": {
     "loading": "Loading…",
@@ -683,7 +686,8 @@
       "exam_series": "Exam",
       "exam_component": "Exam paper",
       "certificate_template": "Certificate template",
-      "support_grant": "Support access"
+      "support_grant": "Support access",
+      "consent_purpose": "Consent purpose"
     },
     "metaKeys": {
       "fields": "Changed fields",
@@ -899,7 +903,10 @@
       "release_update_download_requested": "Update download requested",
       "school_health_report_sent": "Health report sent",
       "school_privacy_updated": "Privacy notice or Data Protection Officer updated",
-      "privacy_personal_data_exported": "Personal data downloaded"
+      "privacy_personal_data_exported": "Personal data downloaded",
+      "consent_recorded": "Consent recorded",
+      "consent_purpose_created": "Consent purpose added",
+      "consent_purpose_updated": "Consent purpose changed"
     }
   },
   "status": {
@@ -1027,7 +1034,8 @@
       "details": "Details",
       "classes": "Classes",
       "guardians": "Guardians",
-      "history": "History"
+      "history": "History",
+      "consents": "Consents"
     },
     "leftOn": "Left on",
     "account": "Sign-in account",
@@ -1930,5 +1938,59 @@
     "template": "This notice explains how {{school}} uses personal data in its school management system, as required by the Personal Data Protection Act, No. 9 of 2022.\n\nWho we are\n{{school}} is the controller of this data. [School to complete: address and phone number.] Our Data Protection Officer's contact is shown below.\n\nWhat we hold\n- Students: name, name with initials, admission number, date of birth, gender, class and enrolment history, attendance, homework and work handed in, marks, published results and certificates.\n- Parents and guardians: name, phone, email, preferred language and their link to the student.\n- Staff: name, staff number, designation, work email and phone.\n- Everyone who signs in: user name, sign-in times and an audit record of changes they make, including the IP address used.\nA child is anyone under 16. Data about a child is a special category under the Act.\n\nWhy we use it, and on what basis\nTo run the school: admissions and records, timetables, attendance, teaching and homework, examinations and results, certificates, and telling families about absences and announcements. [School to complete: the legal basis for each purpose, for example a duty under education law or circulars, the performance of a public task, or the consent of a parent or guardian.]\n\nConsent\nWhere we rely on consent, a parent or legal guardian gives it for a child under 16. You can withdraw consent at any time by writing to the Data Protection Officer. Withdrawing does not affect what was done before.\n\nWho sees it\nOnly school staff who need it for their work see a student's records: for example, teachers see the classes they teach. Parents and guardians see only their own children. Our software supplier can reach the system only when we approve it, for a limited time, and every action is recorded. They cannot see student records. [School to complete: any other recipients, for example examination authorities or the education office.]\n\nWhere it is kept\n[School to complete: the hosting provider and the country where the server is.] Email and SMS messages pass through [School to complete: email and SMS providers]. We do not send student data outside Sri Lanka except as stated here.\n\nHow long we keep it\n[School to complete: how long records are kept after a student leaves or a staff member leaves, for example \"results and certificates permanently; other records for N years\".] Backups are deleted after [School to complete] days.\n\nAutomated decisions\nThe system does not make decisions about anyone automatically. It flags students whose attendance is slipping so that a teacher can follow up; a person decides what happens next.\n\nYour rights\nYou can ask in writing to see the personal data we hold about you or your child, to correct or complete it, to have it erased in the cases the Act allows, or to withdraw consent. We reply in writing within 21 working days. If you are not satisfied, you can complain to the Data Protection Authority of Sri Lanka.\n\nDo you have to give us this data?\n[School to complete: which data is required for admission or by law, and what happens if it is not provided.]",
     "export": "Download personal data",
     "exportHelp": "Everything the system holds about this person, for a written access request. Reply within 21 working days. The download is recorded in the audit log."
+  },
+  "consents": {
+    "purposesTitle": "What the school asks consent for",
+    "purposesHelp": "Only for uses that rely on consent, such as photos on the school website. Day-to-day school records do not need consent when the school keeps them under its legal duties. Families can give or withdraw consent in the portal; the office can record decisions made on paper.",
+    "purposeName": "Purpose",
+    "purposeExample": "Photos on the school website",
+    "purposeDescription": "What it means for families",
+    "addPurpose": "Add purpose",
+    "retired": "Retired",
+    "retire": "Retire",
+    "restore": "Restore",
+    "counts": "Given: {{given}} · Withdrawn: {{withdrawn}}",
+    "notAsked": "Not recorded",
+    "statuses": {
+      "given": "Given",
+      "withdrawn": "Withdrawn"
+    },
+    "methods": {
+      "form": "Signed form",
+      "in_person": "In person",
+      "email": "Email",
+      "phone": "Phone",
+      "portal": "Family portal"
+    },
+    "childNote": "This student is under 16 (or has no date of birth recorded), so a parent or guardian decides.",
+    "adultNote": "This student is 16 or over, so they can decide for themselves.",
+    "noPurposes": "The school has not set up any consent purposes yet (School settings).",
+    "by": "{{name}}, {{when}}",
+    "record": "Record a decision",
+    "purpose": "Purpose",
+    "choosePurpose": "Choose a purpose…",
+    "decision": "Decision",
+    "givenBy": "Decided by",
+    "chooseWho": "Choose who decided…",
+    "theStudent": "The student",
+    "method": "Received by",
+    "save": "Record decision",
+    "recorded": "Decision recorded",
+    "history": "History",
+    "recordedBy": "recorded by {{name}}",
+    "familyTitle": "Consents",
+    "familyHelp": "You decide these. You can withdraw consent at any time; the school stops from then on.",
+    "familyChildOnly": "A parent or guardian decides these until you are 16.",
+    "give": "Give consent",
+    "withdraw": "Withdraw",
+    "givenToast": "Consent given",
+    "withdrawnToast": "Consent withdrawn",
+    "withdrawTitle": "Withdraw consent?",
+    "withdrawBody": "The school will stop \"{{purpose}}\" from now on. What was done before stays as it was.",
+    "listsAction": "Consent lists",
+    "listsTitle": "Consent lists",
+    "listsHelp": "Who has given or withdrawn consent for a purpose, for example before publishing photos.",
+    "listEmpty": "No students with this decision.",
+    "listNote": "Students with no decision recorded are not listed. Treat them as not given."
   }
 }

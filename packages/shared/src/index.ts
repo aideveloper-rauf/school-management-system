@@ -9,3 +9,4 @@ export * from './schemas/users.js';
 export * from './schemas/people.js';
 export * from './schemas/operations.js';
 export * from './schemas/support.js';
+export * from './schemas/consent.js';

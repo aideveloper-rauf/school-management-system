@@ -76,4 +76,5 @@ Not built on purpose; revisit with the pilot school:
 - [x] Privacy notice (Schedule V template) and Data Protection Officer contact, public page, System status warning
 - [x] Per-person data export for access requests (s.13), audited, separation of duties kept
 - [x] Obligations map, processor agreement template, breach notification (draft rules: 72 h) in docs/policies
-- [ ] Retention periods and automatic deletion; consent records per purpose — need the school's policy (P0-6)
+- [x] Consent records per purpose (ADR 0013): school-defined purposes, append-only history, family portal withdrawal, under-16 rule
+- [ ] Retention periods and deletion — need the school's retention policy (P0-6)

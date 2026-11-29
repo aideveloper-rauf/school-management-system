@@ -80,7 +80,7 @@ export const AUDIT_CATEGORIES = {
   settings: ['school.'],
   backups: ['backup.', 'release.'],
   support: ['support.'],
-  privacy: ['privacy.'],
+  privacy: ['privacy.', 'consent.'],
 } as const;
 export type AuditCategory = keyof typeof AUDIT_CATEGORIES;
 export const AUDIT_CATEGORY_KEYS = Object.keys(AUDIT_CATEGORIES) as AuditCategory[];

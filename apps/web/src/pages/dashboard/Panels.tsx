@@ -6,6 +6,8 @@ import type { Paginated } from '@sms/shared';
 import { query, useResource } from '../../lib/data';
 import { formatDate, formatDateTime } from '../../lib/format';
 import { Badge, Card, Loading, Select } from '../../components/ui';
+import { useAuth } from '../../lib/auth';
+import { FamilyConsents } from './FamilyConsents';
 
 interface Lesson {
   id: number;
@@ -106,6 +108,7 @@ interface Child {
 export function FamilyHome() {
   const { t, i18n } = useTranslation();
   const children = useResource<{ items: Child[] }>('/me/children');
+  const isStudent = useAuth().session?.user.roles.includes('student') ?? false;
   const [childId, setChildId] = useState('');
   useEffect(() => {
     if (!childId && children.data?.items.length) setChildId(String(children.data.items[0]!.id));
@@ -266,6 +269,7 @@ export function FamilyHome() {
           )}
         </Card>
       </div>
+      {childId && <FamilyConsents key={childId} studentId={childId} isSelf={isStudent} />}
       <p className="flex items-center gap-1.5 text-xs text-fg-faint">
         <CalendarClock className="size-3.5" /> {t('portal.privacy')}
       </p>

@@ -155,6 +155,25 @@ export interface SupportGrantTable {
   revoked_at: Date | null;
 }
 
+/** Consent purposes and records (migration 0020, ADR 0013). Records are append-only. */
+export interface ConsentPurposeTable {
+  id: Generated<number>;
+  name: string;
+  description: string | null;
+  is_active: Generated<number>;
+  created_at: CreatedAt;
+}
+export interface ConsentRecordTable {
+  id: Generated<number>;
+  student_id: number;
+  purpose_id: number;
+  status: 'given' | 'withdrawn';
+  method: 'form' | 'in_person' | 'email' | 'phone' | 'portal';
+  guardian_id: number | null;
+  recorded_by: number | null;
+  recorded_at: CreatedAt;
+}
+
 export interface ReleaseRecordTable {
   id: Generated<number>;
   version: string;
@@ -742,6 +761,8 @@ export interface Database {
   attendance_interventions: AttendanceInterventionTable;
   user_recovery_codes: UserRecoveryCodeTable;
   support_grants: SupportGrantTable;
+  consent_purposes: ConsentPurposeTable;
+  consent_records: ConsentRecordTable;
 }
 
 export type User = Selectable<UserTable>;

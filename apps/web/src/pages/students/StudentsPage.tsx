@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useState } from 'react';
+import { ConsentListsDrawer } from './ConsentListsDrawer';
 import { Link, useSearchParams } from 'react-router';
 import { useTranslation } from 'react-i18next';
-import { ArrowUpRight, GraduationCap, Printer, Search, Upload, UserPlus } from 'lucide-react';
+import { ArrowUpRight, GraduationCap, Printer, Search, ShieldCheck, Upload, UserPlus } from 'lucide-react';
 import { GENDERS, STUDENT_STATUSES, type Paginated } from '@sms/shared';
 import { useAuth } from '../../lib/auth';
 import { query, useResource } from '../../lib/data';
@@ -51,6 +52,7 @@ export default function StudentsPage() {
 
   const canManage = can('students.manage');
   const seesAll = can('students.read.all');
+  const [consentLists, setConsentLists] = useState(false);
   const { sections } = useSections(yearId || null);
 
   useEffect(() => {
@@ -158,22 +160,30 @@ export default function StudentsPage() {
         title={t('students.title')}
         description={seesAll ? t('students.intro') : t('students.introScoped')}
         actions={
-          canManage && (
+          (canManage || seesAll) && (
             <>
-              <Link to="/imports?kind=students">
-                <Button icon={<Upload className="size-4" />}>{t('imports.importCsv')}</Button>
-              </Link>
-              <Button icon={<ArrowUpRight className="size-4" />} onClick={() => setPromoting(true)}>
-                {t('students.promote.action')}
+              <Button icon={<ShieldCheck className="size-4" />} onClick={() => setConsentLists(true)}>
+                {t('consents.listsAction')}
               </Button>
-              <Button variant="primary" icon={<UserPlus className="size-4" />} onClick={() => setCreating(true)}>
-                {t('students.add')}
-              </Button>
+              {canManage && (
+                <>
+                  <Link to="/imports?kind=students">
+                    <Button icon={<Upload className="size-4" />}>{t('imports.importCsv')}</Button>
+                  </Link>
+                  <Button icon={<ArrowUpRight className="size-4" />} onClick={() => setPromoting(true)}>
+                    {t('students.promote.action')}
+                  </Button>
+                  <Button variant="primary" icon={<UserPlus className="size-4" />} onClick={() => setCreating(true)}>
+                    {t('students.add')}
+                  </Button>
+                </>
+              )}
             </>
           )
         }
       />
 
+      {consentLists && <ConsentListsDrawer onClose={() => setConsentLists(false)} />}
       {list.error && (
         <div className="mb-4">
           <Alert>{t(list.error.message)}</Alert>
