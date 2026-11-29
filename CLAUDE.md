@@ -14,6 +14,7 @@ Read these before changing anything:
 npm install                 # once, at the repo root (npm workspaces)
 npm run dev:api             # API on http://127.0.0.1:4000 (needs apps/api/.env and MySQL)
 npm run dev:web             # Web on http://localhost:5173 (proxies /api to the API)
+# Ports taken? PORT=4010 npm run dev:api  and  API_PORT=4010 npm run dev:web -- --port 5180
 npm run db:migrate          # apply migrations to the configured MySQL database
 npm run setup:admin -- --school "Name" --email admin@example.lk --name "Admin"
 npm run typecheck           # shared build + api/web typecheck

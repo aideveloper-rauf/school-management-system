@@ -12,7 +12,7 @@
   },
   "scripts": {
     "dev:api": "npm run dev -w @sms/api",
-    "dev:web": "npm run dev -w @sms/web",
+    "dev:web": "npm run dev -w @sms/web --",
     "build": "npm run build -w @sms/shared && npm run build -w @sms/api && npm run build -w @sms/web",
     "typecheck": "npm run build -w @sms/shared && npm run typecheck -w @sms/api && npm run typecheck -w @sms/web",
     "test": "npm run build -w @sms/shared && npm run test -w @sms/shared && npm run test -w @sms/api",
