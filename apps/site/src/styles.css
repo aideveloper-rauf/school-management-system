@@ -1,0 +1,414 @@
+/* Public website (roadmap S-1, ADR 0010). No web fonts, no scripts, no third-party requests. */
+:root {
+  --paper: #fbfcfe;
+  --ink: #1d3a8a;
+  --ink-soft: #3c5aa6;
+  --rule: #c9d8f2;
+  --margin-red: #c8102e;
+  --present: #1f7a4d;
+  --text: #1b2333;
+  --muted: #4a566b;
+  --serif: Charter, 'Bitstream Charter', 'Sitka Text', Cambria, Georgia, serif;
+  --sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --indic: 'Nirmala UI', 'Noto Sans Sinhala', 'Noto Sans Tamil', 'Iskoola Pota', Latha, sans-serif;
+  --gutter: clamp(1.25rem, 5vw, 4.5rem);
+  --margin-at: calc(var(--gutter) - 0.9rem);
+  --measure: 40rem;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--text);
+  font: 1.0625rem/1.6 var(--sans);
+  position: relative;
+}
+
+/* The exercise-book margin: one red rule down the page, content to its right. */
+body::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 var(--margin-at);
+  width: 2px;
+  background: var(--margin-red);
+  opacity: 0.55;
+}
+
+:lang(si),
+:lang(ta) {
+  font-family: var(--indic);
+}
+
+a {
+  color: var(--ink);
+  text-underline-offset: 0.18em;
+}
+
+a:hover {
+  color: var(--ink-soft);
+}
+
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip {
+  position: absolute;
+  left: -999px;
+}
+
+.skip:focus {
+  left: var(--gutter);
+  top: 0.75rem;
+  background: var(--paper);
+  padding: 0.5rem 0.75rem;
+  z-index: 10;
+}
+
+.wrap {
+  padding-inline: var(--gutter);
+}
+
+/* Header */
+.site-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem 2rem;
+  padding-block: 1.5rem;
+}
+
+.brand {
+  font: 600 1.125rem/1.2 var(--serif);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.site-head nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.9375rem;
+}
+
+/* Hero: the word "school" in the three languages of Sri Lankan classrooms, beside a class register. */
+.hero {
+  display: grid;
+  max-width: 76rem;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 3rem;
+  align-items: center;
+  padding-block: clamp(2rem, 6vw, 5rem) clamp(3rem, 7vw, 6rem);
+}
+
+.school-word {
+  margin: 0 0 1.75rem;
+  color: var(--ink);
+  line-height: 1.05;
+}
+
+.school-word span {
+  display: block;
+}
+
+.school-word [lang='si'] {
+  font-size: clamp(3.25rem, 9vw, 6.5rem);
+  font-weight: 600;
+}
+
+.school-word [lang='ta'] {
+  font-size: clamp(2.5rem, 7vw, 5rem);
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+.school-word [lang='en'] {
+  font: italic 400 clamp(2.25rem, 6vw, 4.25rem) / 1.1 var(--serif);
+  color: var(--text);
+}
+
+h1 {
+  font: 600 clamp(1.5rem, 2.6vw, 2rem) / 1.25 var(--serif);
+  margin: 0 0 1rem;
+  max-width: 28ch;
+}
+
+.lead {
+  max-width: 34rem;
+  margin: 0 0 2rem;
+  color: var(--muted);
+  font-size: 1.125rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+  align-items: center;
+}
+
+.button {
+  display: inline-block;
+  padding: 0.75rem 1.25rem;
+  background: var(--ink);
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: 4px;
+}
+
+.button:hover {
+  background: var(--ink-soft);
+  color: #fff;
+}
+
+/* The register */
+.register {
+  margin: 0;
+  justify-self: end;
+  width: min(100%, 26rem);
+  background: repeating-linear-gradient(to bottom, transparent 0 calc(2.25rem - 1px), var(--rule) calc(2.25rem - 1px) 2.25rem), #fff;
+  border: 1px solid var(--rule);
+  box-shadow:
+    0 1px 0 var(--rule),
+    0 18px 40px -28px rgb(29 58 138 / 0.45);
+  padding: 0 1rem 1rem;
+  transform: rotate(-1.2deg);
+}
+
+.register {
+  overflow-x: auto;
+}
+
+.register table {
+  width: 100%;
+  min-width: 18rem;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+}
+
+.register caption {
+  text-align: left;
+  font: italic 1rem/2.25rem var(--serif);
+  color: var(--ink);
+}
+
+.register th,
+.register td {
+  height: 2.25rem;
+  padding: 0 0.25rem;
+  text-align: center;
+  font-weight: 400;
+}
+
+.register th[scope='row'] {
+  text-align: left;
+  white-space: nowrap;
+}
+
+.register thead th {
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+.mark {
+  display: inline-block;
+  font-weight: 700;
+  animation: mark-in 240ms ease-out both;
+}
+
+.mark.p {
+  color: var(--present);
+}
+
+.mark.a {
+  color: var(--margin-red);
+}
+
+/* One orchestrated moment: the register fills in day by day on load. */
+.d1 {
+  animation-delay: 150ms;
+}
+.d2 {
+  animation-delay: 350ms;
+}
+.d3 {
+  animation-delay: 550ms;
+}
+.d4 {
+  animation-delay: 750ms;
+}
+.d5 {
+  animation-delay: 950ms;
+}
+
+@keyframes mark-in {
+  from {
+    opacity: 0;
+    transform: scale(1.6);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mark {
+    animation: none;
+  }
+}
+
+/* Sections: separated by a ruled line, like a new page heading in a book. */
+.section {
+  border-top: 1px solid var(--rule);
+  padding-block: clamp(2.5rem, 6vw, 4.5rem);
+}
+
+.section h2 {
+  font: 600 clamp(1.5rem, 2.4vw, 1.875rem) / 1.25 var(--serif);
+  color: var(--ink);
+  margin: 0 0 0.75rem;
+}
+
+.section > p,
+.section .intro {
+  max-width: var(--measure);
+  color: var(--muted);
+  margin: 0 0 2rem;
+}
+
+.who {
+  display: grid;
+  max-width: 72rem;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 2rem 3rem;
+}
+
+.who h3 {
+  font: 600 1.125rem/1.3 var(--serif);
+  margin: 0 0 0.5rem;
+}
+
+.who ul,
+.plain {
+  margin: 0;
+  padding-left: 1.1rem;
+}
+
+.who li,
+.plain li {
+  margin-bottom: 0.4rem;
+}
+
+.promises {
+  display: grid;
+  gap: 1.5rem;
+  max-width: 48rem;
+  margin: 0;
+}
+
+.promises dt {
+  font: 600 1.125rem/1.3 var(--serif);
+  color: var(--text);
+}
+
+.promises dd {
+  margin: 0.25rem 0 0;
+  color: var(--muted);
+}
+
+.two {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 2rem 4rem;
+  max-width: 64rem;
+}
+
+.two h2 {
+  font-size: 1.5rem;
+}
+
+.two p {
+  color: var(--muted);
+  margin: 0 0 1rem;
+}
+
+.demo {
+  border-left: 4px solid var(--margin-red);
+  padding-left: 1.5rem;
+  max-width: 44rem;
+}
+
+.demo p {
+  color: var(--muted);
+}
+
+.site-foot {
+  border-top: 1px solid var(--rule);
+  padding-block: 2rem 3rem;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.site-foot ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  margin: 0 0 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.prose {
+  max-width: var(--measure);
+  padding-block: 1rem 4rem;
+}
+
+.prose h1 {
+  color: var(--ink);
+  max-width: none;
+}
+
+.prose h2 {
+  font: 600 1.25rem/1.3 var(--serif);
+  margin: 2rem 0 0.5rem;
+}
+
+@media (max-width: 52rem) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .register {
+    justify-self: start;
+    transform: none;
+  }
+}
+
+@media print {
+  body::before {
+    display: none;
+  }
+}

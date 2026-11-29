@@ -30,6 +30,7 @@
     "release": "tsx scripts/release/build.ts",
     "release:publish": "tsx scripts/release/publish.ts",
     "control-plane": "tsx apps/api/src/control-plane/server.ts",
+    "site:build": "node scripts/site/build.mjs",
     "release:keygen": "tsx scripts/release/keygen.ts"
   },
   "devDependencies": {

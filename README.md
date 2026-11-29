@@ -12,6 +12,7 @@ Each school runs its **own installation** — its own database, files, and crede
 apps/
   api/        Node.js + TypeScript + Fastify API (modular monolith), MySQL via Kysely
   web/        React + TypeScript + Vite + Tailwind static web app
+  site/       public website: plain static HTML/CSS (npm run site:build)
 packages/
   shared/     API contracts shared by api and web: roles/permissions, error shape, schemas, locales
 docs/

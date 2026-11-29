@@ -68,5 +68,6 @@ Not built on purpose; revisit with the pilot school:
 - [ ] Incident response, vulnerability disclosure, release and end-of-support policies (S-8) — drafted in `docs/policies/`; the product owner must fill in the TO CONFIRM items (contacts, response times, support window) and get legal advice on breach notification
 - [x] Release channels as signed static files (`npm run release:publish`) and in-app update check → download → verify → stage, no auto-apply — System status → Updates (S-3, S-4, ADR 0008). Hosting: any static HTTPS location; set `UPDATE_FEED_URL` per installation
 - [x] Opt-in version/health reporting, no school data (S-6, ADR 0009): installation `HEALTH_REPORT_URL` + school opt-in in School settings; exact report on System status; reference receiver `npm run control-plane` for the product team
-- [ ] Public website, registration and onboarding workflow (S-1, S-2) — needs product, pricing and framework decisions
+- [x] Public website, static HTML/CSS (S-1, ADR 0010): `apps/site`, `npm run site:build`. Before going live: set the product name and email addresses in `apps/site/site.config.json`; prices are "ask for a quote" until set
+- [ ] Registration and onboarding status workflow (S-2) — needs decisions on who verifies schools and how
 - [ ] Managed provisioning via authorized hosting APIs (S-5) — needs the chosen provider and H-2

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Report a security problem: {{PRODUCT}}</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-head wrap">
+      <a class="brand" href="./">{{PRODUCT}}</a>
+    </header>
+    <main id="main" class="wrap">
+      <article class="prose">
+        <h1>Report a security problem</h1>
+        <p>
+          If you find a security problem in {{PRODUCT}}, please tell us. We will not take legal action against anyone who reports in good
+          faith and follows the rules below.
+        </p>
+
+        <h2>How to report</h2>
+        <p>Email <a href="mailto:{{SECURITY_EMAIL}}">{{SECURITY_EMAIL}}</a> with:</p>
+        <ul class="plain">
+          <li>what the problem is, and the version it affects (shown on the System status page);</li>
+          <li>the steps to reproduce it, using test data;</li>
+          <li>what an attacker could do with it.</li>
+        </ul>
+        <p>
+          Please do not include real student, parent or staff details, and do not test against a school's live system without the school's
+          written permission.
+        </p>
+
+        <h2>What happens next</h2>
+        <p>
+          We confirm we have your report, check it, and keep you updated while we fix it. We agree a date with you before anything is made
+          public, and credit you in the release notes if you would like.
+        </p>
+
+        <h2>What we are most interested in</h2>
+        <ul class="plain">
+          <li>seeing or changing records of students a person is not responsible for;</li>
+          <li>getting around sign-in, two-step sign-in or support-access approval;</li>
+          <li>changing published results or issued certificates;</li>
+          <li>getting an installation to accept an update that was not signed by us.</li>
+        </ul>
+        <p>Problems with a school's own hosting account or server settings are for the school and its hosting provider.</p>
+        <p><a href="./">Back to the home page</a></p>
+      </article>
+    </main>
+    <footer class="site-foot wrap">
+      <p>This website sets no cookies and uses no analytics. © {{YEAR}} {{PRODUCT}}</p>
+    </footer>
+  </body>
+</html>
