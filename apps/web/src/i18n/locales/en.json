@@ -528,7 +528,10 @@
     "supportAccountRequired": "Choose an account with the Support role.",
     "supportAccountDisabled": "This support account is disabled.",
     "supportAlreadyActive": "This account already has active support access. Revoke it first to change the time.",
-    "supportNotActive": "This support access has already ended."
+    "supportNotActive": "This support access has already ended.",
+    "updatesNotConfigured": "The update check is not set up on this installation (UPDATE_FEED_URL).",
+    "updateNotLatest": "That is not the newest available release. Check for updates again.",
+    "updateQueued": "This release is already being downloaded."
   },
   "common": {
     "loading": "Loading…",
@@ -873,7 +876,9 @@
       "auth_login_support_denied": "Support sign-in refused (no approved access)",
       "support_grant_created": "Support access approved",
       "support_grant_revoked": "Support access revoked",
-      "support_request": "Support request"
+      "support_request": "Support request",
+      "release_update_checked": "Checked for updates",
+      "release_update_download_requested": "Update download requested"
     }
   },
   "status": {
@@ -1845,5 +1850,35 @@
     "revoked": "Support access revoked",
     "bannerTitle": "Support session",
     "banner": "You are signed in under support access approved by the school. Everything you do is recorded. Access ends {{when}}."
+  },
+  "updates": {
+    "title": "Updates",
+    "off": "Not set up",
+    "offHelp": "This installation does not check for updates. To turn it on, set UPDATE_FEED_URL to the release location the product team gives you. Nothing about the school is sent.",
+    "available": "Update available",
+    "securityAvailable": "Security update",
+    "upToDate": "Up to date",
+    "checkFailed": "Check failed",
+    "found": "Release {{version}} is available",
+    "securityTitle": "Security fix available",
+    "securityHelp": "A newer release fixes a security problem. Download it and upgrade soon.",
+    "installed": "Installed",
+    "latest": "Newest available",
+    "none": "None: this is the newest release",
+    "channel": "Channel",
+    "channels": {
+      "stable": "Stable",
+      "beta": "Beta (early releases)"
+    },
+    "lastChecked": "Last checked",
+    "download": "Download",
+    "downloaded": "{{version}} downloaded and verified, {{when}}",
+    "downloading": "{{version}} will be downloaded by the next background run (within about 5 minutes).",
+    "downloadFailed": "{{version}} could not be downloaded: {{error}}",
+    "nextStep": "The verified release is in the updates folder inside private storage. Upgrade with the upgrade tool, following the upgrade guide: take a backup, extract the package, run \"upgrade start\", switch the app folder, run \"upgrade finish\".",
+    "checkNow": "Check now",
+    "downloadVerify": "Download and verify {{version}}",
+    "queued": "Download queued",
+    "help": "Releases are checked once a day and downloaded only when you ask. Every file is checked against the product team’s signature. Nothing is installed automatically."
   }
 }

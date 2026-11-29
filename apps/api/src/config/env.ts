@@ -44,6 +44,9 @@ const envSchema = z.object({
   BACKUP_DIR: z.string().default('../../backups'),
   BACKUP_KEEP: z.coerce.number().int().min(1).max(365).default(14),
   BACKUP_PASSPHRASE: z.string().default(''),
+  // Update check (S-4): folder URL of the product team's signed release channel. Empty = no update check.
+  UPDATE_FEED_URL: z.string().default(''),
+  UPDATE_CHANNEL: z.enum(['stable', 'beta']).default('stable'),
 });
 
 export type AppConfig = z.infer<typeof envSchema>;
@@ -67,6 +70,16 @@ export function loadConfig(source: NodeJS.ProcessEnv = process.env): AppConfig {
   }
   if (cfg.SMS_TRANSPORT === 'http' && !/^https:\/\//.test(cfg.SMS_HTTP_URL)) {
     throw new Error('SMS_HTTP_URL must be an https:// URL when SMS_TRANSPORT=http.');
+  }
+  if (cfg.UPDATE_FEED_URL) {
+    let u: URL;
+    try {
+      u = new URL(cfg.UPDATE_FEED_URL);
+    } catch {
+      throw new Error('UPDATE_FEED_URL must be a URL.');
+    }
+    if (u.protocol !== 'https:' && (cfg.NODE_ENV === 'production' || u.protocol !== 'http:'))
+      throw new Error('UPDATE_FEED_URL must be an https:// URL.');
   }
   return cfg;
 }

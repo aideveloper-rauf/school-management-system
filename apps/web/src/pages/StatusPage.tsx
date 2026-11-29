@@ -4,6 +4,7 @@ import { AlertCircle, CheckCircle2, DatabaseBackup, Info, ListChecks, RefreshCw,
 import { useResource } from '../lib/data';
 import { formatDateTime, formatRelative } from '../lib/format';
 import { Alert, Badge, Button, Card, DescriptionList, Loading, PageHeader, type Tone } from '../components/ui';
+import { UpdatesCard } from './status/UpdatesCard';
 
 interface OpsStatus {
   appVersion: string;
@@ -230,6 +231,7 @@ export default function StatusPage() {
                 </div>
               </div>
             </Card>
+            <UpdatesCard />
           </div>
           <Deliveries />
         </div>

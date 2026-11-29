@@ -14,6 +14,14 @@ sms-<version>/
   release.json   version, database changes and Node.js requirement
 ```
 
+## Getting the package
+
+Either the product team sends you the three files, or, if the installation has `UPDATE_FEED_URL` set, open
+*System status → Updates*. It shows the newest release on your channel (checked once a day, or with *Check now*) and
+marks security fixes. *Download and verify* makes the next background run fetch the package, check the channel
+signature, the manifest signature and the package checksum, and keep the three files in `STORAGE_DIR/updates/`.
+Nothing is extracted or installed. Continue below with those files. Verifying them again in step 1 costs nothing.
+
 ## 1. Verify the package
 
 Verification uses the release keys built into the installation you already have:
@@ -118,3 +126,16 @@ npm run release -- --key ~/keys/sms-release.key            # from a clean, commi
 
 The build refuses uncommitted changes, a private key inside the repository, and mismatched version numbers. Output is in
 `release/`. `npm run release -- --unsigned` makes a test package that verification rejects.
+
+### Publishing to a release channel
+
+```
+npm run release:publish -- --key ~/keys/sms-release.key --notes "Faster imports; fixes class list printing" [--security] [--channel beta]
+```
+
+This checks the built release against the key, adds it to `release/channel/channel-<channel>.json`, signs that file and
+copies the package next to it. Upload the whole `release/channel/` folder unchanged to the static HTTPS location that
+installations use as `UPDATE_FEED_URL` (any host works: it is plain files). Keep the previous channel file. Publishing
+adds to it, and installations refuse a channel file older than one they have already seen. Notes are at most 240
+characters and appear on System status. Mark security fixes with `--security`. Pre-release versions (`1.2.0-beta.1`)
+go on the beta channel only.

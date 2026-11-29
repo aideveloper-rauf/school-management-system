@@ -37,6 +37,7 @@ export const PERMISSIONS = [
   'ops.status.read',
   'ops.backup.manage',
   'support.manage',
+  'ops.updates.manage',
   // Academic structure
   'academic.structure.read',
   'academic.structure.manage',
@@ -94,6 +95,7 @@ export const ROLE_PERMISSIONS: Record<Role, readonly Permission[]> = {
     'audit.read',
     'ops.status.read',
     'ops.backup.manage',
+    'ops.updates.manage',
     'academic.structure.read',
     'academic.structure.manage',
     'staff.read',

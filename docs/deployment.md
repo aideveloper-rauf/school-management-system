@@ -24,7 +24,7 @@ It checks the Node.js version, the memory (V8 heap) limit, production settings (
 cookies), the database (version, InnoDB, `max_allowed_packet`, CREATE/ALTER/DROP/REFERENCES privileges, Sinhala/Tamil
 text round-trip, enforced foreign keys, `SKIP LOCKED`), that `STORAGE_DIR` and `BACKUP_DIR` are writable, outside
 `public_html` and have free space, and outbound connections to the configured SMTP host, SMS gateway and (when
-`FEATURE_AI=true`) the AI provider. It exits non-zero if a required check fails. It writes only a scratch file in each
+`FEATURE_AI=true`) the AI provider, and the release channel when `UPDATE_FEED_URL` is set. It exits non-zero if a required check fails. It writes only a scratch file in each
 directory and two `zz_host_check_*` tables, all removed again; it reads no school data.
 
 It also lists the checks that must be done by hand: cron, the panel's upload limit, app restart time and `.htaccess`
