@@ -87,6 +87,7 @@ beforeAll(async () => {
 
   guardian = (await json(registrar('POST', '/guardians', { fullName: 'Old Parent', phone: '+94 77 111 2222' }), 201)).id;
   await json(registrar('POST', `/students/${oldLeaver}/guardians`, { guardianId: guardian, relationship: 'mother', isPrimary: true }), 201);
+  await json(registrar('POST', `/students/${oldLeaver}/guardians/${guardian}/verify`, { decision: 'verified', method: 'in_person' }));
   const purpose = (await json(admin('POST', '/consent-purposes', { name: 'Photos on the website' }), 201)).id;
   await json(
     registrar('POST', `/students/${oldLeaver}/consents`, { purposeId: purpose, status: 'given', method: 'form', guardianId: guardian }),
@@ -130,6 +131,17 @@ describe('retention review (ADR 0014)', () => {
   });
 
   it('anonymises only records that are due, and removes what identifies them', async () => {
+    await db
+      .insertInto('student_status_events')
+      .values({
+        student_id: oldLeaver,
+        from_status: 'active',
+        to_status: 'graduated',
+        effective_on: yearsAgo(8),
+        reason: 'completed',
+        note: 'Moved to Kandy after a family illness',
+      } as never)
+      .execute();
     const r = await json(
       registrar('POST', '/retention/anonymise', { kind: 'students', ids: [oldLeaver, current, recentLeaver], confirm: 'ANONYMISE' }),
     );
@@ -146,6 +158,8 @@ describe('retention review (ADR 0014)', () => {
     expect(s.anonymised_at).not.toBeNull();
     expect(await db.selectFrom('student_guardians').select('guardian_id').where('student_id', '=', oldLeaver).execute()).toEqual([]);
     expect(await db.selectFrom('consent_records').select('id').where('student_id', '=', oldLeaver).execute()).toEqual([]);
+    const notes = await db.selectFrom('student_status_events').select('note').where('student_id', '=', oldLeaver).execute();
+    expect(notes.every((n) => n.note === null)).toBe(true);
     // The former account cannot sign in any more.
     expect((await login('old.leaver')).statusCode).toBe(401);
     // Untouched: the current and recent students.
@@ -172,6 +186,19 @@ describe('retention review (ADR 0014)', () => {
     await json(registrar('POST', '/retention/anonymise', { kind: 'guardians', ids: [guardian], confirm: 'ANONYMISE' }));
     const g = await db.selectFrom('guardian_profiles').selectAll().where('id', '=', guardian).executeTakeFirstOrThrow();
     expect(g).toMatchObject({ full_name: 'Former guardian', phone: null, email: null });
+  });
+
+  it('keeps a shared account: a teacher who was also a parent keeps their login', async () => {
+    const teacherUser = await createUser(db, { identifier: 'teacher.parent@test.lk', password: PASSWORD, roles: ['teacher', 'guardian'] });
+    await json(admin('POST', '/staff', { staffNo: 'S-10', fullName: 'Current Teacher', userId: teacherUser }), 201);
+    const g2 = (await json(registrar('POST', '/guardians', { fullName: 'Current Teacher', userId: teacherUser }), 201)).id;
+    await sql`UPDATE guardian_profiles SET created_at = ${`${yearsAgo(9)} 00:00:00`} WHERE id = ${g2}`.execute(db);
+    await json(registrar('POST', '/retention/anonymise', { kind: 'guardians', ids: [g2], confirm: 'ANONYMISE' }));
+    const u = await db.selectFrom('users').select(['identifier', 'status']).where('id', '=', teacherUser).executeTakeFirstOrThrow();
+    expect(u).toEqual({ identifier: 'teacher.parent@test.lk', status: 'active' });
+    const roles = (await db.selectFrom('user_roles').select('role').where('user_id', '=', teacherUser).execute()).map((r) => r.role);
+    expect(roles).toEqual(['teacher']);
+    expect((await login('teacher.parent@test.lk')).statusCode).toBe(200);
   });
 
   it('staff are anonymised by the administrator, not the registrar', async () => {

@@ -20,6 +20,7 @@ import * as m0018 from './0018_health_reporting_opt_in.js';
 import * as m0019 from './0019_privacy_notice.js';
 import * as m0020 from './0020_consents.js';
 import * as m0021 from './0021_retention.js';
+import * as m0022 from './0022_consent_decider.js';
 
 /**
  * Static registry so migrations work identically from tsx and compiled dist/.
@@ -47,6 +48,7 @@ const migrations: Record<string, Migration> = {
   '0019_privacy_notice': m0019,
   '0020_consents': m0020,
   '0021_retention': m0021,
+  '0022_consent_decider': m0022,
 };
 
 export const migrationProvider: MigrationProvider = {

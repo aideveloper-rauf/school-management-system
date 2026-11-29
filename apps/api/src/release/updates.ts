@@ -28,7 +28,7 @@ import { TRUSTED_RELEASE_KEYS, type TrustedKey } from './trusted-keys.js';
 export const CHANNELS = ['stable', 'beta'] as const;
 export type Channel = (typeof CHANNELS)[number];
 
-const VERSION_RE = /^(\d+)\.(\d+)\.(\d+)(?:-([0-9A-Za-z.-]+))?$/;
+export const VERSION_RE = /^(\d+)\.(\d+)\.(\d+)(?:-([0-9A-Za-z.-]+))?$/;
 const MANIFEST_FILE_RE = /^sms-[0-9A-Za-z.-]+\.manifest\.json$/;
 const ARCHIVE_FILE_RE = /^sms-[0-9A-Za-z.-]+\.tar\.gz$/;
 

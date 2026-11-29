@@ -109,8 +109,31 @@ export async function dueForReview(db: Db, kind: Kind) {
     .execute();
 }
 
-/** Strip a sign-in account: disabled, renamed, unusable password, no second step, no sessions or links. */
-async function anonymiseUser(trx: Db, userId: number) {
+/** Roles that belong to the kind of record being anonymised. */
+const KIND_ROLES: Record<Kind, (role: string) => boolean> = {
+  students: (r) => r === 'student',
+  guardians: (r) => r === 'guardian',
+  staff: (r) => r !== 'student' && r !== 'guardian',
+};
+
+/**
+ * Deal with the sign-in account of an anonymised record (the profile's user_id is already cleared).
+ * If the same account still serves another current profile (a teacher who is also a parent, say), keep the account and
+ * remove only the roles that came with the anonymised record. Otherwise strip it: disabled, renamed, unusable
+ * password, no second step, no sessions, links or roles.
+ */
+async function anonymiseUser(trx: Db, userId: number, kind: Kind) {
+  const stillUsed = await Promise.all(
+    (['student_profiles', 'staff_profiles', 'guardian_profiles'] as const).map((t) =>
+      trx.selectFrom(t).select('id').where('user_id', '=', userId).where('anonymised_at', 'is', null).executeTakeFirst(),
+    ),
+  );
+  if (stillUsed.some(Boolean)) {
+    const roles = await trx.selectFrom('user_roles').select('role').where('user_id', '=', userId).execute();
+    const drop = roles.map((r) => r.role).filter(KIND_ROLES[kind]);
+    if (drop.length) await trx.deleteFrom('user_roles').where('user_id', '=', userId).where('role', 'in', drop).execute();
+    return;
+  }
   await trx
     .updateTable('users')
     .set({
@@ -150,7 +173,11 @@ async function anonymiseOne(trx: Db, kind: Kind, id: number, filesToDelete: stri
       .execute();
     await trx.deleteFrom('student_guardians').where('student_id', '=', id).execute();
     await trx.deleteFrom('consent_records').where('student_id', '=', id).execute();
+    // Free text written about the student goes too (statuses, codes and dates stay).
     await trx.updateTable('attendance_interventions').set({ note: null, outcome: null }).where('student_id', '=', id).execute();
+    await trx.updateTable('student_status_events').set({ note: null }).where('student_id', '=', id).execute();
+    await trx.updateTable('enrollments').set({ end_reason: null }).where('student_id', '=', id).execute();
+    await trx.updateTable('attendance_corrections').set({ reason: '[removed]' }).where('student_id', '=', id).execute();
     // Uploaded work and typed answers; scores and feedback-free rows stay for statistics.
     const files = await trx
       .selectFrom('submission_files as sf')
@@ -179,7 +206,7 @@ async function anonymiseOne(trx: Db, kind: Kind, id: number, filesToDelete: stri
       filesToDelete.push(...files.map((f) => f.storage_key));
     }
     await trx.updateTable('submissions').set({ text_answer: null, feedback: null }).where('student_id', '=', id).execute();
-    if (s.user_id) await anonymiseUser(trx, s.user_id);
+    if (s.user_id) await anonymiseUser(trx, s.user_id, 'students');
   } else if (kind === 'staff') {
     const s = await trx.selectFrom('staff_profiles').select('user_id').where('id', '=', id).executeTakeFirstOrThrow();
     await trx
@@ -195,7 +222,7 @@ async function anonymiseOne(trx: Db, kind: Kind, id: number, filesToDelete: stri
       })
       .where('id', '=', id)
       .execute();
-    if (s.user_id) await anonymiseUser(trx, s.user_id);
+    if (s.user_id) await anonymiseUser(trx, s.user_id, 'staff');
   } else {
     const g = await trx.selectFrom('guardian_profiles').select('user_id').where('id', '=', id).executeTakeFirstOrThrow();
     await trx
@@ -204,8 +231,8 @@ async function anonymiseOne(trx: Db, kind: Kind, id: number, filesToDelete: stri
       .where('id', '=', id)
       .execute();
     await trx.deleteFrom('student_guardians').where('guardian_id', '=', id).execute();
-    await trx.updateTable('consent_records').set({ guardian_id: null }).where('guardian_id', '=', id).execute();
-    if (g.user_id) await anonymiseUser(trx, g.user_id);
+    // Consent records keep pointing at the (now anonymous) guardian: they still show a guardian decided, not the child.
+    if (g.user_id) await anonymiseUser(trx, g.user_id, 'guardians');
   }
   return true;
 }

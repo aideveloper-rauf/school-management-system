@@ -54,6 +54,14 @@ function basicAuthOk(req: FastifyRequest, user: string, password: string): boole
   return sameSecret(decoded.slice(0, i), user) && sameSecret(decoded.slice(i + 1), password);
 }
 
+function isNewer(a: string, b: string): boolean {
+  try {
+    return compareVersions(a, b) > 0;
+  } catch {
+    return false;
+  }
+}
+
 /** What needs the product team's attention for one installation. */
 export function attentionOf(s: Stored, newestKnown: string | null, now = Date.now()): string[] {
   const r = s.report;
@@ -65,7 +73,7 @@ export function attentionOf(s: Stored, newestKnown: string | null, now = Date.no
   if (r.jobs.failed > 0) out.push(`${r.jobs.failed} failed jobs`);
   if (r.deliveryFailures24h > 0) out.push(`${r.deliveryFailures24h} failed deliveries`);
   if (r.securityUpdatePending) out.push('Security update not installed');
-  else if (newestKnown && compareVersions(newestKnown, r.appVersion) > 0) out.push(`Behind (${newestKnown} exists)`);
+  else if (newestKnown && isNewer(newestKnown, r.appVersion)) out.push(`Behind (${newestKnown} exists)`);
   if (r.maintenance) out.push('In maintenance mode');
   if (r.environment !== 'production') out.push(`Environment: ${r.environment}`);
   return out;
@@ -104,7 +112,15 @@ export async function buildControlPlane(opts: ControlPlaneOptions): Promise<Fast
   };
   const overview = async () => {
     const [all, names] = await Promise.all([loadAll(), labels()]);
-    const newest = all.map((s) => s.report.appVersion).reduce<string | null>((m, v) => (!m || compareVersions(v, m) > 0 ? v : m), null);
+    // Reports are validated on arrival; still, one odd file must never break the page for every school.
+    const newer = (a: string, b: string) => {
+      try {
+        return compareVersions(a, b) > 0;
+      } catch {
+        return false;
+      }
+    };
+    const newest = all.map((s) => s.report.appVersion).reduce<string | null>((m, v) => (!m || newer(v, m) ? v : m), null);
     return all
       .map((s) => ({
         installationId: s.report.installationId,

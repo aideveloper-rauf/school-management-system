@@ -1,4 +1,5 @@
 import type { FastifyPluginAsync } from 'fastify';
+import { z } from 'zod';
 import { sql } from 'kysely';
 import {
   CHILD_AGE,
@@ -14,7 +15,7 @@ import type { Db } from '../../db/client.js';
 import { recordAudit } from '../../lib/audit.js';
 import { AppError, invalid, notFound } from '../../lib/errors.js';
 import { requirePermission } from '../../plugins/auth.js';
-import { routeId } from './common.js';
+import { routeId, todayIn } from './common.js';
 import { resolveFamilyStudent } from './scope.js';
 
 /**
@@ -30,26 +31,43 @@ import { resolveFamilyStudent } from './scope.js';
 type Trx = Db;
 
 const canSeeStudents = requirePermission('students.manage', 'students.read.all');
+const familyConsentQuerySchema = z.object({ studentId: z.coerce.number().int().positive().optional() });
 
 /** Age in whole years on today's date, or null without a date of birth. */
-export function ageOn(dateOfBirth: string | null, today = new Date()): number | null {
+/** Age in whole years on `today` (YYYY-MM-DD, the school's local date), or null without a date of birth. */
+export function ageOn(dateOfBirth: string | null, today: string): number | null {
   if (!dateOfBirth) return null;
   const [y, m, d] = dateOfBirth.split('-').map(Number) as [number, number, number];
-  let age = today.getUTCFullYear() - y;
-  if (today.getUTCMonth() + 1 < m || (today.getUTCMonth() + 1 === m && today.getUTCDate() < d)) age -= 1;
+  const [ty, tm, td] = today.split('-').map(Number) as [number, number, number];
+  let age = ty - y;
+  if (tm < m || (tm === m && td < d)) age -= 1;
   return age;
 }
-const isChild = (dob: string | null) => {
-  const age = ageOn(dob);
+/** The school's local date: a birthday counts from local midnight, not UTC midnight. */
+async function schoolToday(db: Trx): Promise<string> {
+  const s = await db.selectFrom('schools').select('timezone').executeTakeFirst();
+  return todayIn(s?.timezone ?? 'Asia/Colombo');
+}
+async function isChildOn(db: Trx, dob: string | null): Promise<boolean> {
+  const age = ageOn(dob, await schoolToday(db));
   return age === null || age < CHILD_AGE;
-};
+}
 
 async function entries(db: Trx, studentId: number): Promise<ConsentEntry[]> {
   const rows = await db
     .selectFrom('consent_records as r')
     .leftJoin('guardian_profiles as g', 'g.id', 'r.guardian_id')
     .leftJoin('users as u', 'u.id', 'r.recorded_by')
-    .select(['r.id', 'r.purpose_id', 'r.status', 'r.method', 'r.recorded_at', 'g.full_name as guardian_name', 'u.display_name as recorder'])
+    .select([
+      'r.id',
+      'r.purpose_id',
+      'r.status',
+      'r.method',
+      'r.decider',
+      'r.recorded_at',
+      'g.full_name as guardian_name',
+      'u.display_name as recorder',
+    ])
     .where('r.student_id', '=', studentId)
     .orderBy('r.id', 'desc')
     .execute();
@@ -59,8 +77,9 @@ async function entries(db: Trx, studentId: number): Promise<ConsentEntry[]> {
     purposeId: r.purpose_id,
     status: r.status,
     method: r.method,
-    // No guardian named = the student (16+) recorded it themself.
-    givenBy: r.guardian_name ?? student?.full_name ?? null,
+    givenByKind: r.decider,
+    // A guardian's decision is never shown as the student's, even if the guardian record is gone.
+    givenBy: r.decider === 'student' ? (student?.full_name ?? null) : (r.guardian_name ?? null),
     recordedBy: r.recorder ?? null,
     recordedAt: new Date(r.recorded_at).toISOString(),
   }));
@@ -73,11 +92,12 @@ async function studentConsents(db: Trx, studentId: number, activeOnly: boolean):
   if (activeOnly) purposes = purposes.where('is_active', '=', 1);
   const history = await entries(db, studentId);
   return {
-    isChild: isChild(student.date_of_birth),
+    isChild: await isChildOn(db, student.date_of_birth),
     purposes: (await purposes.execute()).map((p) => ({
       id: p.id,
       name: p.name,
       description: p.description,
+      isActive: Boolean(p.is_active),
       current: history.find((h) => h.purposeId === p.id) ?? null,
     })),
     history,
@@ -100,6 +120,7 @@ async function record(
       status: input.status,
       method: input.method,
       guardian_id: input.guardianId,
+      decider: input.guardianId === null ? 'student' : 'guardian',
       recorded_by: req!.auth!.user.id,
     })
     .execute();
@@ -224,9 +245,11 @@ export const consentRoutes: FastifyPluginAsync<{ db: Db }> = async (app, { db })
           .select('student_id')
           .where('student_id', '=', studentId)
           .where('guardian_id', '=', input.guardianId)
+          // Only a guardian the school has verified can decide for the child (same rule as the family portal).
+          .where('verification_status', '=', 'verified')
           .executeTakeFirst();
         if (!link) throw invalid('guardianId', 'errors.consentGuardianNotLinked');
-      } else if (isChild(student.date_of_birth)) {
+      } else if (await isChildOn(trx, student.date_of_birth)) {
         throw invalid('guardianId', 'errors.consentChildNeedsGuardian');
       }
       await record(trx, req, { studentId, ...input });
@@ -236,8 +259,8 @@ export const consentRoutes: FastifyPluginAsync<{ db: Db }> = async (app, { db })
 
   // ---- Family portal -----------------------------------------------------------------------------------------
   app.get('/me/consents', { preHandler: requirePermission('self.profile.read') }, async (req) => {
-    const q = req.query as { studentId?: string };
-    const studentId = await resolveFamilyStudent(db, req.auth!.user.id, q.studentId ? Number(q.studentId) : undefined);
+    const q = familyConsentQuerySchema.parse(req.query);
+    const studentId = await resolveFamilyStudent(db, req.auth!.user.id, q.studentId);
     if (studentId === null) throw notFound();
     const c = await studentConsents(db, studentId, true);
     // Families see their own decisions; staff names are not shown.
@@ -257,7 +280,7 @@ export const consentRoutes: FastifyPluginAsync<{ db: Db }> = async (app, { db })
       let guardianId: number | null = null;
       if (student.user_id === userId) {
         // The student themself: only once they are no longer a child under the Act.
-        if (isChild(student.date_of_birth)) throw new AppError('FORBIDDEN', 'errors.consentChildNeedsGuardian');
+        if (await isChildOn(trx, student.date_of_birth)) throw new AppError('FORBIDDEN', 'errors.consentChildNeedsGuardian');
       } else {
         const g = await trx.selectFrom('guardian_profiles').select('id').where('user_id', '=', userId).executeTakeFirst();
         if (!g) throw notFound();

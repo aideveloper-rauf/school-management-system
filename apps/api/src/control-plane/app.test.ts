@@ -54,6 +54,7 @@ describe('control plane receiver (S-6)', () => {
     // Extra fields (for example a school name) are rejected, not stored.
     expect((await post({ ...report(), schoolName: 'Royal College' })).statusCode).toBe(422);
     expect((await post({ ...report(), jobs: { pending: 0, failed: 0, overdue: 0, names: ['x'] } })).statusCode).toBe(422);
+    expect((await post({ ...report(), appVersion: 'dev-build' })).statusCode).toBe(422);
     expect((await post(report())).statusCode).toBe(202);
     expect(await readdir(path.join(dir, 'installations'))).toEqual(['3f2b8c1e-7a4d-4e1f-9c2b-1a2b3c4d5e6f.json']);
   });

@@ -550,7 +550,7 @@
     "updateQueued": "This release is already being downloaded.",
     "healthReportingOff": "Health reporting is not turned on for this school.",
     "consentPurposeInactive": "This purpose is retired. Consent can still be withdrawn, but not given.",
-    "consentGuardianNotLinked": "Choose a parent or guardian linked to this student.",
+    "consentGuardianNotLinked": "Choose a parent or guardian whose link to this student the school has verified.",
     "consentChildNeedsGuardian": "This student is under 16 (or has no date of birth recorded), so a parent or guardian must decide.",
     "retentionNeedsBackup": "Take a backup first (System status). Anonymising cannot be undone, so it needs a backup from the last 24 hours."
   },
@@ -1913,7 +1913,8 @@
     "checkNow": "Check now",
     "downloadVerify": "Download and verify {{version}}",
     "queued": "Download queued",
-    "help": "Releases are checked once a day and downloaded only when you ask. Every file is checked against the product team’s signature. Nothing is installed automatically."
+    "help": "Releases are checked once a day and downloaded only when you ask. Every file is checked against the product team’s signature. Nothing is installed automatically.",
+    "detail": "Details: {{detail}}"
   },
   "healthReport": {
     "title": "Health reporting",
@@ -1927,7 +1928,8 @@
     "show": "Show the report",
     "hide": "Hide the report",
     "sendNow": "Send now",
-    "sent": "Health report sent"
+    "sent": "Health report sent",
+    "failed": "The last health report could not be sent"
   },
   "privacy": {
     "link": "Privacy notice",
@@ -1994,7 +1996,8 @@
     "listsTitle": "Consent lists",
     "listsHelp": "Who has given or withdrawn consent for a purpose, for example before publishing photos.",
     "listEmpty": "No students with this decision.",
-    "listNote": "Students with no decision recorded are not listed. Treat them as not given."
+    "listNote": "Students with no decision recorded are not listed. Treat them as not given.",
+    "formerGuardian": "A former parent or guardian"
   },
   "retention": {
     "settingsTitle": "How long records are kept",

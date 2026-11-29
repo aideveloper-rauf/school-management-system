@@ -1,4 +1,5 @@
 import type { FastifyPluginAsync } from 'fastify';
+import { sql } from 'kysely';
 import { z } from 'zod';
 import type { AppConfig } from '../../config/env.js';
 import type { Db } from '../../db/client.js';
@@ -33,13 +34,22 @@ export const updateRoutes: FastifyPluginAsync<{ db: Db; config: AppConfig }> = a
   app.post('/ops/updates/download', { preHandler: requirePermission('ops.updates.manage') }, async (req, reply) => {
     if (!config.UPDATE_FEED_URL) throw new AppError('CONFLICT', 'errors.updatesNotConfigured');
     const { version } = downloadSchema.parse(req.body);
-    const state = await readUpdateState(db, config);
-    if (state.latest?.version !== version) throw invalid('version', 'errors.updateNotLatest');
-    if (state.download?.state === 'queued' && state.download.version === version) throw new AppError('CONFLICT', 'errors.updateQueued');
-    await db.transaction().execute(async (trx) => {
-      await enqueue(trx, UPDATE_DOWNLOAD_JOB, { version }, { maxAttempts: 1 });
-      await queueDownloadState(trx, version);
-      await recordAudit(trx, req, { action: 'release.update_download_requested', metadata: { version } });
+    // One connection holds a named lock around check-and-enqueue, so two clicks cannot queue two downloads.
+    await db.connection().execute(async (conn) => {
+      const got = await sql<{ l: number | null }>`SELECT GET_LOCK('sms_update_download', 5) AS l`.execute(conn);
+      if (Number(got.rows[0]?.l) !== 1) throw new AppError('CONFLICT', 'errors.updateQueued');
+      try {
+        const state = await readUpdateState(conn, config);
+        if (state.latest?.version !== version) throw invalid('version', 'errors.updateNotLatest');
+        if (state.download?.state === 'queued' && state.download.version === version) throw new AppError('CONFLICT', 'errors.updateQueued');
+        await conn.transaction().execute(async (trx) => {
+          await enqueue(trx, UPDATE_DOWNLOAD_JOB, { version }, { maxAttempts: 1 });
+          await queueDownloadState(trx, version);
+          await recordAudit(trx, req, { action: 'release.update_download_requested', metadata: { version } });
+        });
+      } finally {
+        await sql`SELECT RELEASE_LOCK('sms_update_download')`.execute(conn);
+      }
     });
     return reply.status(202).send(await readUpdateState(db, config));
   });

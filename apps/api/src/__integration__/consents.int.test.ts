@@ -142,6 +142,26 @@ describe('consent records (ADR 0013)', () => {
     expect((await admin('GET', `/consent-purposes/${photos}/students`)).statusCode).toBe(403);
   });
 
+  it('refuses a guardian whose link is not verified', async () => {
+    const unverified = (await json(registrar('POST', '/guardians', { fullName: 'Unverified Uncle' }), 201)).id;
+    await json(registrar('POST', `/students/${young}/guardians`, { guardianId: unverified, relationship: 'other' }), 201);
+    const r = await registrar('POST', `/students/${young}/consents`, {
+      purposeId: photos,
+      status: 'given',
+      method: 'form',
+      guardianId: unverified,
+    });
+    expect(r.statusCode).toBe(422);
+  });
+
+  it('a decision by a guardian whose record is gone is never shown as the child’s', async () => {
+    await db.updateTable('consent_records').set({ guardian_id: null }).where('student_id', '=', young).execute();
+    const c = await json(registrar('GET', `/students/${young}/consents`));
+    expect(
+      c.history.every((h: { givenByKind: string; givenBy: string | null }) => h.givenByKind === 'guardian' && h.givenBy === null),
+    ).toBe(true);
+  });
+
   it('a retired purpose cannot be given, but can still be withdrawn', async () => {
     await json(admin('PATCH', `/consent-purposes/${photos}`, { isActive: false }));
     expect(

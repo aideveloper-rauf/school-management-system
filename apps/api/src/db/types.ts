@@ -173,6 +173,8 @@ export interface ConsentRecordTable {
   status: 'given' | 'withdrawn';
   method: 'form' | 'in_person' | 'email' | 'phone' | 'portal';
   guardian_id: number | null;
+  /** Who decided (migration 0022): stays right if the guardian profile is later deleted. */
+  decider: Generated<'guardian' | 'student'>;
   recorded_by: number | null;
   recorded_at: CreatedAt;
 }

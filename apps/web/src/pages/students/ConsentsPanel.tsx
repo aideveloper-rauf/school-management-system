@@ -33,6 +33,8 @@ export function ConsentsPanel({ student, canManage }: { student: StudentDetail; 
   if (res.error) return <Alert>{t(res.error.message)}</Alert>;
   if (!c) return <Loading />;
   const active = c.purposes;
+  const recordable = active.filter((p) => p.isActive);
+  const who = (e: ConsentEntry) => e.givenBy ?? t('consents.formerGuardian');
   const purposeName = (id: number) => active.find((p) => p.id === id)?.name ?? `#${id}`;
 
   const save = async () => {
@@ -66,7 +68,7 @@ export function ConsentsPanel({ student, canManage }: { student: StudentDetail; 
                 <p className="text-sm font-medium">{p.name}</p>
                 {p.current && (
                   <p className="text-xs text-fg-faint">
-                    {t('consents.by', { name: p.current.givenBy ?? '—', when: formatDateTime(p.current.recordedAt, i18n.language) })}
+                    {t('consents.by', { name: who(p.current), when: formatDateTime(p.current.recordedAt, i18n.language) })}
                   </p>
                 )}
               </div>
@@ -76,7 +78,7 @@ export function ConsentsPanel({ student, canManage }: { student: StudentDetail; 
         </ul>
       )}
 
-      {canManage && active.length > 0 && (
+      {canManage && recordable.length > 0 && (
         <section className="space-y-3 rounded-md border border-line p-3">
           <h3 className="text-sm font-semibold">{t('consents.record')}</h3>
           {act.error && <Alert>{act.error}</Alert>}
@@ -85,7 +87,7 @@ export function ConsentsPanel({ student, canManage }: { student: StudentDetail; 
               {(id) => (
                 <Select id={id} value={form.purposeId} onChange={(e) => setForm({ ...form, purposeId: e.target.value })}>
                   <option value="">{t('consents.choosePurpose')}</option>
-                  {active.map((p) => (
+                  {recordable.map((p) => (
                     <option key={p.id} value={p.id}>
                       {p.name}
                     </option>
@@ -105,11 +107,13 @@ export function ConsentsPanel({ student, canManage }: { student: StudentDetail; 
               {(id) => (
                 <Select id={id} value={form.by} onChange={(e) => setForm({ ...form, by: e.target.value })}>
                   <option value="">{t('consents.chooseWho')}</option>
-                  {(student.guardians ?? []).map((g) => (
-                    <option key={g.id} value={g.id}>
-                      {g.fullName} ({t(`guardians.relationships.${g.relationship}`)})
-                    </option>
-                  ))}
+                  {(student.guardians ?? [])
+                    .filter((g) => g.verificationStatus === 'verified')
+                    .map((g) => (
+                      <option key={g.id} value={g.id}>
+                        {g.fullName} ({t(`guardians.relationships.${g.relationship}`)})
+                      </option>
+                    ))}
                   {!c.isChild && <option value="self">{t('consents.theStudent')}</option>}
                 </Select>
               )}
@@ -138,9 +142,8 @@ export function ConsentsPanel({ student, canManage }: { student: StudentDetail; 
           <ul className="space-y-1 text-[0.8125rem]">
             {c.history.map((h) => (
               <li key={h.id} className="text-fg-muted">
-                {formatDateTime(h.recordedAt, i18n.language)}: {purposeName(h.purposeId)}, {t(`consents.statuses.${h.status}`)},{' '}
-                {h.givenBy ?? '—'} ({t(`consents.methods.${h.method}`)})
-                {h.recordedBy ? `, ${t('consents.recordedBy', { name: h.recordedBy })}` : ''}
+                {formatDateTime(h.recordedAt, i18n.language)}: {purposeName(h.purposeId)}, {t(`consents.statuses.${h.status}`)}, {who(h)} (
+                {t(`consents.methods.${h.method}`)}){h.recordedBy ? `, ${t('consents.recordedBy', { name: h.recordedBy })}` : ''}
               </li>
             ))}
           </ul>

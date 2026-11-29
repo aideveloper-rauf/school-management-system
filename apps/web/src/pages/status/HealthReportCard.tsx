@@ -34,7 +34,7 @@ export function HealthReportCard() {
   const sendNow = async () => {
     const r = await send.run(() => api<HealthReportView>('/ops/health-report/send', { method: 'POST' }));
     if (r) {
-      if (r.error) toast.error(r.error);
+      if (r.error) toast.error(t('healthReport.failed'));
       else toast.success(t('healthReport.sent'));
       res.reload();
     }
@@ -59,7 +59,11 @@ export function HealthReportCard() {
           <Radio aria-hidden className="mt-0.5 size-5 shrink-0 text-fg-faint" />
           <div className="min-w-0 flex-1 space-y-3">
             {send.error && <Alert>{send.error}</Alert>}
-            {on && s.error && <Alert tone="warning">{s.error}</Alert>}
+            {on && s.error && (
+              <Alert tone="warning" title={t('healthReport.failed')}>
+                {t('updates.detail', { detail: s.error })}
+              </Alert>
+            )}
             <p className="text-sm text-fg-muted">
               {!s.available ? t('healthReport.notAvailable') : s.schoolEnabled ? t('healthReport.onHelp') : t('healthReport.offHelp')}
             </p>

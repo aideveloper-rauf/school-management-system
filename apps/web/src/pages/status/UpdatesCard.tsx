@@ -83,7 +83,11 @@ export function UpdatesCard() {
           <DownloadCloud aria-hidden className="mt-0.5 size-5 shrink-0 text-fg-faint" />
           <div className="min-w-0 flex-1 space-y-3">
             {act.error && <Alert>{act.error}</Alert>}
-            {s.error && <Alert tone="warning">{s.error}</Alert>}
+            {s.error && (
+              <Alert tone="warning" title={t('updates.checkFailed')}>
+                {t('updates.detail', { detail: s.error })}
+              </Alert>
+            )}
             {s.latest?.security && (
               <Alert tone="error" title={t('updates.securityTitle')}>
                 {t('updates.securityHelp')}

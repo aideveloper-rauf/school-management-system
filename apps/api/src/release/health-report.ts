@@ -6,7 +6,7 @@ import type { Db } from '../db/client.js';
 import { currentSchemaVersion } from '../db/migrator.js';
 import { maintenanceMessage } from '../lib/maintenance.js';
 import { APP_VERSION } from '../version.js';
-import { readUpdateState } from './updates.js';
+import { readUpdateState, VERSION_RE } from './updates.js';
 
 /**
  * Opt-in health reporting to the product team (roadmap S-6, ADR 0009).
@@ -22,12 +22,12 @@ export const healthReportSchema = z
     format: z.literal(1),
     installationId: z.string().uuid(),
     reportedAt: z.string().datetime(),
-    appVersion: z.string().max(40),
+    appVersion: z.string().max(40).regex(VERSION_RE),
     schemaVersion: z.string().max(100).nullable(),
     nodeVersion: z.string().max(40),
     environment: z.enum(['development', 'test', 'production']),
     updateChannel: z.enum(['stable', 'beta']).nullable(),
-    latestAvailable: z.string().max(40).nullable(),
+    latestAvailable: z.string().max(40).regex(VERSION_RE).nullable(),
     securityUpdatePending: z.boolean(),
     lastBackupAgeHours: z.number().int().min(0).nullable(),
     jobs: z.object({ pending: z.number().int().min(0), failed: z.number().int().min(0), overdue: z.number().int().min(0) }).strict(),

@@ -34,3 +34,11 @@ project rules constrain it: released results are immutable versioned snapshots, 
   changing immutable snapshots, so it would need its own ADR.
 - Older backups still contain the data until they rotate out (`BACKUP_KEEP`). The notice template asks the school to
   state the backup retention.
+
+## Update — 29 November 2026 (code review)
+
+- **Shared accounts:** if the sign-in account of an anonymised record still serves another current profile (for
+  example a teacher who is also a parent), the account is kept and only the roles that came with the anonymised
+  record are removed. Otherwise it is stripped as before.
+- Also cleared for students: status-change notes, enrolment end reasons and attendance-correction reasons. Coded
+  reasons, statuses and dates stay.

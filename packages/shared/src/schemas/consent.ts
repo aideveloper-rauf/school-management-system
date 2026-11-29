@@ -45,6 +45,9 @@ export interface ConsentEntry {
   purposeId: number;
   status: ConsentStatus;
   method: ConsentMethod;
+  /** Who decided: a parent/guardian or the student (16+). */
+  givenByKind: 'guardian' | 'student';
+  /** Their name; null when that guardian's record no longer exists. */
   givenBy: string | null;
   recordedBy: string | null;
   recordedAt: string;
@@ -52,6 +55,6 @@ export interface ConsentEntry {
 export interface StudentConsents {
   /** Whether the student is a child under the Act (under 16, or date of birth unknown). */
   isChild: boolean;
-  purposes: Array<{ id: number; name: string; description: string | null; current: ConsentEntry | null }>;
+  purposes: Array<{ id: number; name: string; description: string | null; isActive: boolean; current: ConsentEntry | null }>;
   history: ConsentEntry[];
 }
