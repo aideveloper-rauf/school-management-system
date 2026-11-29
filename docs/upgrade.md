@@ -125,7 +125,7 @@ npm run release -- --key ~/keys/sms-release.key            # from a clean, commi
 ```
 
 The build refuses uncommitted changes, a private key inside the repository, and mismatched version numbers. Output is in
-`release/`. `npm run release -- --unsigned` makes a test package that verification rejects.
+`release/`. `npm run release -- --unsigned` makes a test package that verification rejects. It refuses to run while `release/` holds a signed package of the same version (move that somewhere safe first: `release/` is not in git).
 
 ### Publishing to a release channel
 

@@ -14,6 +14,7 @@
  *   sms-<v>/release.json  version, migrations and Node.js requirement (informational copy)
  */
 import { execFileSync, execSync, spawnSync } from 'node:child_process';
+import { existsSync } from 'node:fs';
 import { cp, mkdir, readFile, rm, stat, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { parseArgs } from 'node:util';
@@ -49,6 +50,10 @@ if (!keyFile && !values.unsigned)
   fail('No signing key. Pass --key <file> (or RELEASE_SIGNING_KEY_FILE), or --unsigned for a local test build.');
 const privateKeyPem = keyFile ? await readFile(keyFile, 'utf8') : null;
 if (keyFile && path.resolve(keyFile).startsWith(root + path.sep)) fail('The private key must not live inside the repository folder.');
+
+// Never replace a signed release with an unsigned test build of the same version (the signed files are not in git).
+if (!privateKeyPem && existsSync(path.join(root, 'release', `sms-${version}.manifest.json.sig`)))
+  fail(`release/ already holds a SIGNED ${version}. Move it somewhere safe first; an unsigned build would overwrite it.`);
 
 // 3. Fresh builds.
 if (!values['skip-build']) execSync('npm run build', { cwd: root, stdio: 'inherit' });
