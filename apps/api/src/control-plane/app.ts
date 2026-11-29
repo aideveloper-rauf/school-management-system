@@ -5,6 +5,7 @@ import path from 'node:path';
 import Fastify, { type FastifyInstance, type FastifyReply, type FastifyRequest } from 'fastify';
 import { healthReportSchema, type HealthReport } from '../release/health-report.js';
 import { compareVersions } from '../release/updates.js';
+import { RegistrationStore, registerOnboarding, type TxtResolver } from './onboarding.js';
 
 /**
  * Minimal health-report receiver for the product team (roadmap S-6, ADR 0009). NOT part of a school's installation:
@@ -24,6 +25,8 @@ export interface ControlPlaneOptions {
   adminUser: string;
   adminPassword: string;
   logger?: boolean;
+  /** DNS TXT lookup for domain verification (tests pass a fake). */
+  resolver?: TxtResolver;
 }
 
 interface Stored {
@@ -118,6 +121,10 @@ export async function buildControlPlane(opts: ControlPlaneOptions): Promise<Fast
     }
   };
 
+  const store = new RegistrationStore(opts.dataDir);
+  await store.init();
+  registerOnboarding(app, { store, requireAdmin, adminUser: opts.adminUser, secret: opts.adminPassword, resolver: opts.resolver });
+
   app.post('/v1/health-reports', async (req, reply) => {
     const auth = req.headers.authorization ?? '';
     if (!auth.startsWith('Bearer ') || !sameSecret(auth.slice(7), opts.ingestToken))
@@ -153,7 +160,7 @@ export async function buildControlPlane(opts: ControlPlaneOptions): Promise<Fast
 body{font:14px system-ui,sans-serif;margin:2rem;color:#1f2933}table{border-collapse:collapse;width:100%}
 th,td{border-bottom:1px solid #d9e2ec;padding:.5rem;text-align:left;vertical-align:top}th{background:#f0f4f8}
 ul{margin:0;padding-left:1rem;color:#b42318}li.ok{color:#18794e;list-style:none;margin-left:-1rem}code{font-size:12px}
-</style></head><body><h1>Installations (${rows.length})</h1>
+</style></head><body><p><a href="/onboarding">School onboarding</a></p><h1>Installations (${rows.length})</h1>
 <p>Latest health report per installation. Reports contain no school data; names come from labels.json.</p>
 <table><thead><tr><th>Installation</th><th>Release</th><th>Last backup</th><th>Jobs pending / failed / overdue</th><th>Last report</th><th>Needs attention</th></tr></thead>
 <tbody>${body || '<tr><td colspan="6">No reports yet.</td></tr>'}</tbody></table></body></html>`);

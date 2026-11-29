@@ -97,3 +97,9 @@ with `CONTROL_DATA_DIR`, `CONTROL_INGEST_TOKEN` (24+ characters), `CONTROL_ADMIN
 (12+ characters). Optional: `CONTROL_HOST`, `CONTROL_PORT` (default 127.0.0.1:4100). The dashboard at `/` lists
 installations and what needs attention. Name an installation by adding `{"<installation id>": "School name"}` to
 `CONTROL_DATA_DIR/labels.json` once the school has told you its id. Back up `CONTROL_DATA_DIR`.
+
+The same server runs **school onboarding** at `/onboarding` (ADR 0011): register a school after its first contact, then
+complete each step in order. Contact verification asks how it was done. Domain verification checks the school's DNS
+record `TXT _sms-verify.<domain>` automatically. Send the school its status link, which shows progress only.
+Withdrawing a registration erases its contact details. `CONTROL_DATA_DIR` therefore holds personal data (school
+contacts): keep it private and backed up.
