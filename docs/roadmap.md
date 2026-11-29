@@ -1,243 +1,154 @@
-# Delivery roadmap — phases and tasks
+# Delivery roadmap v2
 
-**Date:** 23 November 2026 · **Baseline:** v0.1.0 foundation
+**Date:** 29 November 2026 · **Blueprint:** [school-management-blueprint.md](school-management-blueprint.md) v2
+**Replaces:** roadmap v1 (git history). Everything v1 delivered is listed in blueprint §14 and kept.
 
-This expands [`backlog.md`](backlog.md) into concrete, ordered tasks with IDs, dependencies and exit criteria.
-Order follows `instruction.md` → *Product delivery order*. `backlog.md` stays the tick-list; tick an item there
-only when every task under it here meets the Definition of Done in `instruction.md`.
+**Decided:**
 
-Size guide: **S** ≤ 1 day · **M** 2–4 days · **L** 1–2 weeks (one developer). Sizes are planning estimates, not commitments.
+- Build the complete feature set, with complete fields and advanced forms, before the first commercial release.
+- All three school types from the start: government, private and international.
+- The same team builds web and mobile.
 
----
+Pilot schools use each phase as it lands.
 
-## Review of the current state
+**Order rule:** work first on what no open decision blocks. Anything that depends on a provider (Cloud host, payment
+gateway, SMS/WhatsApp, app stores) is built behind an adapter with a sandbox/fake, so the provider choice plugs in
+later without rework.
 
-**What exists (v0.1.0)**
+Sizes: **S** ≤ 1 day · **M** 2–4 days · **L** 1–2 weeks · **XL** 3–4 weeks (one developer). Estimates, not promises.
 
-| Area | State |
-|---|---|
-| Monorepo | npm workspaces: `packages/shared`, `apps/api`, `apps/web` |
-| API | Fastify 5, `/api/v1`, error plugin, zod env config, auth plugin (cookie session, origin + CSRF checks), `requireAuth` / `requirePermission` |
-| Endpoints | `GET /health`, `GET /ops/status`, `POST /auth/login`, `GET /auth/session`, `POST /auth/logout`, `GET/PATCH /school`, `GET/POST /academic-years`, `GET /audit-events` |
-| Data | Migration 0001: `schools`, `users`, `user_roles`, `sessions`, `login_attempts`, `audit_events`, `academic_years`, `terms`, `jobs`, `app_meta` |
-| Jobs | DB queue with `SKIP LOCKED`, `run-jobs` cron CLI, housekeeping |
-| CLIs | `migrate`, `create-admin`, `run-jobs` |
-| Web | Login, role-aware nav, dashboard, i18n (en; si/ta fall back), language switcher. **Every other page is a placeholder.** |
-| Tests | 7 HTTP tests (DummyDriver, no MySQL), password and roles unit tests |
-| Docs | Blueprint, instructions, architecture, deployment draft, 5 ADRs |
+Every task meets the Definition of Done in `instruction.md`:
 
-**Gaps and risks found**
-
-1. **Not yet run.** No `node_modules`, no `apps/api/.env`; typecheck, tests, build and migrations have never been executed in this checkout. First job: prove the foundation actually works.
-2. **No version control.** The folder is not a git repository, and `sms-foundation.tgz` (a ~60 KB archive) sits in the root. Initialise git and decide whether that archive belongs in the repo (likely not).
-3. **No MySQL integration tests.** Migration 0001, the login flow and the job queue's `SKIP LOCKED` claim are untested against a real database.
-4. **Thin academic API.** `terms` table exists with no routes; academic years have no update/delete or "set current" endpoint.
-5. **No user lifecycle.** Only `create-admin` CLI can create users; no invite, role assignment, disable, password change or reset.
-6. **Ops promises not met yet.** No backup/restore, release packaging, signature verification or update path — all are Phase 1 exit-gate requirements in the blueprint.
-7. **Missing roles.** Blueprint lists accountant, librarian/activity coordinator, platform operator; `roles.ts` does not (correct for now — add only when those modules are scoped).
-8. **No public website / control plane** in the backlog. Blueprint §2.1 includes them; they are scheduled below as Phase 6.
-9. **Hosting not validated.** cPanel/Passenger compatibility is untested; deployment.md is a draft.
-10. **Discovery not done.** Grading scales, report formats and the permission matrix are assumptions until a pilot school signs off.
+- Authorization and record scope enforced.
+- Validation with zod.
+- Audit where sensitive.
+- Migrations follow expand-and-contract.
+- All three languages via i18n keys.
+- Tests at unit and integration level, plus end-to-end for each portal flow.
+- Accessible (WCAG 2.2 AA) and responsive.
 
 ---
 
-## Phase 0 — Discovery (parallel to Phase 1A; needs the pilot school)
+## Phase 0 — Foundations for "everything" (start now)
 
-Exit gate: pilot school signs off workflows, data fields, permission matrix, hosting plan and retention assumptions.
-
-| ID | Task | Size | Output |
+| ID | Task | Size | Blocked by |
 |---|---|---|---|
-| P0-1 | Pick the pilot school; record type (national/provincial/private/international), size, grades, mediums of instruction | S | `docs/discovery/pilot-profile.md` |
-| P0-2 | Collect samples: report sheets, mark books, attendance registers, timetable, term calendar, admission form | M | `docs/discovery/samples/` (redacted — no real student data) |
-| P0-3 | Document grading scales and result calculation rules (term tests, O/L-style grades, ranks, averages) with worked examples | M | `docs/discovery/grading.md` + test fixtures |
-| P0-4 | Walk through one full term workflow with staff: enrolment → attendance → exam → moderation → approval → release | M | `docs/discovery/workflows.md` |
-| P0-5 | Permission matrix review against `packages/shared/src/roles.ts`; list changes | S | Signed matrix; ADR if roles change |
-| P0-6 | Data retention, guardian verification method, consent, sensitive-field policy; PDPA review with local counsel | M | `docs/policy/data-handling.md` |
-| P0-7 | Language priorities and translator ownership for si/ta | S | Owner and schedule |
-| P0-8 | Choose cPanel provider and plan; get a staging account | S | Plan details in `deployment.md` |
-| P0-9 | Decide release-1 scope: fees? activities? SMS provider? who owns domain/email | S | Scope note appended to this file |
+| D-1 | **Field catalogue** `docs/data-dictionary.md`: every field of every record, per school type, with type, validation, privacy class (normal / personal / special category / child), who sees and edits it, and which form shows it. Starts with students, guardians, staff, school, admissions | L | — |
+| D-2 | **Form engine**: forms generated from shared schemas (sections, conditional fields per school type, repeating groups, file fields, drafts and autosave, validation messages in three languages, field-level permissions) | L | D-1 |
+| D-3 | **Design system** `packages/ui`: tokens, components, data grid (sort, filter, column chooser, export, bulk actions), date and calendar widgets, Sinhala/Tamil typography, dark mode, density settings | XL | — |
+| D-4 | **Portal shells**: role-based home dashboards, navigation per portal, global search, notifications centre, command palette, PWA install | L | D-3 |
+| D-5 | **Custom roles**: roles built from permissions per school (keeps server-side record scope) | M | — |
+| D-6 | End-to-end test harness (headless browser) per portal, and accessibility checks in CI | M | — |
+| D-7 | Translation pipeline: keys, translator workflow, native-speaker review, missing-key reports for si/ta | M | — |
+
+## Phase 1 — Platform and one-click Cloud
+
+| ID | Task | Size | Blocked by |
+|---|---|---|---|
+| P-1 | `apps/platform`: platform API and Super Admin Panel (grows from the control plane): school registry, staff accounts with two-step sign-in, platform audit | L | — |
+| P-2 | Registration and verification (extend onboarding, ADR 0011), terms and data processing agreement acceptance | M | P-1 |
+| P-3 | Provisioning engine with a pluggable runtime: **local Docker runtime first** (works on any VPS), then the chosen Sri Lankan Cloud provider | XL | P-1; provider choice for production |
+| P-4 | Subdomain DNS and TLS automation; custom domains | M | domain decision |
+| P-5 | Plans, feature flags and licences per school; licence check in installations (fails open for core school work) | L | pricing decision for values |
+| P-6 | Subscription billing with a payment adapter (sandbox first) | L | gateway decision for production |
+| P-7 | Release rollout to Cloud schools (stages, windows, rollback), building on channels (ADR 0008) | M | P-3 |
+| P-8 | Fleet dashboard, alerts, support desk with tickets and SLAs | L | P-1 |
+| P-9 | School directory for mobile apps (school code → installation URL) | S | P-1 |
+| P-10 | Partner hosting provisioning (cPanel/WHM API) | L | partner choice |
+
+## Phase 2 — Experience upgrade (premium portals)
+
+| ID | Task | Size | Blocked by |
+|---|---|---|---|
+| X-1 | Rebuild existing screens on the design system and form engine (students, staff, guardians, academic, attendance, timetable, exams, learning, certificates, settings) with complete fields from D-1 | XL | D-1…D-4 |
+| X-2 | Principal command dashboard and approvals inbox | L | D-4 |
+| X-3 | Teacher "my day", class teacher tools | L | D-4 |
+| X-4 | Student and parent portals redesigned (multi-child, multi-school) | L | D-4 |
+| X-5 | Communication hub: notices, messages with school policy controls, templates in three languages, scheduling, read receipts, emergency broadcast | L | — |
+| X-6 | Sinhala and Tamil translations of all screens (translator) | L | D-7, translator |
+
+## Phase 3 — Core school operations
+
+| ID | Task | Size | Blocked by |
+|---|---|---|---|
+| C-1 | Admissions: applications, Grade 1 (configurable criteria and marks per circular), other grades, A/L entry, tests and interviews, waiting lists, offers, enrolment | XL | D-1, D-2 |
+| C-2 | Fees and finance: structures, invoices, concessions, scholarships, receipts, arrears, cash book, bank reconciliation, budgets, expenditure, facility fees and SDS funds separated, reports, accounting export | XL | D-1 |
+| C-3 | Online payments for parents via the payment adapter (sandbox first), LankaQR/cards/bank transfer | L | gateway for production |
+| C-4 | HR: contracts, appointments, transfers, staff attendance (biometric adapter), leave types and balances, appraisals, training | XL | D-1 |
+| C-5 | Payroll for private and international schools: EPF/ETF/APIT as configurable rules, payslips, bank file | L | rules confirmed by an accountant |
+| C-6 | Timetable generator with constraints, substitutions and duty rosters | XL | — |
+| C-7 | Report cards: Sri Lankan and international templates, server-side PDF (ADR to reverse K-4), bulk printing | L | — |
+| C-8 | Exams office: national exam candidates and index numbers, results import, exam timetables, invigilation, seating plans | L | — |
+| C-9 | SMS and WhatsApp adapters (aggregator sandbox first), cost tracking | M | provider for production |
+| C-10 | Ministry returns and school census exports | M | formats from pilot school |
+
+## Phase 4 — Mobile apps (same team)
+
+| ID | Task | Size | Blocked by |
+|---|---|---|---|
+| M-1 | `apps/mobile` Expo monorepo setup, shared types/validation/i18n, design tokens | M | D-3 |
+| M-2 | School App (parents, students): join school by code/QR, home, attendance, homework, results, fees and payment, messages, consents, transport | XL | M-1, P-9 |
+| M-3 | Staff App: my day, offline attendance with sync, QR scanning, approvals, messages, leave | XL | M-1 |
+| M-4 | Push relay in the platform (no personal content in pushes) | M | P-1 |
+| M-5 | Biometric sign-in, secure storage, remote sign-out | M | M-1 |
+| M-6 | Store publishing pipeline (EAS), white-label build option | M | developer accounts |
+
+## Phase 5 — Learning
+
+| ID | Task | Size |
+|---|---|---|
+| L-1 | Curriculum framework: national (incl. 2026 modular/credit structure), Cambridge, Edexcel, IB templates; learning outcomes | L |
+| L-2 | Schemes of work and lesson plans with approval | L |
+| L-3 | Course spaces, materials, video links | L |
+| L-4 | Online quizzes with auto-marking, question bank integration (built), rubrics | XL |
+| L-5 | School-based assessment records and reports | L |
+| L-6 | Student digital portfolio | M |
+
+## Phase 6 — Community portals
+
+| ID | Task | Size |
+|---|---|---|
+| G-1 | SDS portal: membership and fees, meetings and minutes, office-bearers and elections, projects and donations, accounts and reports | XL |
+| G-2 | SDC portal: committee, School Development Plan (5-year and annual), meetings and decisions with follow-up, budget and procurement oversight | XL |
+| G-3 | Vendor portal: registration and documents, RFQs and tenders, quotations and award, purchase orders, delivery, invoices and payments, contracts and expiry alerts, canteen | XL |
+| G-4 | Alumni portal: past pupils, events, donations, mentoring | L |
+
+## Phase 7 — Campus operations
+
+| ID | Task | Size |
+|---|---|---|
+| O-1 | Transport: routes, stops, vehicles, drivers, assignment, live GPS (driver app / tracker), boarding scans, fees | XL |
+| O-2 | Library: catalogue, barcode loans, reservations, fines, e-books, stock-take | L |
+| O-3 | Hostel: rooms, allocation, attendance, leave-outs, visitors, meals | L |
+| O-4 | Inventory and assets, labs, maintenance | L |
+| O-5 | Health room: medical information (special category, consent), visits, medicines, vaccinations, alerts | L |
+| O-6 | Counselling and SEN plans (strictly limited access) | L |
+| O-7 | Discipline and behaviour, merits, houses, co-curricular and sports meets | L |
+| O-8 | Events: calendar, venues, permission slips, tickets, volunteers | M |
+| O-9 | Gate and visitors, late arrival and early leave with guardian verification | M |
+
+## Phase 8 — Intelligence
+
+| ID | Task | Size |
+|---|---|---|
+| I-1 | Cross-module analytics and scheduled reports | L |
+| I-2 | Human-reviewed risk flags (attendance, performance, wellbeing) | L |
+| I-3 | AI assistants (opt-in, de-identified): lesson plans, comments, translation help, curriculum tutor with sources | L |
+
+## Phase 9 — Scale
+
+| ID | Task | Size |
+|---|---|---|
+| S-1 | Partner and reseller tools | L |
+| S-2 | White-label apps and custom domains at scale | M |
+| S-3 | International regions and currencies | M |
+| S-4 | Load and failover tests; external penetration test; ISO 27001-aligned operations | L |
 
 ---
 
-## Phase 1A — Make the foundation real (start now)
+## Start of development
 
-Exit gate: clean install on a fresh machine and on MySQL passes typecheck, tests, build, migrate, login.
-
-| ID | Task | Size | Depends |
-|---|---|---|---|
-| F-1 | `git init`, add `.gitignore` checks (`.env`, `dist`, `node_modules`, `storage`), decide on `sms-foundation.tgz`, first commit | S | — |
-| F-2 | `npm install`; run `npm run typecheck`, `npm test`, `npm run build`; fix anything broken | S | F-1 |
-| F-3 | Create local WAMP DB + `.env`; run `db:migrate` and `setup:admin`; log in through the web app | S | F-2 |
-| F-4 | MySQL integration test suite (Vitest + real DB, separate test database): migrate up on empty DB, `db/types.ts` vs. information_schema check, login/logout/throttle flow, job claim with `SKIP LOCKED` | M | F-3 |
-| F-5 | CI workflow (GitHub Actions): Node 22 + MySQL 8 service; typecheck, unit, integration, build; dependency audit | M | F-4 |
-| F-6 | Lint/format (ESLint + Prettier) and a rule or test that every route has a `preHandler` auth declaration | S | F-2 |
-| F-7 | Shared API conventions in `packages/shared`: pagination schema, list response type, id params; refactor audit route to use them | S | F-2 |
-
-## Phase 1B — Foundation features
-
-Exit gate (blueprint): fresh install **and** upgrade succeed on the target cPanel plan; restore rehearsal passes.
-
-**Identity and users**
-
-| ID | Task | Size | Depends |
-|---|---|---|---|
-| U-1 | Migration 0002: `password_reset_tokens`, `user_invitations` (hashed single-use tokens, expiry); user `email` if identifier is not an email | S | F-4 |
-| U-2 | API: list/search users (paginated), create/invite, update display name/locale, disable/enable (revokes sessions) — audited | M | U-1 |
-| U-3 | API: assign/revoke roles; forbid removing the last `school_admin`; audit `role.granted` / `role.revoked` | S | U-2 |
-| U-4 | Password change (requires current password; revokes other sessions) | S | U-1 |
-| U-5 | Password reset: request (no account enumeration, rate-limited) → queued email job → single-use token → set password | M | U-1, N-1 |
-| U-6 | Mail adapter interface + SMTP implementation + `log` dev adapter; `send_email` job handler (idempotent) | M | F-4 |
-| U-7 | Web: Users page (list, invite, roles, disable), Account page (change password, language), reset-password pages | L | U-2–U-5 |
-| U-8 | Optional MFA (TOTP) for `school_admin`/`principal` — decide in P0-6 | M | U-4 |
-
-**Academic structure** (all configurable; nothing hard-coded)
-
-| ID | Task | Size | Depends |
-|---|---|---|---|
-| A-1 | Migration 0003: `grades`, `class_sections` (per academic year), `subjects`, `grade_subjects`, `rooms`, `period_definitions`, `calendar_events` | M | F-4 |
-| A-2 | API: academic years update/delete-if-unused, set-current (single current year, transactional) | S | F-4 |
-| A-3 | API: terms CRUD with overlap and in-year validation | S | A-2 |
-| A-4 | API: grades, class sections, subjects, rooms, periods CRUD; delete blocked when referenced (return conflict) | M | A-1 |
-| A-5 | Year rollover helper: copy class sections and subject mapping into a new year | M | A-4 |
-| A-6 | Web: Academic setup screens (years/terms, grades & classes, subjects, rooms, periods, calendar) | L | A-2–A-4 |
-| A-7 | Web: School settings page (name, short name, default locale, timezone) | S | — |
-
-**Operations**
-
-| ID | Task | Size | Depends |
-|---|---|---|---|
-| O-1 | Web: Audit log viewer (filters by action, actor, date; paginated) — extend API filters | M | F-7 |
-| O-2 | Web: System status page (version, schema version, queue depth, last backup, storage use) | S | O-3 |
-| O-3 | Backup CLI: `mysqldump`-free logical dump via the app (or documented `mysqldump`), plus storage archive; encrypt with a school-held key; write `app_meta.last_backup_at` | L | F-4 |
-| O-4 | Restore CLI + runbook; rehearse restore into an empty DB and verify checksums/row counts | M | O-3 |
-| O-5 | School data export (full, machine-readable) and offboarding runbook | M | O-3 |
-| O-6 | Release packaging: build script producing a versioned archive + manifest (version, schema range, SHA-256) + Ed25519 signature | M | F-5 |
-| O-7 | Install/upgrade CLI: verify signature, check backup recency, maintenance mode flag, migrate, health check, record `ReleaseRecord` | L | O-6, O-3 |
-| O-8 | Maintenance mode (API returns 503 except health/ops for admins; web banner) | S | — |
-| O-9 | Log scrubbing review: no tokens, passwords, or personal data in logs; add a test | S | F-4 |
-
-**Hosting and language**
-
-| ID | Task | Size | Depends |
-|---|---|---|---|
-| H-1 | Run the compatibility gate on the chosen cPanel plan (Node LTS, Passenger, MySQL version, cron, memory, uploads, outbound HTTPS) | M | P0-8, O-6 |
-| H-2 | Fresh install + upgrade + restore drill on staging; update `deployment.md` with measured limits | M | H-1, O-4, O-7 |
-| H-3 | Switch to `BrowserRouter` if `.htaccess` rewrite is confirmed | S | H-1 |
-| H-4 | Sinhala and Tamil translation files; Unicode font check; locale-aware date/number formatting | M | P0-7 |
-| H-5 | Accessibility + low-bandwidth pass on the shell (keyboard nav, contrast, bundle size budget in CI) | S | U-7 |
-
----
-
-## Phase 2 — Core operations
-
-Exit gate: pilot users complete term operations; authorization and data export are reviewed.
-
-| ID | Task | Size | Depends |
-|---|---|---|---|
-| C-1 | Migration: `staff_profiles`, `student_profiles` (minimal fields per P0-6), `enrollments` (student ↔ class section ↔ year, with history), status changes | M | A-1 |
-| C-2 | API: staff CRUD; link staff to user accounts | M | C-1, U-2 |
-| C-3 | API: student CRUD, enrolment, transfer/leave with reason; audited | L | C-1 |
-| C-4 | CSV import as idempotent `ImportJob` (dry-run preview, row errors, re-runnable) for students, staff, guardians | L | C-3 |
-| C-5 | Migration + API: `guardian_profiles`, `student_guardians` with verification state; registrar workflow to verify links | M | C-3 |
-| C-6 | Migration + API: `teacher_assignments` (teacher ↔ class section ↔ subject ↔ year); class teacher flag | M | C-2, A-4 |
-| C-7 | Scope helpers: `assertCanAccessStudent`, `assertCanAccessClass`, `scopedStudentQuery`; out-of-scope → `NOT_FOUND`; exhaustive tests per role | M | C-5, C-6 |
-| C-8 | Attendance: sessions per class/day (or per period, configurable), records (present/absent/late/leave), bulk entry API | L | C-7 |
-| C-9 | Attendance corrections with reason + approval; leave requests | M | C-8 |
-| C-10 | Guardian absence notification jobs (respecting opt-in and quiet hours) | M | C-8, U-6 |
-| C-11 | Timetable entries with teacher/class/room collision checks; class, teacher and room views; printable | L | C-6, A-4 |
-| C-12 | Announcements with audience targeting (school, grade, class, role, guardians of class); read receipts optional | M | C-7 |
-| C-13 | Activity records (clubs, sports, commendations/incidents) with visibility and retention — only if in P0-9 scope | M | C-7 |
-| C-14 | Web: Students, Staff, Guardians, Import, Attendance (mobile-first entry), Timetable, Announcements screens | L ×2 | C-2–C-12 |
-| C-15 | Reports: class lists, attendance summaries (print-friendly HTML; large ones queued) | M | C-8 |
-| C-16 | Sensitive-read audit (student profile views, exports) | S | C-3 |
-
----
-
-## Phase 3 — Learning and exams
-
-Exit gate: a full exam-to-approved-results workflow reconciles with the school's own calculations (fixtures from P0-3).
-
-| ID | Task | Size | Depends |
-|---|---|---|---|
-| L-1 | Private file storage service: upload limits, MIME sniffing, stored outside web root, authorized download route | M | C-7 |
-| L-2 | Tutorials/resources and assignments per class/subject; due dates; attachments | L | L-1, C-6 |
-| L-3 | Submissions + teacher feedback; late flag; authorized downloads | M | L-2 |
-| L-4 | Question bank: items with language, subject, grade, outcome, difficulty, marks, licence/source, review status, revisions | L | C-6 |
-| L-5 | Exam paper versions storing exact question versions; printable paper; answer-key permission | M | L-4 |
-| E-1 | Grading scales (versioned) and result formats configurable per school | M | P0-3 |
-| E-2 | Exam series, exams per grade/subject, assessment components with max marks and weights | M | E-1, A-4 |
-| E-3 | Mark entry (DECIMAL, absent/exempt states, assessor, timestamps), scoped to teacher assignments; bulk grid API | L | E-2, C-7 |
-| E-4 | Moderation and approval workflow; correction with reason; full audit | M | E-3 |
-| E-5 | Result calculation engine (totals, averages, grades, ranks per school rules) with fixture tests from P0-3 | L | E-1, E-3 |
-| E-6 | Result publication as immutable versioned snapshots; correction = new version + reason; never overwrite | M | E-4, E-5 |
-| E-7 | Result sheets: class and individual, print-friendly HTML/PDF, queued for bulk | L | E-6 |
-| E-8 | Web: Exams setup, mark entry grid (offline-tolerant, autosave), moderation, publish screens | L ×2 | E-2–E-7 |
-
----
-
-## Phase 4 — Family and certificates
-
-Exit gate: guardian access checks and certificate privacy review pass.
-
-| ID | Task | Size | Depends |
-|---|---|---|---|
-| G-1 | Student portal: own timetable, materials, assignments, released results only | M | E-6, L-2 |
-| G-2 | Guardian portal: linked children switcher, attendance, announcements, released results; cross-child access tests | M | C-5, E-6 |
-| G-3 | Guardian account onboarding via verified link + invitation | S | C-5, U-2 |
-| K-1 | Certificate templates (multilingual), unique serials, issue log | M | C-3 |
-| K-2 | Revocation with reason; history | S | K-1 |
-| K-3 | Public verification page (rate-limited; shows validity and minimal fields only) | S | K-2 |
-| K-4 | PDF generation for certificates | M | K-1 |
-| N-1 | Notification framework: templates per locale, channel adapters (email; SMS via a Sri Lankan gateway), preferences, delivery log | M | U-6 |
-| N-2 | Teacher ↔ guardian messaging under school policy controls (if in scope) | L | N-1 |
-
----
-
-## Phase 5 — Analytics and optional AI (only after core is stable)
-
-Exit gate: school opts in; data-flow/privacy review and human-review workflow demonstrated.
-
-| ID | Task | Size | Depends |
-|---|---|---|---|
-| X-1 | Principal dashboards from approved aggregates with drill-down permission checks | L | E-6, C-8 |
-| X-2 | Attendance-risk indicators and intervention tracking (human-reviewed) | M | X-1 |
-| X-3 | AI provider adapter behind `FEATURE_AI`; school opt-in settings; quotas; provider disclosure | M | — |
-| X-4 | De-identification layer + tests proving no names/IDs/marks are sent | M | X-3 |
-| X-5 | Teacher tools: draft practice questions/tutorials, marked as draft until reviewed | M | X-4, L-4 |
-| X-6 | Curriculum retrieval with citations from school-approved sources | L | X-4 |
-
----
-
-## Phase 6 — Public website, control plane and scale
-
-Exit gate: provisioning, patch, rollback, backup, restore and offboarding drills pass.
-
-| ID | Task | Size | Depends |
-|---|---|---|---|
-| S-1 | Public website (static; Next.js only if justified — ADR): product, pricing, demo request, registration | L | — |
-| S-2 | Registration and onboarding status workflow (verify school and domain) | M | S-1 |
-| S-3 | Release service: signed manifests and artifacts; release channels | M | O-6 |
-| S-4 | In-app update check → download → verify → stage (no auto-apply) | M | S-3, O-7 |
-| S-5 | Managed provisioning via authorized hosting APIs (product-owned accounts only) | L | H-2 |
-| S-6 | Opt-in version/health reporting to control plane (no school data) | S | S-3 |
-| S-7 | Time-limited, school-approved support access sessions, fully audited | M | U-3 |
-| S-8 | Incident response, vulnerability disclosure, release and end-of-support policies | S | — |
-
----
-
-## Suggested first sprint (2 weeks)
-
-1. F-1 → F-3: version control, install, run every check, migrate, log in.
-2. F-4, F-5: MySQL integration tests and CI.
-3. A-2, A-3, A-1, A-4: finish the academic structure API.
-4. U-1 → U-4: users, roles, password change.
-5. In parallel, with the pilot school: P0-1, P0-5, P0-8.
-
-## Cross-cutting rules for every task
-
-- Route declares `requireAuth`/`requirePermission` **and** applies record scope; out-of-scope → `NOT_FOUND`.
-- zod validation at the boundary; transactions for multi-step writes; `recordAudit` in the same transaction.
-- New migration file per schema change, registered in `migrations/index.ts`; expand-and-contract only.
-- All UI text through i18n keys; API messages are `errors.*` keys.
-- Tests for permissions and scope on every new endpoint; integration test for every migration.
-- Update `architecture.md`, `deployment.md` and ADRs when behaviour or decisions change.
+1. **D-1 field catalogue** (students, guardians, staff, school, admissions first).
+2. **D-3 design system** in parallel.
+3. Then **D-2 form engine** and **D-4 portal shells**.
+4. **P-1/P-3 platform** with the local Docker runtime, while the Cloud provider is chosen.

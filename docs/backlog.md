@@ -1,8 +1,22 @@
 # Build backlog
 
-> **29 November 2026:** Blueprint v2 (premium platform: Super Admin, one-click Cloud, all portals, native apps) is drafted in
-> `docs/school-management-blueprint.md` and awaits approval (§17 decisions). After approval this backlog and
-> `docs/roadmap.md` are rewritten by v2 phases. Items below are the v1 plan, kept as history.
+## v2 (current) — see `docs/roadmap.md` for tasks, sizes and blockers
+
+Decided 29 November 2026: complete feature set with complete fields and advanced forms before the first commercial
+release; government, private and international schools; same team for mobile.
+
+- [ ] Phase 0 — Field catalogue, form engine, design system, portal shells, custom roles, E2E/a11y harness, translation pipeline
+- [ ] Phase 1 — Platform and one-click Cloud (local Docker runtime first)
+- [ ] Phase 2 — Premium portals (rebuild on the design system; principal, teacher, student, parent; communication hub)
+- [ ] Phase 3 — Core operations (admissions, fees and payments, HR and payroll, timetable generator, report cards, exams office, SMS/WhatsApp, returns)
+- [ ] Phase 4 — School App and Staff App
+- [ ] Phase 5 — Learning (curricula, lesson plans, LMS, quizzes, SBA, portfolio)
+- [ ] Phase 6 — SDS, SDC, Vendor and Alumni portals
+- [ ] Phase 7 — Campus operations (transport, library, hostel, inventory, health, counselling, behaviour, events, gate)
+- [ ] Phase 8 — Analytics and AI (opt-in)
+- [ ] Phase 9 — Scale (partners, white-label, regions, security certification work)
+
+## v1 (done) — kept as history
 
 Ordered per `instruction.md` → *Product delivery order*. Tick items only when they meet the Definition of Done.
 Detailed tasks, IDs, dependencies and exit gates for each item: [`roadmap.md`](roadmap.md).

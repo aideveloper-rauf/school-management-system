@@ -5,8 +5,11 @@
 complete, premium platform. Everything built under v1 is kept and becomes part of v2 (§14).
 **Audience:** product owner, engineering, school leadership, partners.
 
-> **Assumptions to confirm** (§17): "SDF" is read as the **School Development Society (SDS)**; "single click" means
-> fully automatic for platform-hosted schools and partner hosting, and a guided installer elsewhere.
+> **Decided 29 November 2026** (§17): "SDF" is the **School Development Society (SDS)**. All three school types
+> (government, private, international) from the start. **Build the complete feature set, with complete fields and
+> advanced forms, before the first commercial release.** Mobile apps are built by the same team (React Native/Expo).
+> "Single click" means fully automatic for platform-hosted schools and partner hosting, and a guided installer
+> elsewhere.
 
 ---
 
@@ -446,8 +449,13 @@ They are estimates to plan with, not promises.
 | **8. Intelligence** | Analytics and AI | Cross-module analytics, predictive attendance and performance flags (human-reviewed), AI assistants (opt-in) | 6 weeks |
 | **9. Scale** | Partner hosting, white-label | Partner provisioning, reseller tools, branded apps, international regions | 6 weeks |
 
-The whole programme runs about **12–15 months** to complete with parallel tracks. The first sellable release
-(Phases 1–3, web) is about **6 months**, with mobile apps (Phase 4) about two months later.
+The whole programme runs about **12–15 months** to complete with parallel tracks.
+
+**Decision (29 November 2026):** there is no early cut-down release. All phases are built to the complete feature
+set, with complete fields and advanced forms, before the first commercial release. Pilot schools of all three types
+use each phase as it lands, to shape it. Phase 0 adds a **complete field catalogue** (`docs/data-dictionary.md`):
+every field for every record, per school type, with validation, privacy class and the form it appears on. Every form
+is built from it.
 
 ## 13. Pricing shape (to decide)
 
@@ -498,19 +506,26 @@ system and portal shells**; and **mobile apps and the new modules** are added. N
 | Legal and policy facts (admissions, payroll, PDPA rules) | Configuration, not code; review with lawyers, accountants and the Ministry |
 | Data residency in Sri Lanka | Local data centres (see docs/hosting.md); contract terms with the provider |
 
-## 17. Decisions needed before Phase 1
+## 17. Decisions
 
-1. **SDF:** does it mean the School Development Society (SDS), or something else such as a School Development
-   Foundation?
-2. **Cloud hosting provider** in Sri Lanka for the platform and school installations (see docs/hosting.md).
-3. **Product and company name**, domain (for `school.<domain>.lk` subdomains), and brand.
-4. **Payment gateway(s)** for fees and subscriptions.
-5. **SMS aggregator** and whether WhatsApp Business is in scope at launch.
-6. **Pilot schools:** which schools, of which types (government, private, international), for which phases.
-7. **Team:** size, and whether the mobile apps are built in-house.
-8. **Pricing tiers** and the first sellable scope (the proposal is Phases 1–3).
-9. **Apple and Google developer accounts** under the company's name.
-10. **Order of the community portals:** SDS/SDC first, or vendor/procurement first.
+**Made (29 November 2026):**
 
-After approval, the roadmap (`docs/roadmap.md`) and backlog will be rewritten phase by phase. Key choices will be
+- SDF = **School Development Society (SDS)**.
+- First customers: **government, private and international schools**.
+- Scope before first commercial release: **all features, complete fields, advanced forms** (no cut-down MVP).
+- Mobile apps: **same team**, React Native with Expo.
+
+**Still needed before Phase 1 (platform):**
+
+1. **Cloud hosting provider** in Sri Lanka for the platform and school installations (see docs/hosting.md).
+2. **Product and company name**, domain (for `school.<domain>.lk` subdomains), and brand.
+3. **Payment gateway(s)** for fees and subscriptions.
+4. **SMS aggregator** and whether WhatsApp Business is in scope at launch.
+5. **Pilot schools:** which schools, of which types (government, private, international), for which phases.
+6. **Team:** size and hiring plan (mobile is in-house).
+7. **Pricing tiers** (the first sellable scope is now decided: everything).
+8. **Apple and Google developer accounts** under the company's name.
+9. **Order of the community portals:** SDS/SDC first, or vendor/procurement first.
+
+The roadmap (`docs/roadmap.md`) and backlog are rewritten by these phases. Key choices will be
 recorded as ADRs (platform service, Cloud runtime, mobile stack, server PDF, payments).
