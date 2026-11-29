@@ -19,6 +19,7 @@
     "restore": "tsx --env-file-if-exists=.env src/cli/restore.ts",
     "verify-release": "tsx src/cli/verify-release.ts",
     "upgrade-check": "tsx --env-file-if-exists=.env src/cli/upgrade-check.ts",
+    "host-check": "tsx --env-file-if-exists=.env src/cli/host-check.ts",
     "upgrade": "tsx --env-file-if-exists=.env src/cli/upgrade.ts",
     "export": "tsx --env-file-if-exists=.env src/cli/export.ts",
     "maintenance": "tsx --env-file-if-exists=.env src/cli/maintenance.ts"

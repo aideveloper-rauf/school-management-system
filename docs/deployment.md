@@ -11,6 +11,29 @@
 - Cron (5-minute interval or better), outbound HTTPS (for mail/updates — optional), private storage outside `public_html`.
 - Memory/process limits sufficient for one Node.js process (~150–250 MB) — to be measured.
 
+## Compatibility gate (roadmap H-1)
+
+After uploading a release and setting the environment variables, run this from the app's virtual-environment shell
+(release layout: `node cli/host-check.js`; source checkout: `npm run host-check`):
+
+```
+node --env-file=.env cli/host-check.js --markdown [--outbound smtp.example.lk:587]
+```
+
+It checks the Node.js version, the memory (V8 heap) limit, production settings (`NODE_ENV`, HTTPS origin, secure
+cookies), the database (version, InnoDB, `max_allowed_packet`, CREATE/ALTER/DROP/REFERENCES privileges, Sinhala/Tamil
+text round-trip, enforced foreign keys, `SKIP LOCKED`), that `STORAGE_DIR` and `BACKUP_DIR` are writable, outside
+`public_html` and have free space, and outbound connections to the configured SMTP host, SMS gateway and (when
+`FEATURE_AI=true`) the AI provider. It exits non-zero if a required check fails. It writes only a scratch file in each
+directory and two `zz_host_check_*` tables, all removed again; it reads no school data.
+
+It also lists the checks that must be done by hand: cron, the panel's upload limit, app restart time and `.htaccess`
+rewrites. Paste the `--markdown` table and the manual results below.
+
+### Measured limits
+
+_Not measured yet. Record the provider, plan, date and the host-check table here._
+
 ## Layout on the account (example)
 
 ```
@@ -59,4 +82,5 @@ CLIs are `node cli/<name>.js` (instead of `dist/cli/...`).
 
 ## Not yet implemented
 
-In-app update client and maintenance mode — see `backlog.md` (Phase 1).
+An in-app update client: upgrades use the signed package and the `upgrade` CLI ([upgrade.md](upgrade.md)); maintenance
+mode is `cli/maintenance.js on|off`.

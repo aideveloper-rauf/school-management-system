@@ -28,7 +28,7 @@ Detailed tasks, IDs, dependencies and exit gates for each item: [`roadmap.md`](r
 - [x] Audit log viewer UI; ops status UI (O-1, O-2)
 - [x] Backup/export CLI (DB dump + storage archive, encrypted) and restore runbook; record last backup in app_meta (O-3, O-4; O-5 full data export: `npm run export -- --out <dir>`)
 - [x] Release packaging: versioned artifact + checksum + signature; manual install/upgrade guide (O-6; upgrade-check preflight; product signing key generated 2026-11-23; maintenance mode O-8 done: `maintenance on|off`; upgrade CLI O-7 done: `upgrade start|finish|status` with release history)
-- [ ] Validate deployment on the target cPanel plan; update deployment.md with measured limits
+- [ ] Validate deployment on the target cPanel plan; update deployment.md with measured limits (tooling ready: `host-check` CLI runs the H-1 gate — needs the real plan)
 - [ ] Supply Sinhala and Tamil translations (owner: pilot school / translator)
 
 ## Phase 2 — Core operations

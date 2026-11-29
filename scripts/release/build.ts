@@ -73,6 +73,7 @@ const cli = [
   'verify-release',
   'upgrade-check',
   'upgrade',
+  'host-check',
 ];
 await build({
   entryPoints: {
